@@ -5,7 +5,7 @@ Hackathon problem3 for RAIZ/Navigator
 
 ## Sobre o projeto
 
-O projeot pretende ajudar técnicos no campo a identificar potenciais deficiências nutricionais em eucaliptos, combinando fotografias, uma chave dicotómica, análises foliares e de solo e dados ambientais.
+O projeto pretende ajudar técnicos no campo a identificar potenciais deficiências nutricionais em eucaliptos, combinando fotografias, uma chave dicotómica, análises foliares e de solo e dados ambientais.
 
 O objetivo é reunir esta informação numa interface simples, permitindo registar observações, explorar possíveis causas e gerar um relatório com a fotografia e os resultados da análise.
 
