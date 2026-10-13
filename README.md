@@ -1,32 +1,34 @@
+
 # greends-hack2026-glob-nutrition
-Hackathon problem3 for RAIZ/Navigator
 
-**Sistema de apoio ao diagnóstico nutricional de eucaliptos — Green Data Science Hackathon 2026 | RAIZ**
+Hackathon Problem 3 for RAIZ/Navigator
 
-## Sobre o projeto
+**Eucalyptus Nutritional Diagnosis Decision-Support System — Green Data Science Hackathon 2026 | RAIZ**
 
-O projeto pretende ajudar técnicos no campo a identificar potenciais deficiências nutricionais em eucaliptos, combinando fotografias, uma chave dicotómica, análises foliares e de solo e dados ambientais.
+## About the Project
 
-O objetivo é reunir esta informação numa interface simples, permitindo registar observações, explorar possíveis causas e gerar um relatório com a fotografia e os resultados da análise.
+This project aims to help field technicians identify potential nutritional deficiencies in eucalyptus trees by combining photographs, a dichotomous key, leaf and soil analyses, and environmental data.
 
-> **Estado:** em desenvolvimento. As funcionalidades descritas constituem o plano de trabalho do protótipo.
+The goal is to bring this information together in a simple interface, allowing users to record observations, explore potential causes, and generate a report containing the photograph and analysis results.
 
-## O problema
+> **Status:** Under development. The features described below represent the planned scope of the prototype.
 
-Os sintomas de deficiências nutricionais podem ser confundidos com efeitos de seca, geada, pragas, doenças, encharcamento ou danos provocados por herbicidas.
+## The Problem
 
-Além disso, a informação de campo e de laboratório encontra-se dispersa em diferentes ficheiros, o que dificulta a análise integrada e a atualização dos dados.
+Symptoms of nutritional deficiencies can be confused with the effects of drought, frost, pests, diseases, waterlogging, or herbicide damage.
 
-O projeto procura organizar essa informação e apoiar a identificação de potenciais deficiências de:
+Furthermore, field and laboratory information is scattered across different files, making integrated analysis and data updates more difficult.
 
-- **Azoto (N)**
-- **Fósforo (P)**
-- **Potássio (K)**
-- **Boro (B)**
+The project aims to organize this information and support the identification of potential deficiencies in:
 
-## Equipa
+- **Nitrogen (N)**
+- **Phosphorus (P)**
+- **Potassium (K)**
+- **Boron (B)**
 
-| Membro | Funções |
+## Team
+
+| **Member** | **Role** |
 | --- | --- |
 | Dandara | Rapporteur |
 | Fernanda | Data Engineer |
@@ -35,124 +37,124 @@ O projeto procura organizar essa informação e apoiar a identificação de pote
 | João Faia | Domain Expert |
 | Lourenço | Project Manager |
 
-## Plano de trabalho
+## Work Plan
 
-### 1. Preparação do dataset e treino do modelo
+### 1. Dataset Preparation and Model Training
 
-Organizar os dados e as imagens disponíveis para desenvolver um modelo experimental de deteção de sintomas de deficiências nutricionais.
+Organize the available data and images to develop an experimental model for detecting nutritional deficiency symptoms.
 
-**Principais tarefas:**
+**Main tasks:**
 
-- Avaliar a qualidade, quantidade e classificação das imagens.
-- Definir as classes de análise de acordo com os dados disponíveis.
-- Harmonizar identificadores, unidades e metadados.
-- Preparar conjuntos de treino, validação e teste.
-- Treinar e avaliar o modelo.
-- Documentar resultados, erros e limitações.
+- Assess image quality, quantity, and labeling.
+- Define analysis classes based on the available data.
+- Standardize identifiers, units, and metadata.
+- Prepare training, validation, and test datasets.
+- Train and evaluate the model.
+- Document results, errors, and limitations.
 
-**Resultado esperado:** dataset documentado e modelo inicial com avaliação reproduzível.
+**Expected outcome:** A documented dataset and an initial model with reproducible evaluation results.
 
-### 2. Interface de chave dicotómica para utilização no campo
+### 2. Dichotomous Key Interface for Field Use
 
-Criar uma sequência de perguntas que ajude os técnicos a interpretar os sintomas observados.
+Develop a sequence of questions to help field technicians interpret observed symptoms.
 
-**Principais tarefas:**
+**Main tasks:**
 
-- Estruturar perguntas sobre localização dos sintomas, idade das folhas, coloração, necrose e deformações.
-- Validar os percursos de decisão com o especialista de domínio.
-- Desenvolver uma interface simples para utilização no campo.
-- Registar respostas e apresentar possíveis diagnósticos, incluindo resultados inconclusivos.
+- Structure questions about symptom location, leaf age, coloration, necrosis, and deformities.
+- Validate decision paths with the domain expert.
+- Develop a simple interface suitable for field use.
+- Record responses and present potential diagnoses, including inconclusive results.
 
-**Resultado esperado:** chave dicotómica interativa com percurso de decisão consultável.
+**Expected outcome:** An interactive dichotomous key with a traceable decision path.
 
-### 3. Integração das condições externas
+### 3. Integration of External Conditions
 
-Adicionar dados que permitam contextualizar os sintomas e explorar possíveis influências sobre o estado nutricional dos eucaliptos.
+Incorporate additional data to contextualize symptoms and explore potential influences on the nutritional status of eucalyptus trees.
 
-**Principais tarefas:**
+**Main tasks:**
 
-- Integrar registos de campo e análises foliares e de solo.
-- Associar informação ambiental e espacial às parcelas.
-- Explorar variáveis como precipitação, temperatura e humidade do solo, conforme a disponibilidade.
-- Analisar fatores que possam provocar sintomas semelhantes aos de deficiências nutricionais.
-- Avaliar o contributo destes dados para a interpretação e para os modelos.
+- Integrate field records and leaf and soil analyses.
+- Link environmental and spatial information to sampling plots.
+- Explore variables such as precipitation, temperature, and soil moisture, depending on data availability.
+- Analyze factors that may cause symptoms similar to nutritional deficiencies.
+- Assess the contribution of these data to interpretation and modeling.
 
-**Resultado esperado:** dados integrados e análise das possíveis influências externas.
+**Expected outcome:** Integrated data and an analysis of potential external influences.
 
-### 4. Interface final e relatório com fotografia
+### 4. Final Interface and Photo-Based Report
 
-Reunir os componentes anteriores num único fluxo de utilização.
+Combine the previous components into a single user workflow.
 
-**Principais tarefas:**
+**Main tasks:**
 
-- Permitir tirar ou carregar uma fotografia.
-- Associar a imagem a uma observação e, quando possível, a uma parcela.
-- Integrar os resultados do modelo, da chave dicotómica e dos dados de contexto.
-- Gerar um relatório com a fotografia, hipóteses de diagnóstico, evidência utilizada e limitações.
-- Permitir consultar e exportar resultados.
-- Prever a importação de novos registos anuais.
+- Allow users to take or upload a photograph.
+- Link the image to an observation and, when possible, to a sampling plot.
+- Integrate results from the model, dichotomous key, and contextual data.
+- Generate a report containing the photograph, diagnostic hypotheses, supporting evidence, and limitations.
+- Allow users to view and export results.
+- Support the import of new annual records.
 
-**Resultado esperado:** protótipo integrado com relatório consultável e exportável.
+**Expected outcome:** An integrated prototype with viewable and exportable reports.
 
-## Fluxo de utilização previsto
+## Planned User Workflow
 
-1. O técnico cria uma observação e associa a parcela e a data.
-2. Tira ou carrega uma fotografia.
-3. Responde às perguntas da chave dicotómica.
-4. A aplicação combina os resultados do modelo com as respostas e os dados disponíveis.
-5. O técnico consulta e exporta o relatório.
+1. The field technician creates an observation and records the sampling plot and date.
+2. The technician takes or uploads a photograph.
+3. The technician answers the questions in the dichotomous key.
+4. The application combines model predictions with the responses and available contextual data.
+5. The technician reviews and exports the report.
 
-## Dados disponíveis
+## Available Data
 
-O enunciado do desafio prevê dados de aproximadamente **140–160 parcelas amostradas desde 2019**, com uma recolha por parcela, maioritariamente em Excel.
+The challenge description indicates data from approximately **140–160 sampling plots sampled since 2019**, with one sampling event per plot, primarily stored in Excel files.
 
-| Fonte | Informação |
+| **Data Source** | **Information** |
 | --- | --- |
-| Registos de campo | Sintomas observados e identificadores das parcelas |
-| Análises foliares | Concentrações de nutrientes e classificações nutricionais |
-| Análises de solo | Resultados analíticos das parcelas |
-| Imagens e guia visual | Fotografias de sintomas e orientações de interpretação |
-| Contexto espacial | Localização das parcelas e possível enriquecimento com dados externos |
+| Field records | Observed symptoms and sampling plot identifiers |
+| Leaf analyses | Nutrient concentrations and nutritional classifications |
+| Soil analyses | Analytical results from sampling plots |
+| Images and visual guide | Photographs of symptoms and interpretation guidelines |
+| Spatial context | Sampling plot locations and potential enrichment with external data |
 
-Não existe um dataset de treino previamente preparado. As classes e a abordagem de modelação serão ajustadas à qualidade e cobertura dos dados disponíveis.
+No pre-prepared training dataset is currently available. The classes and modeling approach will be adjusted according to the quality and coverage of the available data.
 
-O enriquecimento com fontes como IPMA, DGT, IFN ou LiDAR será avaliado durante o desenvolvimento.
+Data enrichment using sources such as IPMA, DGT, IFN, or LiDAR will be evaluated during development.
 
-## Entregáveis
+## Deliverables
 
-- Base de dados integrada e dicionário de dados.
-- Dataset de imagens com classes e metadados.
-- Código de preparação, análise, treino e validação.
-- Modelo experimental de deteção de sintomas.
-- Chave dicotómica interativa.
-- Interface com exploração de dados, mapas e resultados.
-- Relatório por observação, incluindo a fotografia.
-- Importação de registos anuais e exportação de informação.
-- Demonstração final e documentação das limitações e próximos passos.
+- Integrated database and data dictionary.
+- Image dataset with classes and metadata.
+- Code for data preparation, analysis, training, and validation.
+- Experimental model for nutritional deficiency symptom detection.
+- Interactive dichotomous key.
+- Interface for exploring data, maps, and results.
+- Observation-level reports, including photographs.
+- Annual record import and data export functionality.
+- Final demonstration and documentation of limitations and next steps.
 
-## Validação e limitações
+## Validation and Limitations
 
-O desempenho do modelo será avaliado por classe, com análise da matriz de confusão e dos erros de classificação. Os percursos da chave dicotómica e as hipóteses de diagnóstico serão revistos pelo especialista de domínio.
+Model performance will be evaluated for each class, including confusion matrix analysis and classification error assessment. The dichotomous key decision paths and diagnostic hypotheses will be reviewed by the domain expert.
 
-A divisão dos dados deverá evitar que imagens da mesma parcela ou observação apareçam simultaneamente nos conjuntos de treino e de avaliação.
+Data splitting must prevent images from the same sampling plot or observation from appearing in both training and evaluation datasets.
 
-**Os resultados constituem apoio à decisão. A confirmação de uma deficiência nutricional requer avaliação especializada e, quando aplicável, análises foliares e de solo.**
+**The results are intended to support decision-making. Confirming a nutritional deficiency requires expert assessment and, where applicable, leaf and soil analyses.**
 
-## Confidencialidade
+## Confidentiality
 
-- Respeitar o acordo de confidencialidade e as condições de utilização dos dados.
-- Anonimizar ou generalizar as localizações das parcelas nos materiais partilhados.
-- Manter dados confidenciais, credenciais e ficheiros sensíveis fora do repositório.
-- Documentar a origem dos dados e as transformações realizadas.
+- Comply with the confidentiality agreement and data usage conditions.
+- Anonymize or generalize sampling plot locations in shared materials.
+- Keep confidential data, credentials, and sensitive files out of the repository.
+- Document data sources and all transformations performed.
 
-## Instalação e execução
+## Installation and Usage
 
-A stack tecnológica, as dependências e os comandos de execução serão documentados após a implementação inicial.
+The technology stack, dependencies, and execution commands will be documented after the initial implementation.
 
-## Referência do desafio
+## Challenge Reference
 
-Projeto desenvolvido a partir do desafio **EucaNutri Diagnostics — Smart decision-support system for eucalyptus nutritional diagnosis using field, laboratory and spatial data**, apresentado por **Ana Quintela e Jonas Salvador**, no Green Data Science Hackathon, em outubro de 2026.
+This project is based on the challenge **EucaNutri Diagnostics — Smart decision-support system for eucalyptus nutritional diagnosis using field, laboratory and spatial data**, presented by **Ana Quintela and Jonas Salvador** at the Green Data Science Hackathon in October 2026.
 
-## Licença
+## License
 
-A licença do código será definida pela equipa. A disponibilização do código não implica autorização para divulgar ou reutilizar os dados fornecidos no âmbito do desafio.
+The code license will be defined by the team. Making the source code available does not imply permission to disclose or reuse data provided as part of the challenge.
