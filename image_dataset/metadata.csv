@@ -1,0 +1,6 @@
+image_id,nutrient,origin,validated
+IMG001,N,synthetic,true
+IMG002,P,real,true
+IMG003,K,synthetic,false
+IMG004,B,synthetic,true
+IMG005,N,real,false
