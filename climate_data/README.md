@@ -10,5 +10,7 @@ precision, a standard synoptic temporal sampling of 6-hour intervals (00:00,
 then intersected with the soil and foliar nutritional analysis datasets to model nutrient deficiencies.
 
 • Variables Included: temp_media_anual (°C), precip_total_anual (mm).
+
 • Data Source: ERA5 single levels reanalysis via Copernicus Climate Data Store.
+
 • Resolution: Native spatial grid (~0.25° grid mapping via nearest neighbor).
