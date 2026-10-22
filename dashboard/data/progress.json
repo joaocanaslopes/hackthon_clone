@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": null,
+  "source": "git_commit_history",
+  "branch": null,
+  "repository": null,
+  "coverage": {
+    "scanned_last_commits": 150,
+    "scope": ["image_dataset", "dichotomous_key", "models", "soil_data", "climate_data", "analysis", "scripts", "dashboard"],
+    "note": "Not generated yet; run python scripts/generate_progress.py."
+  },
+  "summary": {
+    "relevant_commits_in_history": 0,
+    "contributors_in_history": 0,
+    "folders_touched": []
+  },
+  "weeks": [],
+  "recent_commits": []
+}

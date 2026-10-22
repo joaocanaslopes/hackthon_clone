@@ -15,6 +15,23 @@
 <p class="tiny" id="dataStatus" role="status">A carregar indicadores...</p>
 </section>
 <section id="progress" class="page"><div class="heading"><div class="eyebrow">PROJECT PROGRESS</div><h1>A história do desenvolvimento.</h1><p>Uma narrativa semanal para mostrar resultados, aprendizagens, obstáculos e decisões. Os exemplos abaixo são demonstrativos e devem ser substituídos pelos registos reais da equipa.</p></div><div class="minirow"><h2>Diário semanal</h2><span class="pill">Exemplos de conteúdo</span></div><div class="timeline" id="weeks"></div><div class="split"><div class="card"><div class="eyebrow" id="weekTag">SEMANA 01</div><h2 id="weekTitle"></h2><p class="muted" id="weekIntro"></p><div class="story"><strong>O que desenvolvemos</strong><p id="weekDone"></p></div><div class="story"><strong>O que aprendemos</strong><p id="weekLearn"></p></div><div class="story"><strong>O que vem a seguir</strong><p id="weekNext"></p></div></div><div class="card"><h3>Fases e entregáveis</h3><div id="deliverables"></div></div></div>
+<div class="card" id="githubProgress" style="margin-top:20px" aria-live="polite">
+  <div class="minirow">
+    <div><div class="eyebrow">GITHUB ACTIVITY</div><h3 style="margin-top:6px">Atividade real no repositório</h3></div>
+    <span class="tag" id="gitSyncTime">Por atualizar</span>
+  </div>
+  <p class="muted" style="font-size:12px">Commits e pastas alteradas, recolhidos automaticamente. Uma alteração no GitHub não significa que uma tarefa esteja concluída ou validada.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:16px 0">
+    <div class="card"><div class="stat-label">Commits relevantes (histórico analisado)</div><div class="stat" id="gitCommitCount">—</div></div>
+    <div class="card"><div class="stat-label">Autores de commits</div><div class="stat" id="gitContributorCount">—</div></div>
+    <div class="card"><div class="stat-label">Pastas com alterações</div><div class="stat" id="gitFolderCount">—</div></div>
+  </div>
+  <div class="minirow"><h3>Atividade por semana</h3><span class="tiny">Até 8 semanas ISO com alterações</span></div>
+  <div id="gitWeeklySummary" class="phase-list" style="margin-bottom:18px"></div>
+  <h3>Últimos commits relevantes</h3>
+  <div id="gitRecentCommits" class="phase-list"></div>
+  <p class="tiny" id="gitProgressStatus" role="status">A carregar atividade...</p>
+</div>
 <div id="week02Video" class="card" style="margin-top:20px" hidden>
   <div class="eyebrow">WEEK 02 · VIDEOS</div>
   <h3>Semana 02 — Vídeos de progresso</h3>
@@ -166,4 +183,61 @@ document.querySelectorAll('#weeks [data-week]').forEach(button => {
   button.addEventListener('click', updateWeekVideo);
 });
 updateWeekVideo();
+
+// Git activity is derived from the committed history, not from task-completion claims.
+async function loadGitProgress() {
+  const status = document.getElementById('gitProgressStatus');
+  const weekly = document.getElementById('gitWeeklySummary');
+  const recent = document.getElementById('gitRecentCommits');
+  if (!status || !weekly || !recent) return;
+  try {
+    const response = await fetch('./data/progress.json', {cache:'no-store'});
+    if (!response.ok) throw new Error('Unable to fetch progress.json');
+    const data = await response.json();
+    if (data.schema_version !== 1 || !Array.isArray(data.weeks) || !Array.isArray(data.recent_commits)) {
+      throw new Error('Unexpected progress.json schema');
+    }
+    if (!data.generated_at) {
+      status.textContent = 'Dados de atividade ainda não gerados. Executa generate_progress.py.';
+      return;
+    }
+    const sum = data.summary || {};
+    document.getElementById('gitCommitCount').textContent = String(sum.relevant_commits_in_history ?? 0);
+    document.getElementById('gitContributorCount').textContent = String(sum.contributors_in_history ?? 0);
+    document.getElementById('gitFolderCount').textContent = String((sum.folders_touched || []).length);
+    const date = new Date(data.generated_at);
+    document.getElementById('gitSyncTime').textContent = Number.isNaN(date.getTime())
+      ? 'Data desconhecida' : date.toLocaleString('pt-PT');
+    weekly.replaceChildren();
+    if (!data.weeks.length) weekly.textContent = 'Sem atividade detetada nas pastas monitorizadas.';
+    data.weeks.forEach(w => {
+      const entry = document.createElement('div');
+      entry.className = 'metricrow';
+      const title = document.createElement('strong');
+      title.textContent = `${w.week} (${w.start_date} a ${w.end_date})`;
+      const info = document.createElement('span');
+      const folderNames = Object.keys(w.folders || {}).join(', ') || '—';
+      info.className = 'tiny';
+      info.textContent = `${w.commit_count} commits · ${folderNames}`;
+      entry.append(title, info); weekly.appendChild(entry);
+    });
+    recent.replaceChildren();
+    if (!data.recent_commits.length) recent.textContent = 'Ainda não há commits relevantes.';
+    data.recent_commits.forEach(c => {
+      const entry = document.createElement('div');
+      entry.className = 'story';
+      const title = document.createElement('strong');
+      title.textContent = `${c.message || 'Commit sem título'} · ${(c.sha || '').slice(0,7)}`;
+      const details = document.createElement('p');
+      const stamp = new Date(c.date);
+      details.textContent = `${c.author || 'Autor desconhecido'} · ${Number.isNaN(stamp.getTime()) ? '' : stamp.toLocaleDateString('pt-PT')} · ${(c.folders || []).join(', ')}`;
+      entry.append(title, details); recent.appendChild(entry);
+    });
+    status.textContent = 'Fonte: histórico Git da branch ' + (data.branch || 'desconhecida') + '. Sem interpretação automática de documentos.';
+  } catch (error) {
+    status.textContent = 'Atividade indisponível. Confirma se progress.json foi gerado e publicado.';
+    console.error('Git progress:', error);
+  }
+}
+loadGitProgress();
 </script></body></html>

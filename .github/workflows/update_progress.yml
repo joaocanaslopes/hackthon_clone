@@ -1,0 +1,45 @@
+name: Update dashboard progress
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'dashboard/data/progress.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard-progress-main
+  cancel-in-progress: false
+
+jobs:
+  update-progress:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complete commit history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate progress JSON
+        run: python scripts/generate_progress.py
+
+      - name: Commit generated progress
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/data/progress.json
+          if git diff --cached --quiet; then
+            echo "No progress changes"
+          else
+            git commit -m "chore(dashboard): update progress data"
+            git push origin HEAD:main
+          fi
