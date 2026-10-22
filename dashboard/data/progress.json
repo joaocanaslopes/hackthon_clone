@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T15:22:23.224708+00:00",
+  "generated_at": "2026-10-22T15:25:37.326196+00:00",
   "source": "git_commit_history",
   "branch": "main",
-  "repository": "isa-ulisboa/greends-hack2026-glob-nutrition",
+  "repository": null,
   "coverage": {
     "scanned_last_commits": 150,
     "scope": [
