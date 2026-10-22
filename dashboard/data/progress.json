@@ -1,19 +1,246 @@
 {
   "schema_version": 1,
-  "generated_at": null,
+  "generated_at": "2026-10-22T15:22:23.224708+00:00",
   "source": "git_commit_history",
-  "branch": null,
-  "repository": null,
+  "branch": "main",
+  "repository": "isa-ulisboa/greends-hack2026-glob-nutrition",
   "coverage": {
     "scanned_last_commits": 150,
-    "scope": ["image_dataset", "dichotomous_key", "models", "soil_data", "climate_data", "analysis", "scripts", "dashboard"],
-    "note": "Not generated yet; run python scripts/generate_progress.py."
+    "scope": [
+      "image_dataset",
+      "dichotomous_key",
+      "models",
+      "soil_data",
+      "climate_data",
+      "analysis",
+      "scripts",
+      "dashboard"
+    ],
+    "note": "Only commits present in the checked-out history; counts are not task status."
   },
   "summary": {
-    "relevant_commits_in_history": 0,
-    "contributors_in_history": 0,
-    "folders_touched": []
+    "relevant_commits_in_history": 17,
+    "contributors_in_history": 3,
+    "folders_touched": [
+      "analysis",
+      "climate_data",
+      "dashboard",
+      "dichotomous_key",
+      "image_dataset",
+      "models",
+      "scripts",
+      "soil_data"
+    ]
   },
-  "weeks": [],
-  "recent_commits": []
+  "weeks": [
+    {
+      "week": "2026-W43",
+      "start_date": "2026-10-19",
+      "end_date": "2026-10-25",
+      "commit_count": 15,
+      "author_count": 3,
+      "folders": {
+        "climate_data": 3,
+        "dashboard": 11,
+        "scripts": 2
+      }
+    },
+    {
+      "week": "2026-W42",
+      "start_date": "2026-10-12",
+      "end_date": "2026-10-18",
+      "commit_count": 2,
+      "author_count": 2,
+      "folders": {
+        "analysis": 1,
+        "climate_data": 1,
+        "dashboard": 2,
+        "dichotomous_key": 1,
+        "image_dataset": 1,
+        "models": 1,
+        "scripts": 1,
+        "soil_data": 1
+      }
+    }
+  ],
+  "recent_commits": [
+    {
+      "sha": "47a77a8798a7974553d9df3f164da8191292c789",
+      "author": "Lourenço Carvalho",
+      "date": "2026-10-22T16:21:58+01:00",
+      "message": "Add Git activity tracking to dashboard with progress generation script",
+      "folders": [
+        "dashboard",
+        "scripts"
+      ],
+      "changed_files": 4
+    },
+    {
+      "sha": "499e96a1d83bb86586e7d703d82f56ea56cb656e",
+      "author": "Lourenço Carvalho",
+      "date": "2026-10-22T15:57:39+01:00",
+      "message": "Add Week 02 video section to project progress page",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "527d43bef88b3dde97cb29166371cec99f53f4d6",
+      "author": "Lourenço Carvalho",
+      "date": "2026-10-22T15:52:56+01:00",
+      "message": "Add new video files vid_1.mp4 and vid_2.mp4 to media directory",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 2
+    },
+    {
+      "sha": "9ea01e3c2fb7d5e4b00733d33316469b970411b3",
+      "author": "Lourenço Carvalho",
+      "date": "2026-10-22T15:52:31+01:00",
+      "message": "Remove outdated videos",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 3
+    },
+    {
+      "sha": "ac32a255980766d7938fcf697944ce3e1c22a775",
+      "author": "lsmc-isa",
+      "date": "2026-10-22T15:49:32+01:00",
+      "message": "Delete dashboard/media/week_02_faia.mp4",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "cca5dd6532e82fc154e59f35b96561799b44a2e0",
+      "author": "lsmc-isa",
+      "date": "2026-10-22T15:49:19+01:00",
+      "message": "Delete dashboard/media/video_explica_formulario_telemovel_en.mp4",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "bdfeb1976ac73f3bc5d974f9679807d77044e237",
+      "author": "lsmc-isa",
+      "date": "2026-10-22T15:49:07+01:00",
+      "message": "Delete dashboard/media/video_explica_formulario_en.mp4",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "bd2f9f85d9c1f4d6206775de2103c16091e45f63",
+      "author": "lsmc-isa",
+      "date": "2026-10-22T15:34:46+01:00",
+      "message": "Add files via upload",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "6fd76787996e45ef3555bce5210e6c37a4ed7f71",
+      "author": "lsmc-isa",
+      "date": "2026-10-22T15:34:22+01:00",
+      "message": "Delete dashboard/index.html",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "f42d4de3d2ffeb937870b93d8647527460314963",
+      "author": "lsmc-isa",
+      "date": "2026-10-22T15:31:14+01:00",
+      "message": "Videos explaining week 2 progresses",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 2
+    },
+    {
+      "sha": "8bf63f918b53c6ba06d8791f2543e66e557acdbe",
+      "author": "Lourenço Carvalho",
+      "date": "2026-10-22T15:14:45+01:00",
+      "message": "Update indicators.json with new timestamp and add week_02_faia.mp4 media file",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 2
+    },
+    {
+      "sha": "cd035bcf95081072ef9d11ee8a92008933aee0f3",
+      "author": "catarina1532",
+      "date": "2026-10-22T01:12:26+01:00",
+      "message": "Add Python script for ERA5 climate data extraction via CDS API",
+      "folders": [
+        "scripts"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "6664a62e364cb537bc8888f53de1d45ad83f23d9",
+      "author": "catarina1532",
+      "date": "2026-10-22T01:05:14+01:00",
+      "message": "Update README.md",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "208ea7f74728b9e9a1e0c32ad1315dffbe1542a4",
+      "author": "catarina1532",
+      "date": "2026-10-22T01:04:51+01:00",
+      "message": "Update README.md",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "e37acb8fa1ce51f78be0feaf6df6c8e7bf4968bc",
+      "author": "catarina1532",
+      "date": "2026-10-22T00:56:50+01:00",
+      "message": "Add clean annual ERA5 temperature and precipitation data (2019-2025)",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "96129f2b8f5f1fcc6dc7bae663ccb76ab5d332ad",
+      "author": "Lourenço Carvalho",
+      "date": "2026-10-15T08:45:14+01:00",
+      "message": "Update timestamp in indicators.json",
+      "folders": [
+        "dashboard"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "958956355fce07f14ccbf9800c641c4f28824198",
+      "author": "lsmc-isa",
+      "date": "2026-10-14T18:48:53+01:00",
+      "message": "Add files via upload",
+      "folders": [
+        "analysis",
+        "climate_data",
+        "dashboard",
+        "dichotomous_key",
+        "image_dataset",
+        "models",
+        "scripts",
+        "soil_data"
+      ],
+      "changed_files": 10
+    }
+  ]
 }
