@@ -48,7 +48,11 @@ The study notebooks, source code, and experimental results are available in the 
 
 The trained ResNet50 model and complete experiment backup are available on Nextcloud:
 
-Problem2026-03 / Sources / CoLeaf_Study
+`Problem2026-03 / Sources / CoLeaf_Study`
+
+Backup file: `EucaNutri_CoLeaf_Experiment_02_FINAL.zip`
+
+To reproduce the evaluation, open Experiment 02 in Google Colab, keep `EXPERIMENT_MODE = "evaluate"`, and upload the backup file when prompted. No retraining is required.
 
 ## Next Steps
 
