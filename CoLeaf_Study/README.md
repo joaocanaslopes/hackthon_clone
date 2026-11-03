@@ -44,11 +44,11 @@ Experiment 02 supports two execution modes:
 - `evaluate`: loads the previously trained model without retraining.
 - `train`: performs a new training run.
 
-The trained model and complete experimental results are stored in the team's private Nextcloud:
+The study notebooks, source code, and experimental results are available in the GitHub repository under CoLeaf_Study.
 
-`Problem2026-03 / Sources / CoLeaf_Study`
+The trained ResNet50 model and complete experiment backup are available on Nextcloud:
 
-Access is restricted to authorised project members.
+Problem2026-03 / Sources / CoLeaf_Study
 
 ## Next Steps
 
