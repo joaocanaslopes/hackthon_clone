@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T15:25:37.326196+00:00",
+  "generated_at": "2026-11-04T01:32:10.008435+00:00",
   "source": "git_commit_history",
   "branch": "main",
   "repository": null,
@@ -19,8 +19,8 @@
     "note": "Only commits present in the checked-out history; counts are not task status."
   },
   "summary": {
-    "relevant_commits_in_history": 17,
-    "contributors_in_history": 3,
+    "relevant_commits_in_history": 32,
+    "contributors_in_history": 4,
     "folders_touched": [
       "analysis",
       "climate_data",
@@ -34,14 +34,27 @@
   },
   "weeks": [
     {
+      "week": "2026-W45",
+      "start_date": "2026-11-02",
+      "end_date": "2026-11-08",
+      "commit_count": 14,
+      "author_count": 2,
+      "folders": {
+        "climate_data": 7,
+        "image_dataset": 2,
+        "scripts": 5
+      }
+    },
+    {
       "week": "2026-W43",
       "start_date": "2026-10-19",
       "end_date": "2026-10-25",
-      "commit_count": 15,
-      "author_count": 3,
+      "commit_count": 16,
+      "author_count": 4,
       "folders": {
         "climate_data": 3,
         "dashboard": 11,
+        "image_dataset": 1,
         "scripts": 2
       }
     },
@@ -64,6 +77,156 @@
     }
   ],
   "recent_commits": [
+    {
+      "sha": "d1a5e8d98621b23e3caa6773a3153b44f28837d6",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:31:55Z",
+      "message": "Update era5_climate_extraction.py",
+      "folders": [
+        "scripts"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "c1a13b44fb7522b5c16301fcde28179c96107640",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:29:13Z",
+      "message": "Add files via upload",
+      "folders": [
+        "scripts"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "79daf78c1b5bdedda2fd7ef8b9a0a2e56d8f2889",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:22:12Z",
+      "message": "Update era5_climate_extraction.py",
+      "folders": [
+        "scripts"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "fa15bad074adef1bebeaee9cd8c817a57f87037c",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:16:31Z",
+      "message": "Add files via upload",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "02f41a75c509c9c5861e150ee0415a58fa3f9017",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:15:53Z",
+      "message": "Delete climate_data/clima_via_api_cds.csv",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "eb261eebbb091a044b1040d9d88c98521373567c",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:13:15Z",
+      "message": "Update README.md",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "e785ef33d36c1bd3e47d15d979beca5fd8f85ea9",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:01:07Z",
+      "message": "Add files via upload",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "b71f6b386fe35014744a80432af919abe7b4e1fc",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:00:42Z",
+      "message": "Delete climate_data/clima_via_api_cds.csv",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "21718ce5c17a5f33418bfdc87d84178eef4f53a0",
+      "author": "catarina1532",
+      "date": "2026-11-04T00:59:39Z",
+      "message": "Add files via upload",
+      "folders": [
+        "scripts"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "6b43e7a4ba17ac33fb1aee6b1c67c66274a38537",
+      "author": "catarina1532",
+      "date": "2026-11-04T00:59:13Z",
+      "message": "Delete scripts/era5_climate_extraction.py",
+      "folders": [
+        "scripts"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "9f2207a1d9e7cafaceb32524f23a27647445fc7c",
+      "author": "catarina1532",
+      "date": "2026-11-04T00:44:03Z",
+      "message": "Add files via upload",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "f5bf960ac0e21a64a1f85671d99e2108bce2e4fe",
+      "author": "catarina1532",
+      "date": "2026-11-04T00:43:43Z",
+      "message": "Delete climate_data/clima_via_api_cds.csv",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "b9676e20fc67e9cdf2fc5c1772f315b3f97fe8ba",
+      "author": "joaocanaslopes",
+      "date": "2026-11-03T19:31:09Z",
+      "message": "Criado através do Colab",
+      "folders": [
+        "image_dataset"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "a906d54598f4df9d5a3381db05a3cb5b64fa8f63",
+      "author": "joaocanaslopes",
+      "date": "2026-11-03T19:25:22Z",
+      "message": "Criado através do Colab",
+      "folders": [
+        "image_dataset"
+      ],
+      "changed_files": 1
+    },
+    {
+      "sha": "9423cf287fb80819aa7ea82520f0b102ed895ca2",
+      "author": "joaocanaslopes",
+      "date": "2026-10-22T17:49:03+01:00",
+      "message": "Create Raiz",
+      "folders": [
+        "image_dataset"
+      ],
+      "changed_files": 1
+    },
     {
       "sha": "47a77a8798a7974553d9df3f164da8191292c789",
       "author": "Lourenço Carvalho",
@@ -214,33 +377,6 @@
         "climate_data"
       ],
       "changed_files": 1
-    },
-    {
-      "sha": "96129f2b8f5f1fcc6dc7bae663ccb76ab5d332ad",
-      "author": "Lourenço Carvalho",
-      "date": "2026-10-15T08:45:14+01:00",
-      "message": "Update timestamp in indicators.json",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "958956355fce07f14ccbf9800c641c4f28824198",
-      "author": "lsmc-isa",
-      "date": "2026-10-14T18:48:53+01:00",
-      "message": "Add files via upload",
-      "folders": [
-        "analysis",
-        "climate_data",
-        "dashboard",
-        "dichotomous_key",
-        "image_dataset",
-        "models",
-        "scripts",
-        "soil_data"
-      ],
-      "changed_files": 10
     }
   ]
 }
