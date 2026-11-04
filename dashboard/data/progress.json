@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-03T22:03:18.318252+00:00",
+  "generated_at": "2026-11-04T00:43:56.355076+00:00",
   "source": "git_commit_history",
   "branch": "main",
   "repository": "isa-ulisboa/greends-hack2026-glob-nutrition",
@@ -19,7 +19,7 @@
     "note": "Only commits present in the checked-out history; counts are not task status."
   },
   "summary": {
-    "relevant_commits_in_history": 20,
+    "relevant_commits_in_history": 21,
     "contributors_in_history": 4,
     "folders_touched": [
       "analysis",
@@ -37,9 +37,10 @@
       "week": "2026-W45",
       "start_date": "2026-11-02",
       "end_date": "2026-11-08",
-      "commit_count": 2,
-      "author_count": 1,
+      "commit_count": 3,
+      "author_count": 2,
       "folders": {
+        "climate_data": 1,
         "image_dataset": 2
       }
     },
@@ -75,6 +76,16 @@
     }
   ],
   "recent_commits": [
+    {
+      "sha": "f5bf960ac0e21a64a1f85671d99e2108bce2e4fe",
+      "author": "catarina1532",
+      "date": "2026-11-04T00:43:43Z",
+      "message": "Delete climate_data/clima_via_api_cds.csv",
+      "folders": [
+        "climate_data"
+      ],
+      "changed_files": 1
+    },
     {
       "sha": "b9676e20fc67e9cdf2fc5c1772f315b3f97fe8ba",
       "author": "joaocanaslopes",
