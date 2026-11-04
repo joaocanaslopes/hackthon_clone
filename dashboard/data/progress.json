@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T01:29:29.967054+00:00",
+  "generated_at": "2026-11-04T01:32:10.008435+00:00",
   "source": "git_commit_history",
   "branch": "main",
   "repository": "isa-ulisboa/greends-hack2026-glob-nutrition",
@@ -19,7 +19,7 @@
     "note": "Only commits present in the checked-out history; counts are not task status."
   },
   "summary": {
-    "relevant_commits_in_history": 31,
+    "relevant_commits_in_history": 32,
     "contributors_in_history": 4,
     "folders_touched": [
       "analysis",
@@ -37,12 +37,12 @@
       "week": "2026-W45",
       "start_date": "2026-11-02",
       "end_date": "2026-11-08",
-      "commit_count": 13,
+      "commit_count": 14,
       "author_count": 2,
       "folders": {
         "climate_data": 7,
         "image_dataset": 2,
-        "scripts": 4
+        "scripts": 5
       }
     },
     {
@@ -77,6 +77,16 @@
     }
   ],
   "recent_commits": [
+    {
+      "sha": "d1a5e8d98621b23e3caa6773a3153b44f28837d6",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:31:55Z",
+      "message": "Update era5_climate_extraction.py",
+      "folders": [
+        "scripts"
+      ],
+      "changed_files": 1
+    },
     {
       "sha": "c1a13b44fb7522b5c16301fcde28179c96107640",
       "author": "catarina1532",
@@ -365,16 +375,6 @@
       "message": "Add clean annual ERA5 temperature and precipitation data (2019-2025)",
       "folders": [
         "climate_data"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "96129f2b8f5f1fcc6dc7bae663ccb76ab5d332ad",
-      "author": "Lourenço Carvalho",
-      "date": "2026-10-15T08:45:14+01:00",
-      "message": "Update timestamp in indicators.json",
-      "folders": [
-        "dashboard"
       ],
       "changed_files": 1
     }
