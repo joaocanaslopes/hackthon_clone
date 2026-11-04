@@ -167,7 +167,7 @@ The code license will be defined by the team. Making the code available does not
 
 The current update distinguishes:
 
-- The CoLeaf experimental baseline (external data) from reported results for the prototype using eucalyptus images; the latter do not constitute field diagnostic validation.
+- The CoLeaf experimental baseline (external data) from reported results for the prototype using coffee images; the latter do not constitute field diagnostic validation.
 - ERA5-Land data coverage against the target of 144 locations × 7 years, including missing fields.
 - Challenge targets (including the anticipated 140–160 plots) from actual records that have been validated.
 - Reported evaluation metrics and data augmentation from independently validated results.
