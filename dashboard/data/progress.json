@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T01:22:25.946328+00:00",
+  "generated_at": "2026-11-04T01:29:29.967054+00:00",
   "source": "git_commit_history",
   "branch": "main",
   "repository": "isa-ulisboa/greends-hack2026-glob-nutrition",
@@ -19,7 +19,7 @@
     "note": "Only commits present in the checked-out history; counts are not task status."
   },
   "summary": {
-    "relevant_commits_in_history": 30,
+    "relevant_commits_in_history": 31,
     "contributors_in_history": 4,
     "folders_touched": [
       "analysis",
@@ -37,12 +37,12 @@
       "week": "2026-W45",
       "start_date": "2026-11-02",
       "end_date": "2026-11-08",
-      "commit_count": 12,
+      "commit_count": 13,
       "author_count": 2,
       "folders": {
         "climate_data": 7,
         "image_dataset": 2,
-        "scripts": 3
+        "scripts": 4
       }
     },
     {
@@ -77,6 +77,16 @@
     }
   ],
   "recent_commits": [
+    {
+      "sha": "c1a13b44fb7522b5c16301fcde28179c96107640",
+      "author": "catarina1532",
+      "date": "2026-11-04T01:29:13Z",
+      "message": "Add files via upload",
+      "folders": [
+        "scripts"
+      ],
+      "changed_files": 1
+    },
     {
       "sha": "79daf78c1b5bdedda2fd7ef8b9a0a2e56d8f2889",
       "author": "catarina1532",
@@ -367,23 +377,6 @@
         "dashboard"
       ],
       "changed_files": 1
-    },
-    {
-      "sha": "958956355fce07f14ccbf9800c641c4f28824198",
-      "author": "lsmc-isa",
-      "date": "2026-10-14T18:48:53+01:00",
-      "message": "Add files via upload",
-      "folders": [
-        "analysis",
-        "climate_data",
-        "dashboard",
-        "dichotomous_key",
-        "image_dataset",
-        "models",
-        "scripts",
-        "soil_data"
-      ],
-      "changed_files": 10
     }
   ]
 }
