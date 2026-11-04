@@ -94,6 +94,25 @@ Bring the previous components together into a single workflow.
 
 **Expected outcome:** An integrated prototype with a viewable and exportable report.
 
+## Current Prototype — Eucalyptus Image Classification
+
+An initial eucalyptus nutritional deficiency classification prototype has been developed using real eucalyptus leaf photographs provided by RAIZ/Navigator.
+
+The original dataset contained **85 photographs**, expanded to **529 images** through data augmentation, across six classes: nitrogen (N), phosphorus (P), potassium (K), boron (B), normal and non-nutritional.
+
+Two deep learning architectures were trained and evaluated:
+
+| Model | Evaluation Accuracy |
+|---|---:|
+| ResNet50 | 99.06% |
+| EfficientNet-B0 | 88.68% |
+
+The prototype allows users to upload eucalyptus leaf photographs and obtain nutritional classification predictions.
+
+**Interactive prototype:** [EucaNutri — Hugging Face Spaces](https://huggingface.co/spaces/Rainozita/navigator.predict)
+
+The image classifier represents one component of the proposed EucaNutri diagnostic system. Integration with the dichotomous key, field observations, laboratory analyses and environmental information remains under development.
+
 ## Planned User Workflow
 
 1. The technician creates an observation and associates it with the plot and date.
