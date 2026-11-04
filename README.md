@@ -1,4 +1,3 @@
-
 # EucaNutri Diagnostics 🌿
 
 Nutritional diagnosis support system for eucalyptus trees — Green Data Science Hackathon 2026 | RAIZ
@@ -9,7 +8,7 @@ EucaNutri Diagnostics aims to help field technicians identify potential nutritio
 
 The goal is to bring this information together in a simple interface, allowing users to record observations, explore possible causes, and generate a report containing the photograph and analysis results.
 
-**Status:** In development. The features described represent the prototype's work plan.
+**Status:** In development. An initial image classification prototype is available, while integration of the complete diagnostic system remains in progress.
 
 ## The Problem
 
@@ -107,11 +106,17 @@ Two deep learning architectures were trained and evaluated:
 | ResNet50 | 99.06% |
 | EfficientNet-B0 | 88.68% |
 
-The prototype allows users to upload eucalyptus leaf photographs and obtain nutritional classification predictions.
+The prototype allows users to upload eucalyptus leaf photographs, select between the two models and obtain nutritional classification predictions.
 
 **Interactive prototype:** [EucaNutri — Hugging Face Spaces](https://huggingface.co/spaces/Rainozita/navigator.predict)
 
-The image classifier represents one component of the proposed EucaNutri diagnostic system. Integration with the dichotomous key, field observations, laboratory analyses and environmental information remains under development.
+### Agronomic Context Integration
+
+Initial agronomic post-processing rules have been incorporated into the prototype to complement image-based predictions.
+
+These rules consider leaf condition and plant location, helping to distinguish visually similar nutritional conditions, particularly when assessing boron and potassium deficiencies.
+
+This represents an initial integration of visual classification with the EucaNutri dichotomous-key methodology. Integration with the complete dichotomous key, field observations, laboratory analyses and environmental information remains under development.
 
 ## Planned User Workflow
 
@@ -133,7 +138,7 @@ The challenge brief anticipates data from approximately 140–160 plots sampled 
 | Images and visual guide | Photographs of symptoms and interpretation guidelines |
 | Spatial context | Plot locations and potential enrichment with external data |
 
-There is no pre-prepared training dataset. The classes and modeling approach will be adjusted according to the quality and coverage of the available data.
+An initial eucalyptus image dataset has been prepared for model development, comprising 85 original photographs expanded to 529 images through data augmentation. Additional field, laboratory and environmental datasets are being organised for integration into the broader diagnostic system.
 
 Enrichment using sources such as IPMA, DGT, IFN, or LiDAR will be evaluated during development.
 
@@ -166,7 +171,11 @@ The results are intended to support decision-making. Confirming a nutritional de
 
 ## Installation and Execution
 
-The technology stack, dependencies, and execution commands will be documented after the initial implementation.
+The eucalyptus image classification prototype is available on [Hugging Face Spaces](https://huggingface.co/spaces/Rainozita/navigator.predict), where users can upload photographs and select between ResNet50 and EfficientNet-B0.
+
+The source notebooks are available in `image_dataset/notebooks_colab/`. Detailed training instructions and dependencies will be documented in the dataset's technical README.
+
+Installation and execution instructions for the complete integrated EucaNutri system remain under development.
 
 ## Challenge Reference
 
