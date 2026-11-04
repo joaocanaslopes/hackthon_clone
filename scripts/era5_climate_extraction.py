@@ -14,7 +14,8 @@ import os
 
 # 2. Configurar as variáveis de ambiente com as suas credenciais
 os.environ["CDSAPI_URL"] = "https://cds.climate.copernicus.eu/api"
-os.environ["CDSAPI_KEY"] = "4bb8c7d6-e4e4-40e0-9fa2-9d9d0f52f025"
+if not os.environ.get("CDSAPI_KEY"):
+    raise RuntimeError("Define the CDSAPI_KEY environment variable before requesting data.")
 
 print("✅ Ambiente e credenciais configurados!")
 

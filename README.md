@@ -159,17 +159,22 @@ The code license will be defined by the team. Making the code available does not
 
 ---
 
-# EucaNutri Dashboard Integration — Starter
+# Dashboard e ponto de situação semanal
 
-This is a starter template for a single private GitHub repository, not validated project data.
+`dashboard/`: protótipo estático com a visão do projeto e o balanço semanal baseado em metas, resultados documentados e evidências disponíveis.
 
-`dashboard/`: Static Cloudflare Pages output, including the original interface with four new live indicator cards.
+`dashboard/data/progress.json`: fonte do ponto de situação apresentado em **Evolução do Projeto**. Atualizar o período, resultados, limitações, métricas e estado dos marcos após rever a documentação e os artefactos do projeto. O estado não é calculado a partir de commits, autores ou pastas alteradas; não se apresenta um percentual global porque os marcos têm critérios diferentes.
 
-`image_dataset/metadata.csv`: Fictional sample data. Replace with reviewed metadata before claiming real progress.
+O balanço atual distingue:
 
-`scripts/generate_indicators.py`: Standard-library-only Python build script. Fails on missing or invalid metadata.
+- O baseline experimental CoLeaf (dados externos) dos resultados ainda não obtidos com imagens de eucalipto.
+- A cobertura dos dados ERA5-Land face ao universo de 144 localizações × 7 anos, incluindo campos em falta.
+- Os objetivos do desafio (incluindo as 140–160 parcelas previstas) dos registos reais já validados.
+- Os valores fictícios da interface das métricas realmente validadas.
 
-Other folders contain placeholder README files for later work.
+`image_dataset/metadata.csv` contém apenas dados fictícios de demonstração e não deve ser contabilizado como dataset real. As pastas `dichotomous_key/`, `models/`, `soil_data/` e `analysis/` ainda incluem documentação placeholder.
+
+`scripts/generate_indicators.py` atualiza os cartões de demonstração a partir desses metadados; não gera nem valida o ponto de situação semanal.
 
 ## Cloudflare Pages Build Settings
 
@@ -191,13 +196,13 @@ python3 scripts/generate_indicators.py
 python3 -m http.server 8000 --directory dashboard
 ```
 
-Open `http://localhost:8000` and verify that the indicator cards display 5, 2, 3, and 3.
+Open `http://localhost:8000` and verify that **Evolução do Projeto** shows the weekly report, evidence-based milestones, and explicit limitations. The image metadata cards are labeled as fictional demonstration values.
 
 ## Privacy and Accuracy
 
 - Do not add plot coordinates, personal data, tokens, confidential lab records, or image files to `dashboard/`. Only publish approved aggregates.
 - Ensure Cloudflare Access protects production and preview URLs.
 - A private GitHub repository does not make the Pages website private.
-- Avoid including demo values in a real report without explicitly labeling them as demonstrative.
+- Do not present demo values, external CoLeaf performance, or unverified records as validated EucaNutri results.
 
-If you already have an established `dashboard/` directory, merge carefully instead of overwriting files.
+Review and update `dashboard/data/progress.json` manually each week against the source documents listed in its `sources` field.

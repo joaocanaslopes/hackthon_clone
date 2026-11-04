@@ -1,382 +1,261 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-11-04T01:32:10.008435+00:00",
-  "source": "git_commit_history",
-  "branch": "main",
-  "repository": null,
-  "coverage": {
-    "scanned_last_commits": 150,
-    "scope": [
-      "image_dataset",
-      "dichotomous_key",
-      "models",
-      "soil_data",
-      "climate_data",
-      "analysis",
-      "scripts",
-      "dashboard"
-    ],
-    "note": "Only commits present in the checked-out history; counts are not task status."
+  "schema_version": 2,
+  "updated_at": "2026-11-04",
+  "reporting_period": {
+    "week": "2026-W45",
+    "start_date": "2026-11-02",
+    "end_date": "2026-11-08",
+    "label": {
+      "pt": "Semana 45 · 2–8 nov 2026",
+      "en": "Week 45 · 2–8 Nov 2026"
+    }
   },
   "summary": {
-    "relevant_commits_in_history": 32,
-    "contributors_in_history": 4,
-    "folders_touched": [
-      "analysis",
-      "climate_data",
-      "dashboard",
-      "dichotomous_key",
-      "image_dataset",
-      "models",
-      "scripts",
-      "soil_data"
-    ]
+    "pt": "O projeto tem objetivos e entregáveis definidos, um estudo de classificação de imagens concluído com dados externos e protótipos iniciais. A validação com dados de eucalipto e a integração das componentes ainda estão por fazer.",
+    "en": "Project goals and deliverables are defined, an image-classification study using external data is complete, and initial prototypes exist. Validation with eucalyptus data and integration of the components are still outstanding."
   },
-  "weeks": [
+  "metrics": [
     {
-      "week": "2026-W45",
-      "start_date": "2026-11-02",
-      "end_date": "2026-11-08",
-      "commit_count": 14,
-      "author_count": 2,
-      "folders": {
-        "climate_data": 7,
-        "image_dataset": 2,
-        "scripts": 5
+      "label": {
+        "pt": "Imagens CoLeaf elegíveis para modelação",
+        "en": "CoLeaf images eligible for modelling"
+      },
+      "value": "585 / 617",
+      "note": {
+        "pt": "Dataset externo · 6 classes · não são imagens de eucalipto",
+        "en": "External dataset · 6 classes · not eucalyptus images"
       }
     },
     {
-      "week": "2026-W43",
-      "start_date": "2026-10-19",
-      "end_date": "2026-10-25",
-      "commit_count": 16,
-      "author_count": 4,
-      "folders": {
-        "climate_data": 3,
-        "dashboard": 11,
-        "image_dataset": 1,
-        "scripts": 2
+      "label": {
+        "pt": "Baseline CoLeaf no teste",
+        "en": "CoLeaf test baseline"
+      },
+      "value": "60,87% accuracy",
+      "note": {
+        "pt": "Macro F1: 48,58% · 92 imagens de teste · não é desempenho EucaNutri",
+        "en": "Macro F1: 48.58% · 92 test images · not EucaNutri performance"
       }
     },
     {
-      "week": "2026-W42",
-      "start_date": "2026-10-12",
-      "end_date": "2026-10-18",
-      "commit_count": 2,
-      "author_count": 2,
-      "folders": {
-        "analysis": 1,
-        "climate_data": 1,
-        "dashboard": 2,
-        "dichotomous_key": 1,
-        "image_dataset": 1,
-        "models": 1,
-        "scripts": 1,
-        "soil_data": 1
+      "label": {
+        "pt": "Cobertura bruta dos dados climáticos",
+        "en": "Raw climate data coverage"
+      },
+      "value": "144 / 1.008",
+      "note": {
+        "pt": "Registos localização-ano · 14,3% do alvo · 21 campos vazios",
+        "en": "Location-year records · 14.3% of target · 21 empty fields"
+      }
+    },
+    {
+      "label": {
+        "pt": "Universo de parcelas previsto no desafio",
+        "en": "Plots anticipated in the challenge brief"
+      },
+      "value": "140–160",
+      "note": {
+        "pt": "Meta de referência; os registos reais não estão validados neste repositório",
+        "en": "Reference target; actual records are not validated in this repository"
       }
     }
   ],
-  "recent_commits": [
+  "milestones": [
     {
-      "sha": "d1a5e8d98621b23e3caa6773a3153b44f28837d6",
-      "author": "catarina1532",
-      "date": "2026-11-04T01:31:55Z",
-      "message": "Update era5_climate_extraction.py",
-      "folders": [
-        "scripts"
-      ],
-      "changed_files": 1
+      "id": "project_scope",
+      "title": {
+        "pt": "Âmbito e metas do EucaNutri",
+        "en": "EucaNutri scope and goals"
+      },
+      "status": "complete",
+      "status_label": {
+        "pt": "Definido",
+        "en": "Defined"
+      },
+      "evidence": {
+        "pt": "O README define o problema, quatro nutrientes prioritários (N, P, K e B), utilizadores, fluxo previsto e entregáveis.",
+        "en": "The README defines the problem, four priority nutrients (N, P, K and B), users, intended workflow and deliverables."
+      },
+      "next": {
+        "pt": "Converter os entregáveis em critérios de aceitação e validar prioridades com a equipa.",
+        "en": "Turn deliverables into acceptance criteria and validate priorities with the team."
+      }
     },
     {
-      "sha": "c1a13b44fb7522b5c16301fcde28179c96107640",
-      "author": "catarina1532",
-      "date": "2026-11-04T01:29:13Z",
-      "message": "Add files via upload",
-      "folders": [
-        "scripts"
-      ],
-      "changed_files": 1
+      "id": "coleaf_baseline",
+      "title": {
+        "pt": "Estudo exploratório de visão computacional (CoLeaf)",
+        "en": "Exploratory computer-vision study (CoLeaf)"
+      },
+      "status": "complete",
+      "status_label": {
+        "pt": "Concluído · referência externa",
+        "en": "Complete · external reference"
+      },
+      "evidence": {
+        "pt": "Experiência documentada: 617 imagens originais, 591 únicas e 585 elegíveis; ResNet50 com 60,87% de accuracy e 48,58% de macro F1 no teste (n=92).",
+        "en": "Documented experiment: 617 original images, 591 unique and 585 eligible; ResNet50 achieved 60.87% accuracy and 48.58% macro F1 on the test set (n=92)."
+      },
+      "next": {
+        "pt": "Usar como referência metodológica; não apresentar este resultado como modelo validado para eucalipto.",
+        "en": "Use as a methodological reference; do not present this result as a eucalyptus-validated model."
+      }
     },
     {
-      "sha": "79daf78c1b5bdedda2fd7ef8b9a0a2e56d8f2889",
-      "author": "catarina1532",
-      "date": "2026-11-04T01:22:12Z",
-      "message": "Update era5_climate_extraction.py",
-      "folders": [
-        "scripts"
-      ],
-      "changed_files": 1
+      "id": "climate_data",
+      "title": {
+        "pt": "Extração e verificação dos indicadores climáticos",
+        "en": "Climate indicator extraction and verification"
+      },
+      "status": "in_progress",
+      "status_label": {
+        "pt": "Em progresso · cobertura incompleta",
+        "en": "In progress · incomplete coverage"
+      },
+      "evidence": {
+        "pt": "O CSV contém 144 linhas para 144 localizações, distribuídas pelos anos 2019–2025. Face ao alvo de 144 localizações × 7 anos (1.008 linhas), a cobertura bruta é 14,3%; há ainda 21 campos vazios. As coordenadas também exigem revisão antes de publicação.",
+        "en": "The CSV contains 144 rows for 144 locations across 2019–2025. Against a target of 144 locations × 7 years (1,008 rows), raw coverage is 14.3%; 21 fields are empty. Coordinates also require review before publication."
+      },
+      "next": {
+        "pt": "Reconciliar as 144 localizações, completar/verificar os 1.008 registos esperados e documentar dados em falta e qualidade espacial.",
+        "en": "Reconcile the 144 locations, complete/verify the expected 1,008 records, and document missing data and spatial quality."
+      }
     },
     {
-      "sha": "fa15bad074adef1bebeaee9cd8c817a57f87037c",
-      "author": "catarina1532",
-      "date": "2026-11-04T01:16:31Z",
-      "message": "Add files via upload",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
+      "id": "field_prototype",
+      "title": {
+        "pt": "Protótipo de recolha de campo",
+        "en": "Field data-collection prototype"
+      },
+      "status": "in_progress",
+      "status_label": {
+        "pt": "Protótipo · não validado",
+        "en": "Prototype · not validated"
+      },
+      "evidence": {
+        "pt": "A aplicação Streamlit inclui formulário, localização GPS, fotografia e tentativa de gravação em PostgreSQL/Supabase. A previsão e probabilidades da IA estão simuladas e o caminho da imagem também é demonstrativo.",
+        "en": "The Streamlit app includes a form, GPS location, photo upload and a PostgreSQL/Supabase write attempt. AI predictions and probabilities are simulated, and the image path is demonstrative."
+      },
+      "next": {
+        "pt": "Testar gravação e armazenamento reais, rever validações e só ligar previsões quando existir um modelo EucaNutri avaliado.",
+        "en": "Test real database and image storage, review validation, and connect predictions only when an evaluated EucaNutri model exists."
+      }
     },
     {
-      "sha": "02f41a75c509c9c5861e150ee0415a58fa3f9017",
-      "author": "catarina1532",
-      "date": "2026-11-04T01:15:53Z",
-      "message": "Delete climate_data/clima_via_api_cds.csv",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
+      "id": "eucalyptus_images",
+      "title": {
+        "pt": "Dataset de sintomas de eucalipto",
+        "en": "Eucalyptus symptom dataset"
+      },
+      "status": "not_started",
+      "status_label": {
+        "pt": "Por validar",
+        "en": "Not yet validated"
+      },
+      "evidence": {
+        "pt": "Não há no repositório uma contagem validada de imagens reais de eucalipto. Os 5 registos em image_dataset/metadata.csv são dados fictícios de demonstração e não contam como dataset do projeto.",
+        "en": "The repository has no validated count of real eucalyptus images. The 5 rows in image_dataset/metadata.csv are fictional demonstration data and do not count as the project dataset."
+      },
+      "next": {
+        "pt": "Auditar imagens e rótulos reais; definir classes, proveniência e regra de separação por parcela/observação.",
+        "en": "Audit real images and labels; define classes, provenance and a plot/observation-level split rule."
+      }
     },
     {
-      "sha": "eb261eebbb091a044b1040d9d88c98521373567c",
-      "author": "catarina1532",
-      "date": "2026-11-04T01:13:15Z",
-      "message": "Update README.md",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
+      "id": "dichotomous_key",
+      "title": {
+        "pt": "Chave dicotómica validada por especialista",
+        "en": "Expert-validated dichotomous key"
+      },
+      "status": "not_started",
+      "status_label": {
+        "pt": "Por iniciar",
+        "en": "Not started"
+      },
+      "evidence": {
+        "pt": "A documentação da pasta ainda é apenas um placeholder; não há perguntas, caminhos de decisão ou validação de domínio documentados.",
+        "en": "The folder documentation is still a placeholder; no questions, decision paths or domain validation are documented."
+      },
+      "next": {
+        "pt": "Estruturar perguntas sobre localização, idade e aspeto dos sintomas e rever cada percurso com o especialista.",
+        "en": "Draft questions about symptom location, age and appearance, then review each decision path with the domain expert."
+      }
     },
     {
-      "sha": "e785ef33d36c1bd3e47d15d979beca5fd8f85ea9",
-      "author": "catarina1532",
-      "date": "2026-11-04T01:01:07Z",
-      "message": "Add files via upload",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
+      "id": "soil_foliar_integration",
+      "title": {
+        "pt": "Integração de análises foliares e de solo",
+        "en": "Foliar and soil analysis integration"
+      },
+      "status": "not_started",
+      "status_label": {
+        "pt": "Por iniciar",
+        "en": "Not started"
+      },
+      "evidence": {
+        "pt": "As pastas soil_data e analysis não documentam ainda tabelas, dicionário de dados ou ligação a parcelas.",
+        "en": "The soil_data and analysis folders do not yet document tables, a data dictionary or plot linkage."
+      },
+      "next": {
+        "pt": "Inventariar fontes disponíveis e acordar identificadores, unidades, datas e regras de confidencialidade.",
+        "en": "Inventory available sources and agree identifiers, units, dates and confidentiality rules."
+      }
     },
     {
-      "sha": "b71f6b386fe35014744a80432af919abe7b4e1fc",
-      "author": "catarina1532",
-      "date": "2026-11-04T01:00:42Z",
-      "message": "Delete climate_data/clima_via_api_cds.csv",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "21718ce5c17a5f33418bfdc87d84178eef4f53a0",
-      "author": "catarina1532",
-      "date": "2026-11-04T00:59:39Z",
-      "message": "Add files via upload",
-      "folders": [
-        "scripts"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "6b43e7a4ba17ac33fb1aee6b1c67c66274a38537",
-      "author": "catarina1532",
-      "date": "2026-11-04T00:59:13Z",
-      "message": "Delete scripts/era5_climate_extraction.py",
-      "folders": [
-        "scripts"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "9f2207a1d9e7cafaceb32524f23a27647445fc7c",
-      "author": "catarina1532",
-      "date": "2026-11-04T00:44:03Z",
-      "message": "Add files via upload",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "f5bf960ac0e21a64a1f85671d99e2108bce2e4fe",
-      "author": "catarina1532",
-      "date": "2026-11-04T00:43:43Z",
-      "message": "Delete climate_data/clima_via_api_cds.csv",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "b9676e20fc67e9cdf2fc5c1772f315b3f97fe8ba",
-      "author": "joaocanaslopes",
-      "date": "2026-11-03T19:31:09Z",
-      "message": "Criado através do Colab",
-      "folders": [
-        "image_dataset"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "a906d54598f4df9d5a3381db05a3cb5b64fa8f63",
-      "author": "joaocanaslopes",
-      "date": "2026-11-03T19:25:22Z",
-      "message": "Criado através do Colab",
-      "folders": [
-        "image_dataset"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "9423cf287fb80819aa7ea82520f0b102ed895ca2",
-      "author": "joaocanaslopes",
-      "date": "2026-10-22T17:49:03+01:00",
-      "message": "Create Raiz",
-      "folders": [
-        "image_dataset"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "47a77a8798a7974553d9df3f164da8191292c789",
-      "author": "Lourenço Carvalho",
-      "date": "2026-10-22T16:21:58+01:00",
-      "message": "Add Git activity tracking to dashboard with progress generation script",
-      "folders": [
-        "dashboard",
-        "scripts"
-      ],
-      "changed_files": 4
-    },
-    {
-      "sha": "499e96a1d83bb86586e7d703d82f56ea56cb656e",
-      "author": "Lourenço Carvalho",
-      "date": "2026-10-22T15:57:39+01:00",
-      "message": "Add Week 02 video section to project progress page",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "527d43bef88b3dde97cb29166371cec99f53f4d6",
-      "author": "Lourenço Carvalho",
-      "date": "2026-10-22T15:52:56+01:00",
-      "message": "Add new video files vid_1.mp4 and vid_2.mp4 to media directory",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 2
-    },
-    {
-      "sha": "9ea01e3c2fb7d5e4b00733d33316469b970411b3",
-      "author": "Lourenço Carvalho",
-      "date": "2026-10-22T15:52:31+01:00",
-      "message": "Remove outdated videos",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 3
-    },
-    {
-      "sha": "ac32a255980766d7938fcf697944ce3e1c22a775",
-      "author": "lsmc-isa",
-      "date": "2026-10-22T15:49:32+01:00",
-      "message": "Delete dashboard/media/week_02_faia.mp4",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "cca5dd6532e82fc154e59f35b96561799b44a2e0",
-      "author": "lsmc-isa",
-      "date": "2026-10-22T15:49:19+01:00",
-      "message": "Delete dashboard/media/video_explica_formulario_telemovel_en.mp4",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "bdfeb1976ac73f3bc5d974f9679807d77044e237",
-      "author": "lsmc-isa",
-      "date": "2026-10-22T15:49:07+01:00",
-      "message": "Delete dashboard/media/video_explica_formulario_en.mp4",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "bd2f9f85d9c1f4d6206775de2103c16091e45f63",
-      "author": "lsmc-isa",
-      "date": "2026-10-22T15:34:46+01:00",
-      "message": "Add files via upload",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "6fd76787996e45ef3555bce5210e6c37a4ed7f71",
-      "author": "lsmc-isa",
-      "date": "2026-10-22T15:34:22+01:00",
-      "message": "Delete dashboard/index.html",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "f42d4de3d2ffeb937870b93d8647527460314963",
-      "author": "lsmc-isa",
-      "date": "2026-10-22T15:31:14+01:00",
-      "message": "Videos explaining week 2 progresses",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 2
-    },
-    {
-      "sha": "8bf63f918b53c6ba06d8791f2543e66e557acdbe",
-      "author": "Lourenço Carvalho",
-      "date": "2026-10-22T15:14:45+01:00",
-      "message": "Update indicators.json with new timestamp and add week_02_faia.mp4 media file",
-      "folders": [
-        "dashboard"
-      ],
-      "changed_files": 2
-    },
-    {
-      "sha": "cd035bcf95081072ef9d11ee8a92008933aee0f3",
-      "author": "catarina1532",
-      "date": "2026-10-22T01:12:26+01:00",
-      "message": "Add Python script for ERA5 climate data extraction via CDS API",
-      "folders": [
-        "scripts"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "6664a62e364cb537bc8888f53de1d45ad83f23d9",
-      "author": "catarina1532",
-      "date": "2026-10-22T01:05:14+01:00",
-      "message": "Update README.md",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "208ea7f74728b9e9a1e0c32ad1315dffbe1542a4",
-      "author": "catarina1532",
-      "date": "2026-10-22T01:04:51+01:00",
-      "message": "Update README.md",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
-    },
-    {
-      "sha": "e37acb8fa1ce51f78be0feaf6df6c8e7bf4968bc",
-      "author": "catarina1532",
-      "date": "2026-10-22T00:56:50+01:00",
-      "message": "Add clean annual ERA5 temperature and precipitation data (2019-2025)",
-      "folders": [
-        "climate_data"
-      ],
-      "changed_files": 1
+      "id": "integrated_report",
+      "title": {
+        "pt": "Fluxo integrado e relatório por observação",
+        "en": "Integrated workflow and per-observation report"
+      },
+      "status": "not_started",
+      "status_label": {
+        "pt": "Por iniciar",
+        "en": "Not started"
+      },
+      "evidence": {
+        "pt": "O relatório com fotografia, hipóteses, evidências e limitações é um objetivo do README; não há fluxo integrado validado documentado.",
+        "en": "A report with a photo, hypotheses, evidence and limitations is a README goal; no validated integrated workflow is documented."
+      },
+      "next": {
+        "pt": "Integrar os componentes após validar dados, chave, modelo e recolha; testar exportação com casos revistos por especialista.",
+        "en": "Integrate components after validating data, key, model and collection; test export with expert-reviewed cases."
+      }
     }
+  ],
+  "weekly_updates": [
+    {
+      "id": "2026-W45",
+      "title": {
+        "pt": "Ponto de situação do projeto",
+        "en": "Project status update"
+      },
+      "intro": {
+        "pt": "Balanço de 4 de novembro de 2026, baseado no README, na documentação experimental e nos ficheiros disponíveis no repositório. Este é o primeiro balanço estruturado; resultados anteriores são apresentados como estado atual, sem os atribuir a esta semana.",
+        "en": "Status as of 4 November 2026, based on the README, experiment documentation and files available in the repository. This is the first structured update; previous results are reported as current status, not attributed to this week."
+      },
+      "done": {
+        "pt": "Metas e entregáveis estão descritos. O estudo CoLeaf concluiu um baseline reprodutível (585 imagens elegíveis; 60,87% accuracy e 48,58% macro F1 no teste). Existe também um CSV de indicadores ERA5-Land e um protótipo Streamlit de recolha.",
+        "en": "Goals and deliverables are documented. The CoLeaf study completed a reproducible baseline (585 eligible images; 60.87% test accuracy and 48.58% macro F1). An ERA5-Land indicator CSV and a Streamlit collection prototype also exist."
+      },
+      "learn": {
+        "pt": "O baseline usa CoLeaf, não eucalipto. A cobertura climática exportada é parcial (144/1.008 linhas esperadas e 21 campos vazios). A amostra de metadados de imagens é fictícia; a aplicação de campo ainda devolve uma previsão simulada. Estes elementos não constituem validação diagnóstica.",
+        "en": "The baseline uses CoLeaf, not eucalyptus. Exported climate coverage is partial (144/1,008 expected rows and 21 empty fields). The image metadata sample is fictional, and the field app still returns a simulated prediction. These are not diagnostic validation."
+      },
+      "next": {
+        "pt": "Prioridade imediata: auditar e documentar os dados reais (alvo de referência: 140–160 parcelas), completar e verificar a série climática, validar a chave com o especialista e substituir os dados simulados do protótipo antes de apresentar resultados como reais.",
+        "en": "Immediate priority: audit and document real data (reference target: 140–160 plots), complete and verify the climate series, validate the key with the domain expert, and replace prototype demo data before presenting results as real."
+      }
+    }
+  ],
+  "sources": [
+    "README.md",
+    "CoLeaf_Study/README.md",
+    "climate_data/README.md",
+    "climate_data/clima_indicadores.csv",
+    "field_app/app.py",
+    "image_dataset/metadata.csv",
+    "dichotomous_key/README.md",
+    "soil_data/README.md",
+    "analysis/README.md"
   ]
 }

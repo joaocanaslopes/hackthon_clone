@@ -1,7 +1,9 @@
 ### Climate Data Extraction & Agro-Ecological Indicators (ERA5-Land)
-Climate data and eco-hydrological indicators were programmatically extracted using the official Copernicus Climate Data Store API (`cdsapi`) for the 144 geographic coordinates included in this study across the 2019–2025 period. 
+Climate data and eco-hydrological indicators were programmatically extracted using the official Copernicus Climate Data Store API (`cdsapi`) for the 144 geographic coordinates included in this study and the 2019–2025 period.
 
-To ensure high environmental accuracy, data were sourced from the **ERA5-Land land component reanalysis** dataset. A standard synoptic temporal sampling of 6-hour intervals (00:00, 06:00, 12:00, and 18:00 UTC) was adopted to monitor sub-diurnal fluctuations. Missing or null records at strictly coastal boundaries (e.g., specific coordinate clusters experiencing land-sea mask edge effects) were systematically filtered out to secure statistical consistency.
+**Current coverage requires validation:** `clima_indicadores.csv` contains 144 location-year rows for 144 locations, not the full 1,008-row panel expected from 144 locations × 7 years. The file also has 21 empty cells. Treat it as an incomplete export until the location/year combinations, missing values, and coordinates have been reconciled.
+
+Data were sourced from the **ERA5-Land land component reanalysis** dataset. The extraction script uses a standard synoptic temporal sampling of 6-hour intervals (00:00, 06:00, 12:00, and 18:00 UTC). Although coastal-boundary nulls were intended to be filtered, the current export still contains empty cells and must be checked before interpreting the indicators.
 
 #### Data Dimensions & Extracted Variables:
 * **Thermal Regime:** Mean Annual Temperature (`temp_media_anual`, °C), Absolute Annual Maximum Temperature (`temp_max_absoluta`, °C), and Absolute Annual Minimum Temperature (`temp_min_absoluta`, °C).
@@ -16,3 +18,7 @@ To ensure high environmental accuracy, data were sourced from the **ERA5-Land la
 
 * **Data Source:** ERA5-Land reanalysis via Copernicus Climate Data Store (CDS).
 * **Resolution:** High-resolution native spatial grid (~0.1° $\approx$ 9 km grid mapping via nearest-neighbor assignment).
+
+#### Reproducing the extraction
+
+The extraction script requires a Copernicus API credential in the `CDSAPI_KEY` environment variable. Configure it through a local environment or secret store; never hard-code credentials in the script or commit them to the repository.
