@@ -159,24 +159,26 @@ The code license will be defined by the team. Making the code available does not
 
 ---
 
-# Dashboard e relatório quinzenal
+# Dashboard and Biweekly Report
 
-`dashboard/`: protótipo estático com a visão do projeto e o balanço quinzenal baseado em metas, resultados documentados e evidências disponíveis.
+`dashboard/`: static prototype with a project overview and a biweekly update based on goals, documented results, and available evidence.
 
-`dashboard/data/progress.json`: fonte do ponto de situação apresentado em **Evolução do Projeto**. Atualizar o período, resultados, limitações, métricas e estado dos marcos após rever a documentação e os artefactos do projeto. O estado não é calculado a partir de commits, autores ou pastas alteradas; não se apresenta um percentual global porque os marcos têm critérios diferentes.
+`dashboard/data/progress.json`: source for the status shown under **Project Progress**. Update the reporting period, results, limitations, metrics, and milestone statuses after reviewing the project documentation and artifacts. Status is not calculated from commits, authors, or changed folders. No overall completion percentage is shown because milestones have different criteria.
 
-O balanço atual distingue:
+The current update distinguishes:
 
-- O baseline experimental CoLeaf (dados externos) dos resultados reportados para o protótipo com imagens de eucalipto; estes últimos não equivalem a validação diagnóstica em campo.
-- A cobertura dos dados ERA5-Land face ao universo de 144 localizações × 7 anos, incluindo campos em falta.
-- Os objetivos do desafio (incluindo as 140–160 parcelas previstas) dos registos reais já validados.
-- As métricas de avaliação reportadas, a expansão por data augmentation e os resultados validados independentemente.
+- The CoLeaf experimental baseline (external data) from reported results for the prototype using eucalyptus images; the latter do not constitute field diagnostic validation.
+- ERA5-Land data coverage against the target of 144 locations × 7 years, including missing fields.
+- Challenge targets (including the anticipated 140–160 plots) from actual records that have been validated.
+- Reported evaluation metrics and data augmentation from independently validated results.
 
-`image_dataset/metadata.csv` contém apenas dados fictícios de demonstração e não deve ser contabilizado como dataset real. As pastas `dichotomous_key/`, `models/`, `soil_data/` e `analysis/` ainda incluem documentação placeholder.
+`image_dataset/metadata.csv` contains fictional demonstration data only and must not be counted as a real dataset. The `dichotomous_key/`, `models/`, `soil_data/`, and `analysis/` folders still contain placeholder documentation.
 
-`scripts/generate_indicators.py` gera indicadores de demonstração a partir desses metadados; não alimenta os resultados reportados nem gera ou valida o ponto de situação.
+`scripts/generate_indicators.py` generates demonstration indicators from this metadata; it does not supply the reported results or generate or validate the project update.
 
-As figuras do relatório quinzenal estão incluídas em `dashboard/media/` e apresentadas na página inicial como fluxo proposto e chave dicotómica preliminar. A chave e a integração do fluxo continuam pendentes de validação.
+The figures from the biweekly report are included in `dashboard/media/` and shown on the home page as a proposed workflow and preliminary dichotomous key. The key and workflow integration still require validation.
+
+For now, the Laboratory Analyses and Geo Explorer tabs are hidden from navigation; the modules remain in the prototype. The EucaNutri AI demo is limited to documented progress, results and limitations, and next steps in `dashboard/data/progress.json`. It does not query GitHub in real time or answer questions outside this scope.
 
 ## Cloudflare Pages Build Settings
 
@@ -198,7 +200,7 @@ python3 scripts/generate_indicators.py
 python3 -m http.server 8000 --directory dashboard
 ```
 
-Open `http://localhost:8000` and verify that **Evolução do Projeto** shows the biweekly report, evidence-based milestones, and explicit limitations. The home page includes the report figures and distinguishes reported prototype metrics from field validation.
+Open `http://localhost:8000` and verify that **Project Progress** shows the biweekly report, evidence-based milestones, and explicit limitations. The home page includes the report figures and distinguishes reported prototype metrics from field validation.
 
 ## Privacy and Accuracy
 
@@ -207,4 +209,4 @@ Open `http://localhost:8000` and verify that **Evolução do Projeto** shows the
 - A private GitHub repository does not make the Pages website private.
 - Do not present demo values, external CoLeaf performance, or unverified records as validated EucaNutri results.
 
-Review and update `dashboard/data/progress.json` manually each week against the source documents listed in its `sources` field.
+Review and update `dashboard/data/progress.json` manually for each reporting period against the source documents listed in its `sources` field.
