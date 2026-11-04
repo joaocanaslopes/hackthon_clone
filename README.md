@@ -159,22 +159,24 @@ The code license will be defined by the team. Making the code available does not
 
 ---
 
-# Dashboard e ponto de situação semanal
+# Dashboard e relatório quinzenal
 
-`dashboard/`: protótipo estático com a visão do projeto e o balanço semanal baseado em metas, resultados documentados e evidências disponíveis.
+`dashboard/`: protótipo estático com a visão do projeto e o balanço quinzenal baseado em metas, resultados documentados e evidências disponíveis.
 
 `dashboard/data/progress.json`: fonte do ponto de situação apresentado em **Evolução do Projeto**. Atualizar o período, resultados, limitações, métricas e estado dos marcos após rever a documentação e os artefactos do projeto. O estado não é calculado a partir de commits, autores ou pastas alteradas; não se apresenta um percentual global porque os marcos têm critérios diferentes.
 
 O balanço atual distingue:
 
-- O baseline experimental CoLeaf (dados externos) dos resultados ainda não obtidos com imagens de eucalipto.
+- O baseline experimental CoLeaf (dados externos) dos resultados reportados para o protótipo com imagens de eucalipto; estes últimos não equivalem a validação diagnóstica em campo.
 - A cobertura dos dados ERA5-Land face ao universo de 144 localizações × 7 anos, incluindo campos em falta.
 - Os objetivos do desafio (incluindo as 140–160 parcelas previstas) dos registos reais já validados.
-- Os valores fictícios da interface das métricas realmente validadas.
+- As métricas de avaliação reportadas, a expansão por data augmentation e os resultados validados independentemente.
 
 `image_dataset/metadata.csv` contém apenas dados fictícios de demonstração e não deve ser contabilizado como dataset real. As pastas `dichotomous_key/`, `models/`, `soil_data/` e `analysis/` ainda incluem documentação placeholder.
 
-`scripts/generate_indicators.py` atualiza os cartões de demonstração a partir desses metadados; não gera nem valida o ponto de situação semanal.
+`scripts/generate_indicators.py` gera indicadores de demonstração a partir desses metadados; não alimenta os resultados reportados nem gera ou valida o ponto de situação.
+
+As figuras do relatório quinzenal estão incluídas em `dashboard/media/` e apresentadas na página inicial como fluxo proposto e chave dicotómica preliminar. A chave e a integração do fluxo continuam pendentes de validação.
 
 ## Cloudflare Pages Build Settings
 
@@ -196,11 +198,11 @@ python3 scripts/generate_indicators.py
 python3 -m http.server 8000 --directory dashboard
 ```
 
-Open `http://localhost:8000` and verify that **Evolução do Projeto** shows the weekly report, evidence-based milestones, and explicit limitations. The image metadata cards are labeled as fictional demonstration values.
+Open `http://localhost:8000` and verify that **Evolução do Projeto** shows the biweekly report, evidence-based milestones, and explicit limitations. The home page includes the report figures and distinguishes reported prototype metrics from field validation.
 
 ## Privacy and Accuracy
 
-- Do not add plot coordinates, personal data, tokens, confidential lab records, or image files to `dashboard/`. Only publish approved aggregates.
+- Do not add plot coordinates, personal data, tokens, confidential lab records, or field photographs to `dashboard/`. Only include approved report diagrams and aggregates.
 - Ensure Cloudflare Access protects production and preview URLs.
 - A private GitHub repository does not make the Pages website private.
 - Do not present demo values, external CoLeaf performance, or unverified records as validated EucaNutri results.
