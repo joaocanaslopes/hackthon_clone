@@ -11,8 +11,8 @@
     }
   },
   "summary": {
-    "pt": "Relatório parcial atualizado até 3 de novembro: estão disponíveis um protótipo de classificação de imagens de eucalipto, uma estrutura centralizada de dados, uma chave dicotómica preliminar e formulários GIS. A integração das componentes e a validação especializada continuam como próximos passos.",
-    "en": "Partial report updated through 3 November: a eucalyptus image-classification prototype, a centralized data structure, a preliminary dichotomous key and GIS forms are available. Component integration and expert validation remain next steps."
+    "pt": "O repositório documenta um classificador experimental de eucalipto, o processamento de dados históricos, indicadores climáticos preliminares, um diagrama de chave dicotómica e protótipos de recolha/mapa. Os resultados de imagem não são validação em campo; a integração e validação especializada continuam pendentes.",
+    "en": "The repository documents an experimental eucalyptus classifier, historical-data processing, preliminary climate indicators, a dichotomous-key diagram, and data-collection/map prototypes. Image results are not field validation; integration and expert validation remain pending."
   },
   "metrics": [
     {
@@ -22,8 +22,8 @@
       },
       "value": "85 → 529",
       "note": {
-        "pt": "Fotografias originais → imagens após data augmentation · 6 classes",
-        "en": "Original photographs → images after data augmentation · 6 classes"
+        "pt": "85 originais + 444 aumentadas · 6 classes; treino/avaliação: 423/106",
+        "en": "85 originals + 444 augmented · 6 classes; training/evaluation: 423/106"
       }
     },
     {
@@ -31,10 +31,13 @@
         "pt": "ResNet50 · accuracy de avaliação reportada",
         "en": "ResNet50 · reported evaluation accuracy"
       },
-      "value": "99,06%",
+      "value": {
+        "pt": "99,06%",
+        "en": "99.06%"
+      },
       "note": {
-        "pt": "Protótipo com imagens de eucalipto · não equivale a validação em campo",
-        "en": "Prototype using eucalyptus images · not equivalent to field validation"
+        "pt": "Avaliação reportada em 106 imagens · não equivale a validação independente em campo",
+        "en": "Reported evaluation on 106 images · not equivalent to independent field validation"
       }
     },
     {
@@ -42,10 +45,13 @@
         "pt": "EfficientNet-B0 · accuracy de avaliação reportada",
         "en": "EfficientNet-B0 · reported evaluation accuracy"
       },
-      "value": "88,68%",
+      "value": {
+        "pt": "88,68%",
+        "en": "88.68%"
+      },
       "note": {
-        "pt": "Protótipo com imagens de eucalipto · não equivale a validação em campo",
-        "en": "Prototype using eucalyptus images · not equivalent to field validation"
+        "pt": "Avaliação reportada em 106 imagens · não equivale a validação independente em campo",
+        "en": "Reported evaluation on 106 images · not equivalent to independent field validation"
       }
     },
     {
@@ -53,10 +59,55 @@
         "pt": "Baseline exploratório CoLeaf (dados externos)",
         "en": "Exploratory CoLeaf baseline (external data)"
       },
-      "value": "60,87%",
+      "value": {
+        "pt": "60,87%",
+        "en": "60.87%"
+      },
       "note": {
         "pt": "ResNet50 · macro F1: 48,58% · referência metodológica, não eucalipto",
         "en": "ResNet50 · macro F1: 48.58% · methodological reference, not eucalyptus"
+      }
+    },
+    {
+      "label": {
+        "pt": "Registos históricos processados",
+        "en": "Historical records processed"
+      },
+      "value": {
+        "pt": "144 visitas",
+        "en": "144 visits"
+      },
+      "note": {
+        "pt": "190 amostras foliares · 144 de solo · 154 fichas de diagnóstico visual",
+        "en": "190 foliar samples · 144 soil samples · 154 visual-diagnosis forms"
+      }
+    },
+    {
+      "label": {
+        "pt": "Resultados de análises laboratoriais",
+        "en": "Laboratory analysis values"
+      },
+      "value": {
+        "pt": "3.787 valores",
+        "en": "3,787 values"
+      },
+      "note": {
+        "pt": "2.050 foliares + 1.737 de solo · processamento histórico documentado",
+        "en": "2,050 foliar + 1,737 soil · documented historical processing"
+      }
+    },
+    {
+      "label": {
+        "pt": "Correspondência dos dados climáticos",
+        "en": "Climate data matches"
+      },
+      "value": {
+        "pt": "144/144 visitas",
+        "en": "144/144 visits"
+      },
+      "note": {
+        "pt": "Correspondência estrutural · 21 células vazias e validação científica pendente",
+        "en": "Structural matching · 21 empty cells and scientific validation pending"
       }
     }
   ],
@@ -66,6 +117,10 @@
       "title": {
         "pt": "Âmbito e metas do EucaNutri",
         "en": "EucaNutri scope and goals"
+      },
+      "description": {
+        "pt": "Define o problema que o projeto pretende apoiar, os utilizadores de campo e os componentes previstos: fotografias, chave de sintomas, análises de folha e solo, contexto ambiental e espacial, e um relatório por observação.",
+        "en": "Defines the problem the project aims to support, its field users, and the planned components: photographs, a symptom key, leaf and soil analyses, environmental and spatial context, and a report for each observation."
       },
       "status": "complete",
       "status_label": {
@@ -87,14 +142,18 @@
         "pt": "Estudo exploratório de visão computacional (CoLeaf)",
         "en": "Exploratory computer-vision study (CoLeaf)"
       },
+      "description": {
+        "pt": "Estudo metodológico com o conjunto externo CoLeaf-DB: explora a qualidade das imagens, duplicados e treino de uma ResNet50. Serve de referência para desenvolver experiências futuras; não é um modelo treinado nem validado para eucalipto.",
+        "en": "Methodological study using the external CoLeaf-DB dataset: it explores image quality, duplicates, and ResNet50 training. It is a reference for future experiments, not a model trained or validated for eucalyptus."
+      },
       "status": "complete",
       "status_label": {
         "pt": "Concluído · referência externa",
         "en": "Complete · external reference"
       },
       "evidence": {
-        "pt": "Experiência documentada: 617 imagens originais, 591 únicas e 585 elegíveis; ResNet50 com 60,87% de accuracy e 48,58% de macro F1 no teste (n=92).",
-        "en": "Documented experiment: 617 original images, 591 unique and 585 eligible; ResNet50 achieved 60.87% accuracy and 48.58% macro F1 on the test set (n=92)."
+        "pt": "O estudo selecionou 585 de 617 imagens originais (591 únicas). No teste, a ResNet50 obteve 60,87% de accuracy e 48,58% de macro F1. O artigo de referência reporta 87,75%, mas as configurações não são diretamente comparáveis.",
+        "en": "The study selected 585 of 617 original images (591 unique). On the test set, ResNet50 achieved 60.87% accuracy and 48.58% macro F1. The reference paper reports 87.75%, but the configurations are not directly comparable."
       },
       "next": {
         "pt": "Usar como referência metodológica; não apresentar este resultado como modelo validado para eucalipto.",
@@ -107,18 +166,22 @@
         "pt": "Extração e verificação dos indicadores climáticos",
         "en": "Climate indicator extraction and verification"
       },
+      "description": {
+        "pt": "O fluxo associa indicadores anuais de temperatura, precipitação, evaporação potencial e humidade do solo às visitas históricas. Também documenta indicadores derivados, como balanço hídrico, amplitude térmica e gradiente de humidade; métodos, unidades e fonte dos dados ainda precisam de confirmação.",
+        "en": "The workflow associates annual temperature, precipitation, potential evaporation, and soil-moisture indicators with historical visits. It also documents derived indicators such as water balance, thermal range, and moisture gradient; methods, units, and data source still need confirmation."
+      },
       "status": "in_progress",
       "status_label": {
-        "pt": "Em progresso · cobertura incompleta",
-        "en": "In progress · incomplete coverage"
+        "pt": "Dados preliminares · validação pendente",
+        "en": "Preliminary data · validation pending"
       },
       "evidence": {
-        "pt": "O CSV contém 144 linhas para 144 localizações, distribuídas pelos anos 2019–2025. Face ao alvo de 144 localizações × 7 anos (1.008 linhas), a cobertura bruta é 14,3%; há ainda 21 campos vazios. As coordenadas também exigem revisão antes de publicação.",
-        "en": "The CSV contains 144 rows for 144 locations across 2019–2025. Against a target of 144 locations × 7 years (1,008 rows), raw coverage is 14.3%; 21 fields are empty. Coordinates also require review before publication."
+        "pt": "O CSV contém 144 registos climáticos associados às 144 visitas históricas (144/144 correspondências estruturais) e 21 células vazias. Isto não significa que faltem 864 registos: um painel anual completo de sete anos não é necessariamente necessário. A documentação refere ERA5-Land, mas o script indica ERA5; agregações, unidades e coordenadas carecem de verificação.",
+        "en": "The CSV contains 144 climate records associated with the 144 historical visits (144/144 structural matches) and 21 empty cells. This does not mean 864 records are missing: a complete seven-year annual panel is not necessarily required. The documentation refers to ERA5-Land, but the script indicates ERA5; aggregations, units, and coordinates require verification."
       },
       "next": {
-        "pt": "Reconciliar as 144 localizações, completar/verificar os 1.008 registos esperados e documentar dados em falta e qualidade espacial.",
-        "en": "Reconcile the 144 locations, complete/verify the expected 1,008 records, and document missing data and spatial quality."
+        "pt": "Confirmar a fonte ERA5/ERA5-Land, rever as 21 células vazias, verificar coordenadas, unidades e métodos de agregação, e documentar a adequação temporal à análise pretendida.",
+        "en": "Confirm the ERA5/ERA5-Land source, review the 21 empty cells, verify coordinates, units, and aggregation methods, and document whether temporal coverage is adequate for the intended analysis."
       }
     },
     {
@@ -127,18 +190,22 @@
         "pt": "Base de dados centralizada",
         "en": "Centralized database"
       },
+      "description": {
+        "pt": "Os scripts de processamento organizam os dados históricos de 2019–2025, normalizam campos e unidades, classificam resultados laboratoriais e verificam a qualidade. A documentação prevê saídas Excel, SQLite e GeoPackage; a estrutura PostgreSQL/Supabase é um componente separado cuja integração continua em desenvolvimento.",
+        "en": "The processing scripts organize 2019–2025 historical data, standardize fields and units, classify laboratory results, and check data quality. The documentation describes Excel, SQLite, and GeoPackage outputs; the PostgreSQL/Supabase structure is a separate component whose integration remains in development."
+      },
       "status": "in_progress",
       "status_label": {
         "pt": "Em desenvolvimento · integração pendente",
         "en": "In development · integration pending"
       },
       "evidence": {
-        "pt": "A estrutura RAIZ/Navigator está a ser desenvolvida em PostgreSQL e Supabase, com relações para parcelas, visitas, fotografias e análises de solo e foliares.",
-        "en": "The RAIZ/Navigator structure is being developed with PostgreSQL and Supabase, relating plots, visits, photographs, and soil and foliar analyses."
+        "pt": "A documentação do processamento histórico regista 144 visitas, 190 amostras foliares, 144 amostras de solo, 154 fichas visuais e 3.787 valores analíticos. Seis scripts descrevem a criação de Excel, SQLite e GeoPackage. O diagrama Supabase mostra parcelas, visitas, fotografias, amostras, diagnósticos e tabelas de referência; não comprova integração operacional.",
+        "en": "The historical-processing documentation records 144 visits, 190 foliar samples, 144 soil samples, 154 visual forms, and 3,787 analytical values. Six scripts describe Excel, SQLite, and GeoPackage generation. The Supabase diagram shows plots, visits, photographs, samples, diagnoses, and reference tables; it does not prove operational integration."
       },
       "next": {
-        "pt": "Completar e testar a ligação entre observações GIS, registos laboratoriais, fotografias e base de dados.",
-        "en": "Complete and test the connection between GIS observations, laboratory records, photographs, and the database."
+        "pt": "Validar o esquema PostgreSQL/Supabase e ligar de forma testada visitas GIS, resultados laboratoriais e armazenamento/recuperação de fotografias.",
+        "en": "Validate the PostgreSQL/Supabase schema and test connections among GIS visits, laboratory results, and photograph storage/retrieval."
       }
     },
     {
@@ -147,14 +214,18 @@
         "pt": "Protótipo de classificação de imagens de eucalipto",
         "en": "Eucalyptus image-classification prototype"
       },
+      "description": {
+        "pt": "Classificador experimental para seis classes (N, P, K, B, normal e não nutricional), treinado com fotografias de folhas de eucalipto e disponibilizado numa aplicação interativa. Foram ainda documentadas regras agronómicas iniciais baseadas no estado da folha e na localização dos sintomas.",
+        "en": "Experimental classifier for six classes (N, P, K, B, normal, and non-nutritional), trained on eucalyptus leaf photographs and made available through an interactive application. Initial agronomic rules based on leaf condition and symptom location are also documented."
+      },
       "status": "in_progress",
       "status_label": {
         "pt": "Protótipo funcional · validação pendente",
         "en": "Functional prototype · validation pending"
       },
       "evidence": {
-        "pt": "O relatório regista 85 fotografias originais expandidas para 529 imagens por data augmentation em seis classes; o protótipo foi disponibilizado no Hugging Face Spaces. As accuracies reportadas são 99,06% para ResNet50 e 88,68% para EfficientNet-B0.",
-        "en": "The report records 85 original photographs expanded to 529 images by data augmentation across six classes; the prototype was deployed on Hugging Face Spaces. Reported accuracy is 99.06% for ResNet50 and 88.68% for EfficientNet-B0."
+        "pt": "O conjunto tem 85 fotografias originais e 444 imagens aumentadas (529 no total); os notebooks indicam 423 imagens de treino, 106 de avaliação e 10 épocas. Accuracy reportada: 99,06% (ResNet50) e 88,68% (EfficientNet-B0). São resultados experimentais, não validação independente em campo.",
+        "en": "The dataset has 85 original photographs and 444 augmented images (529 total); the notebooks report 423 training images, 106 evaluation images, and 10 epochs. Reported accuracy: 99.06% (ResNet50) and 88.68% (EfficientNet-B0). These are experimental results, not independent field validation."
       },
       "next": {
         "pt": "Documentar a avaliação e validar generalização com observações adicionais; não interpretar as métricas como diagnóstico confirmado.",
@@ -167,14 +238,18 @@
         "pt": "Chave dicotómica preliminar",
         "en": "Preliminary dichotomous key"
       },
+      "description": {
+        "pt": "O diagrama propõe perguntas sobre sintomas visíveis, causas alternativas (seca, geada, encharcamento, herbicidas, pragas e doenças) e idade/forma das folhas. Conduz a hipóteses para N, P, K, B ou a um resultado inconclusivo, que recomenda análise laboratorial e avaliação do local.",
+        "en": "The diagram proposes questions about visible symptoms, alternative causes (drought, frost, waterlogging, herbicides, pests, and diseases), and leaf age or shape. It leads to hypotheses for N, P, K, B, or an inconclusive outcome that recommends laboratory analysis and site assessment."
+      },
       "status": "in_progress",
       "status_label": {
         "pt": "Estrutura inicial · validação pendente",
         "en": "Initial structure · validation pending"
       },
       "evidence": {
-        "pt": "Foi preparado um diagrama preliminar para N, P, K e B, com características dos sintomas e possíveis causas não nutricionais.",
-        "en": "A preliminary diagram for N, P, K and B was prepared, covering symptom characteristics and possible non-nutritional causes."
+        "pt": "Está disponível um fluxograma visual com percursos preliminares para quatro nutrientes e um resultado inconclusivo. A pasta dichotomous_key contém apenas documentação placeholder; não está documentada uma interface interativa nem validação por especialista.",
+        "en": "A visual flowchart is available with preliminary paths for four nutrients and an inconclusive outcome. The dichotomous_key folder contains placeholder documentation only; an interactive interface and expert validation are not documented."
       },
       "next": {
         "pt": "Completar e testar as regras de avaliação e validar os percursos com o especialista de domínio.",
@@ -187,18 +262,22 @@
         "pt": "Formulários de avaliação GIS/QField",
         "en": "GIS/QField assessment forms"
       },
+      "description": {
+        "pt": "O repositório inclui um mapa exploratório das visitas e um formulário Streamlit para recolha de dados (parcela, árvore, sintomas, localização GPS, fotografia e notas). São protótipos distintos: não há prova documentada de ligação ponta a ponta a QField, à base central e aos registos laboratoriais.",
+        "en": "The repository includes an exploratory visit map and a Streamlit data-collection form (plot, tree, symptoms, GPS location, photograph, and notes). These are separate prototypes: end-to-end connection to QField, the central database, and laboratory records is not documented."
+      },
       "status": "in_progress",
       "status_label": {
-        "pt": "Estruturados · ligação pendente",
-        "en": "Structured · connection pending"
+        "pt": "Protótipos disponíveis · integração por validar",
+        "en": "Prototypes available · integration to verify"
       },
       "evidence": {
-        "pt": "O formulário de campo foi estruturado para observações, sintomas e revisão técnica; os polígonos das parcelas são a referência espacial para visitas, fotografias e análises.",
-        "en": "The field form was structured for observations, symptoms and technical review; plot polygons are the spatial reference for visits, photographs and analyses."
+        "pt": "O mapa HTML inclui filtros e resumos espaciais; a aplicação de campo prevê submissão PostgreSQL via DATABASE_URL. No código, a classe prevista pela IA e o caminho da fotografia são simulados, pelo que a submissão não demonstra diagnóstico nem armazenamento real da imagem.",
+        "en": "The HTML map includes filters and spatial summaries; the field app supports PostgreSQL submission through DATABASE_URL. In the code, the AI class and photograph path are simulated, so submission does not demonstrate a real diagnosis or image storage."
       },
       "next": {
-        "pt": "Ligar as observações de QGIS/QField à base Supabase e testar a associação de fotografias e registos.",
-        "en": "Connect QGIS/QField observations to the Supabase database and test photograph and record associations."
+        "pt": "Confirmar os campos e a origem dos dados do mapa; substituir saídas simuladas, implementar armazenamento de fotografias e testar a ligação real à base de dados e ao fluxo GIS.",
+        "en": "Confirm map fields and data provenance; replace simulated outputs, implement photograph storage, and test the actual database and GIS workflow."
       }
     },
     {
@@ -207,14 +286,18 @@
         "pt": "Fluxo integrado e relatório por observação",
         "en": "Integrated workflow and per-observation report"
       },
+      "description": {
+        "pt": "A proposta combina previsão visual, respostas à chave, análises laboratoriais, condições ambientais e contexto espacial. O relatório pretendido deve apresentar hipóteses, evidências, validação técnica e recomendações de gestão; o fluxo ilustrado é conceptual.",
+        "en": "The proposal combines visual predictions, key responses, laboratory analyses, environmental conditions, and spatial context. The intended report should present hypotheses, evidence, technical validation, and management recommendations; the illustrated workflow is conceptual."
+      },
       "status": "not_started",
       "status_label": {
         "pt": "Por iniciar",
         "en": "Not started"
       },
       "evidence": {
-        "pt": "O relatório com fotografia, hipóteses, evidências e limitações é um objetivo do README; não há fluxo integrado validado documentado.",
-        "en": "A report with a photo, hypotheses, evidence and limitations is a README goal; no validated integrated workflow is documented."
+        "pt": "O README e o diagrama descrevem o entregável, mas os componentes ainda não estão ligados num fluxo executável nem há relatório por observação validado documentado.",
+        "en": "The README and diagram describe the deliverable, but the components are not yet connected in an executable workflow and no validated per-observation report is documented."
       },
       "next": {
         "pt": "Integrar os componentes após validar dados, chave, modelo e recolha; testar exportação com casos revistos por especialista.",
@@ -234,16 +317,16 @@
         "en": "Partial report with progress documented through 3 November 2026. It summarizes work on image classification, scientific research, database development, geospatial organization and environmental information."
       },
       "done": {
-        "pt": "Foi desenvolvido um classificador de eucalipto com 85 fotografias originais aumentadas para 529 imagens em seis classes; foram reportadas accuracies de avaliação de 99,06% (ResNet50) e 88,68% (EfficientNet-B0), e disponibilizado um protótipo no Hugging Face Spaces. O estudo CoLeaf foi concluído como referência exploratória externa (60,87% accuracy; 48,58% macro F1). Avançaram também a estrutura PostgreSQL/Supabase, a chave preliminar, os formulários GIS/QField e o workflow de extração ERA5.",
-        "en": "A eucalyptus classifier was developed from 85 original photographs expanded to 529 images across six classes; reported evaluation accuracy was 99.06% (ResNet50) and 88.68% (EfficientNet-B0), and a prototype was deployed on Hugging Face Spaces. The CoLeaf study was completed as an external exploratory reference (60.87% accuracy; 48.58% macro F1). The PostgreSQL/Supabase structure, preliminary key, GIS/QField forms and ERA5 extraction workflow also progressed."
+        "pt": "Os notebooks documentam 85 fotografias originais e 444 aumentadas em seis classes, com avaliação reportada de 99,06% (ResNet50) e 88,68% (EfficientNet-B0). O estudo CoLeaf reporta 60,87% de accuracy e 48,58% de macro F1 em dados externos. O processamento histórico documenta 144 visitas e 3.787 valores laboratoriais; o CSV climático associa 144/144 visitas, com 21 células vazias. Existem ainda um diagrama preliminar da chave, um mapa e um formulário de campo.",
+        "en": "The notebooks document 85 original and 444 augmented photographs across six classes, with reported evaluation accuracy of 99.06% (ResNet50) and 88.68% (EfficientNet-B0). The CoLeaf study reports 60.87% accuracy and 48.58% macro F1 on external data. Historical processing documents 144 visits and 3,787 laboratory values; the climate CSV matches 144/144 visits, with 21 empty cells. A preliminary key diagram, map, and field form are also available."
       },
       "learn": {
         "pt": "Os resultados CoLeaf usam dados externos e não representam desempenho em eucalipto. As métricas do classificador de eucalipto são resultados de avaliação reportados, não validação independente em campo. As 529 imagens incluem data augmentation de 85 fotografias originais. A chave ainda é preliminar e as componentes GIS, base de dados, fotografia, laboratório e clima não estão integradas.",
         "en": "CoLeaf results use external data and do not represent eucalyptus performance. The eucalyptus classifier metrics are reported evaluation results, not independent field validation. The 529 images include data augmentation from 85 original photographs. The key is still preliminary, and GIS, database, photography, laboratory and climate components are not yet integrated."
       },
       "next": {
-        "pt": "Completar e testar as regras da chave; ligar QGIS/QField ao Supabase; integrar os dados ambientais com os históricos laboratoriais e espaciais; definir armazenamento, recuperação e validação das fotografias; e combinar as componentes num fluxo de avaliação nutricional.",
-        "en": "Complete and test the key rules; connect QGIS/QField to Supabase; integrate environmental data with historical laboratory and spatial records; establish photograph storage, retrieval and validation; and combine the components into a nutritional assessment workflow."
+        "pt": "Validar os indicadores climáticos e o conjunto de avaliação de imagens; rever a chave com especialista; ligar e testar recolha GIS, base de dados e análises; substituir saídas simuladas e implementar fotografias; só depois validar o relatório integrado.",
+        "en": "Validate climate indicators and the image evaluation set; review the key with a domain expert; connect and test GIS collection, database, and analyses; replace simulated outputs and implement photograph storage; then validate the integrated report."
       }
     },
     {
@@ -271,17 +354,20 @@
     }
   ],
   "sources": [
-    "EucaNutri_Biweekly_Progress_Report_23Oct-05Nov2026.docx",
     "README.md",
     "CoLeaf_Study/README.md",
     "climate_data/README.md",
     "climate_data/clima_indicadores.csv",
     "field_app/app.py",
-    "image_dataset/metadata.csv",
+    "image_dataset/README.md",
     "dichotomous_key/README.md",
     "soil_data/README.md",
     "analysis/README.md",
     "dashboard/maps/mapa_carencias.html",
+    "dashboard/media/database_architecture.png",
+    "dashboard/media/eucanutri-dichotomous-key.png",
+    "dashboard/media/eucanutri-integrated-workflow.png",
+    "Scr/README.md",
     "Scr/clean_data.py",
     "Scr/quality_checks.py",
     "climate_data/EucaNutri_Preliminary_EDA.ipynb"

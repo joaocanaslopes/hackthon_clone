@@ -191,12 +191,12 @@ The code license will be defined by the team. Making the code available does not
 
 `dashboard/`: static prototype with a project overview and a biweekly update based on goals, documented results, and available evidence.
 
-`dashboard/data/progress.json`: source for the status shown under **Project Progress**. Update the reporting period, results, limitations, metrics, and milestone statuses after reviewing the project documentation and artifacts. Status is not calculated from commits, authors, or changed folders. No overall completion percentage is shown because milestones have different criteria.
+`dashboard/data/progress.json`: source for the results shown on the home page and under **Project Progress**. Each milestone includes a description of its scope, documented evidence, status, and next step. Update these fields, the reporting period, metrics, and limitations after reviewing the project documentation and artifacts. Status is not calculated from commits, authors, or changed folders. No overall completion percentage is shown because milestones have different criteria.
 
 The current update distinguishes:
 
-- The CoLeaf experimental baseline (external data) from reported results for the prototype using coffee images; the latter do not constitute field diagnostic validation.
-- ERA5-Land data coverage against the target of 144 locations × 7 years, including missing fields.
+- The CoLeaf experimental baseline (external data) from reported results for the prototype using eucalyptus images; neither result constitutes independent field diagnostic validation.
+- The 144 climate records structurally matched to historical visits from a hypothetical complete 144-location × 7-year panel; the panel is not assumed to be required, and source, missing fields, coordinates, units, and aggregation still require verification.
 - Challenge targets (including the anticipated 140–160 plots) from actual records that have been validated.
 - Reported evaluation metrics and data augmentation from independently validated results.
 
@@ -228,7 +228,7 @@ python3 scripts/generate_indicators.py
 python3 -m http.server 8000 --directory dashboard
 ```
 
-Open `http://localhost:8000` and verify that **Project Progress** shows the biweekly report, evidence-based milestones, and explicit limitations. The home page includes the report figures and distinguishes reported prototype metrics from field validation.
+Open `http://localhost:8000` and verify that the home page and **Project Progress** show the same documented metrics. Each milestone should explain its scope below the title and separate documented results from next steps; reported prototype metrics must remain clearly distinguished from field validation.
 
 ## Privacy and Accuracy
 
