@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-04",
+  "updated_at": "2026-11-05",
   "reporting_period": {
-    "week": "2026-10-23_2026-11-05",
-    "start_date": "2026-10-23",
+    "week": "2026-11-05",
+    "start_date": "2026-11-05",
     "end_date": "2026-11-05",
     "label": {
-      "pt": "23 out. – 5 nov. 2026",
-      "en": "23 Oct – 5 Nov 2026"
+      "pt": "Atualização · 5 nov. 2026",
+      "en": "Update · 5 Nov 2026"
     }
   },
   "summary": {
@@ -245,6 +245,29 @@
         "pt": "Completar e testar as regras da chave; ligar QGIS/QField ao Supabase; integrar os dados ambientais com os históricos laboratoriais e espaciais; definir armazenamento, recuperação e validação das fotografias; e combinar as componentes num fluxo de avaliação nutricional.",
         "en": "Complete and test the key rules; connect QGIS/QField to Supabase; integrate environmental data with historical laboratory and spatial records; establish photograph storage, retrieval and validation; and combine the components into a nutritional assessment workflow."
       }
+    },
+    {
+      "id": "2026-11-05",
+      "title": {
+        "pt": "Atualização técnica · 5 de novembro",
+        "en": "Technical update · 5 November"
+      },
+      "intro": {
+        "pt": "Atualização da plataforma e organização de artefactos; não constitui validação do sistema integrado.",
+        "en": "Platform update and artifact organization; this does not constitute validation of the integrated system."
+      },
+      "done": {
+        "pt": "O Geo Explorer passou a apresentar o mapa interativo com 144 visitas históricas, quatro regiões e filtros nutricionais. Foram adicionados ao repositório seis scripts Python de processamento e qualidade. O notebook exploratório foi movido para climate_data sem alterações ao conteúdo.",
+        "en": "Geo Explorer now displays an interactive map of 144 historical visits across four regions with nutrient filters. Six Python scripts for processing and quality checks were added to the repository. The exploratory notebook was moved to climate_data without content changes."
+      },
+      "learn": {
+        "pt": "A presença de scripts e visualizações não comprova integração completa nem validação dos resultados. A cobertura ERA5 e a generalização do classificador continuam por verificar.",
+        "en": "Available scripts and visualizations do not demonstrate full integration or validated results. ERA5 coverage and classifier generalization still require verification."
+      },
+      "next": {
+        "pt": "Verificar ligações laboratoriais e GIS, validar cobertura climática e rever os componentes com a equipa.",
+        "en": "Verify laboratory and GIS links, validate climate coverage, and review components with the team."
+      }
     }
   ],
   "sources": [
@@ -257,6 +280,10 @@
     "image_dataset/metadata.csv",
     "dichotomous_key/README.md",
     "soil_data/README.md",
-    "analysis/README.md"
+    "analysis/README.md",
+    "dashboard/maps/mapa_carencias.html",
+    "Scr/clean_data.py",
+    "Scr/quality_checks.py",
+    "climate_data/EucaNutri_Preliminary_EDA.ipynb"
   ]
 }
