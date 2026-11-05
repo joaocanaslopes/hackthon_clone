@@ -1,3 +1,13 @@
+## Local Test
+
+From the repository root:
+
+```bash
+python3 scripts/generate_indicators.py
+python3 -m http.server 8000 --directory dashboard
+```
+
+Open `http://localhost:8000` and verify that the home page and **Project Progress** show the same documented metrics. Each milestone should explain its scope below the title and separate documented results from next steps; reported prototype metrics must remain clearly distinguished from field validation.
 # EucaNutri Diagnostics 🌿
 
 Nutritional diagnosis support system for eucalyptus trees — Green Data Science Hackathon 2026 | RAIZ
@@ -218,17 +228,6 @@ For Git-connected Pages projects:
 | Build command | `python3 scripts/generate_indicators.py` |
 | Build output directory | `dashboard` |
 | Production branch | `main` (if your primary branch is named `main`) |
-
-## Local Test
-
-From the repository root:
-
-```bash
-python3 scripts/generate_indicators.py
-python3 -m http.server 8000 --directory dashboard
-```
-
-Open `http://localhost:8000` and verify that the home page and **Project Progress** show the same documented metrics. Each milestone should explain its scope below the title and separate documented results from next steps; reported prototype metrics must remain clearly distinguished from field validation.
 
 ## Privacy and Accuracy
 
