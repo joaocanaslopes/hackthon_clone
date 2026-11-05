@@ -28,6 +28,38 @@ Data augmentation was used to expand the original dataset, applying transformati
 
 The original RAIZ/Navigator photographs are not included in this repository.
 
+## Dataset Availability and Storage
+
+The original and augmented eucalyptus image datasets are maintained in the team's shared Nextcloud workspace, accessible to authorised project members.
+
+### Original Dataset
+
+**Nextcloud location:** `Problem2026-03/data/original/BD_fotos/`
+
+The original dataset contains 85 eucalyptus photographs organised into six folders corresponding to the classification classes: B, K, N, P, normal and non-nutritional.
+
+These photographs were provided by RAIZ/Navigator and are not stored in the GitHub repository.
+
+### Augmented Dataset
+
+**Nextcloud location:** `Problem2026-03/data/Processed/images/Dataset_Aumentado.zip`
+
+The augmented dataset contains 529 images, comprising 85 original photographs and 444 augmented images.
+
+The dataset was generated using the `Albumentations_hackthon.ipynb` notebook, preserving the original image augmentation transformations and class distribution.
+
+The augmentation process uses random transformations. Therefore, subsequent executions may generate different image variations while maintaining the same number of images per class.
+
+The dataset stored in Nextcloud was regenerated from the original photographs, reproducing the documented class distribution. It should not be assumed to contain exactly the same augmented images used during the original model training.
+
+### Data Storage and Access
+
+- **Nextcloud:** Original photographs and augmented image dataset.
+- **GitHub:** Data augmentation notebooks, training notebooks and technical documentation.
+- **Hugging Face Spaces:** Trained model checkpoints and interactive classification prototype.
+
+The original and augmented photographs are not included in the GitHub repository.
+
 ## Model Training and Evaluation
 
 Two convolutional neural network architectures were trained and evaluated using the augmented eucalyptus image dataset.
@@ -73,9 +105,17 @@ The trained model checkpoints are hosted on Hugging Face Spaces:
 
 The notebooks document the experimental training workflow. The Hugging Face application provides access to the deployed models without requiring users to repeat the training process.
 
+To reproduce the dataset preparation process, authorised project members can retrieve the original photographs from Nextcloud and execute the augmentation notebook in Google Colab.
+
+The regenerated dataset may differ from the images used in the original training due to random augmentation. Consequently, reproducing the exact evaluation metrics may require the original training dataset, random seeds and experimental configuration.
+
 ## Limitations and Future Development
 
 The current prototype focuses on image-based classification supported by initial agronomic rules. Further development will investigate integration with the complete dichotomous key, field observations, foliar and soil analyses, and environmental information.
+
+The reported evaluation results are based on the experimental dataset and should not be interpreted as validated diagnostic performance on independent field observations.
+
+Further evaluation should consider independent photographs and prevent related images derived from the same original photograph from appearing in both training and evaluation sets.
 
 The system is intended to support nutritional assessment and technical interpretation, rather than replace specialist diagnosis.
 
