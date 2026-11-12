@@ -56,16 +56,16 @@
     },
     {
       "label": {
-        "pt": "Baseline exploratório CoLeaf (dados externos)",
-        "en": "Exploratory CoLeaf baseline (external data)"
+        "pt": "Estudo metodológico de classificação de imagens · CoLeaf",
+        "en": "Exploratory image-classification study · CoLeaf"
       },
       "value": {
         "pt": "60,87%",
         "en": "60.87%"
       },
       "note": {
-        "pt": "ResNet50 · macro F1: 48,58% · referência metodológica, não eucalipto",
-        "en": "ResNet50 · macro F1: 48.58% · methodological reference, not eucalyptus"
+        "pt": "ResNet50 · macro F1: 48,58% · folhas de café, não modelo EucaNutri",
+        "en": "ResNet50 · macro F1: 48.58% · coffee leaves, not the EucaNutri model"
       }
     },
     {
@@ -307,6 +307,72 @@
   ],
   "weekly_updates": [
     {
+      "id": "2026-10-09_2026-10-14",
+      "period": {
+        "start_date": "2026-10-09",
+        "end_date": "2026-10-14",
+        "label": {
+          "pt": "9–14 out. 2026",
+          "en": "9–14 Oct 2026"
+        }
+      },
+      "title": {
+        "pt": "Relatório semanal 1 · 9–14 outubro",
+        "en": "Weekly Report 1 · 9–14 October"
+      },
+      "intro": {
+        "pt": "Definição do problema, necessidades da RAIZ/Navigator e desenho das duas interfaces propostas: recolha em campo e exploração no computador.",
+        "en": "Business understanding, RAIZ/Navigator requirements, and two proposed interfaces: field collection and desktop exploration."
+      },
+      "done": {
+        "pt": "Dados RAIZ 2019–2025 processados: 144 visitas e 3.787 valores analíticos validados face aos ficheiros originais; Excel, SQLite e GeoPackage preparados. Revisão científica de N, P, K e B e proposta inicial da arquitetura e pipeline.",
+        "en": "RAIZ 2019–2025 data processed: 144 visits and 3,787 analytical values checked against original files; Excel, SQLite and GeoPackage prepared. Scientific review of N, P, K and B and initial architecture and pipeline proposals."
+      },
+      "learn": {
+        "pt": "Coordenadas e zonamento atualizados estavam pendentes; era necessário obter mais fotografias e definir critérios científicos para distinguir causas de sintomas.",
+        "en": "Updated coordinates and zoning were pending; more photographs and scientifically supported criteria to distinguish symptom causes were needed."
+      },
+      "next": {
+        "pt": "Desenvolver chave dicotómica, avaliar dados ambientais, obter fotografias, aprofundar a estrutura geoespacial e os protótipos de interface.",
+        "en": "Develop the dichotomous key, assess environmental data, obtain photographs, and advance geospatial and interface prototypes."
+      }
+    },
+    {
+      "id": "2026-10-19_2026-10-22",
+      "period": {
+        "start_date": "2026-10-19",
+        "end_date": "2026-10-22",
+        "label": {
+          "pt": "19–22 out. 2026",
+          "en": "19–22 Oct 2026"
+        }
+      },
+      "title": {
+        "pt": "Relatório semanal 2 · 19–22 outubro",
+        "en": "Weekly Report 2 · 19–22 October"
+      },
+      "intro": {
+        "pt": "Da preparação inicial aos primeiros protótipos GIS, formulários de campo, extração ERA5 e auditoria das imagens CoLeaf.",
+        "en": "From initial preparation to GIS prototypes, field forms, preliminary ERA5 extraction and CoLeaf image auditing."
+      },
+      "done": {
+        "pt": "Foram incorporadas coordenadas disponíveis, preparada uma chave preliminar e formulários QGIS/QField, criado um protótipo Streamlit e extraídos indicadores climáticos preliminares para 144 locais. O estudo CoLeaf verificou 507 imagens RGB e identificou duplicados; ainda não tinha treinado um modelo. Foram recebidas fotografias de eucalipto da RAIZ.",
+        "en": "Available coordinates were added; a preliminary key, QGIS/QField forms and a Streamlit prototype were prepared; preliminary climate indicators were extracted for 144 locations. CoLeaf audited 507 RGB images and detected duplicates; no model had yet been trained. RAIZ eucalyptus photographs were received."
+      },
+      "learn": {
+        "pt": "A chave e os formulários ainda não tinham validação completa; agregação ERA5, armazenamento de fotografias e persistência na base exigiam testes.",
+        "en": "The key and forms still needed validation; ERA5 aggregation, photograph storage and database persistence required testing."
+      },
+      "next": {
+        "pt": "Validar a chave e o formulário, verificar indicadores ERA5, auditar as imagens de eucalipto e iniciar experiências controladas de classificação.",
+        "en": "Validate the key and forms, check ERA5 indicators, audit eucalyptus photographs and begin controlled classification experiments."
+      },
+      "media": [
+        "media/vid_1.mp4",
+        "media/vid_2.mp4"
+      ]
+    },
+    {
       "id": "2026-10-23_2026-11-05",
       "title": {
         "pt": "Balanço quinzenal · 23 de outubro a 5 de novembro",
@@ -327,8 +393,37 @@
       "next": {
         "pt": "Validar os indicadores climáticos e o conjunto de avaliação de imagens; rever a chave com especialista; ligar e testar recolha GIS, base de dados e análises; substituir saídas simuladas e implementar fotografias; só depois validar o relatório integrado.",
         "en": "Validate climate indicators and the image evaluation set; review the key with a domain expert; connect and test GIS collection, database, and analyses; replace simulated outputs and implement photograph storage; then validate the integrated report."
+      },
+      "period": {
+        "start_date": "2026-10-23",
+        "end_date": "2026-11-05",
+        "label": {
+          "pt": "23 out. – 5 nov. 2026",
+          "en": "23 Oct – 5 Nov 2026"
+        }
       }
-    },
+    }
+  ],
+  "sources": [
+    "README.md",
+    "CoLeaf_Study/README.md",
+    "climate_data/README.md",
+    "climate_data/clima_indicadores.csv",
+    "field_app/app.py",
+    "image_dataset/README.md",
+    "dichotomous_key/README.md",
+    "soil_data/README.md",
+    "analysis/README.md",
+    "dashboard/maps/mapa_carencias.html",
+    "dashboard/media/database_architecture.png",
+    "dashboard/media/eucanutri-dichotomous-key.png",
+    "dashboard/media/eucanutri-integrated-workflow.png",
+    "Scr/README.md",
+    "Scr/clean_data.py",
+    "Scr/quality_checks.py",
+    "climate_data/EucaNutri_Preliminary_EDA.ipynb"
+  ],
+  "technical_updates": [
     {
       "id": "2026-11-05",
       "title": {
@@ -352,24 +447,5 @@
         "en": "Verify laboratory and GIS links, validate climate coverage, and review components with the team."
       }
     }
-  ],
-  "sources": [
-    "README.md",
-    "CoLeaf_Study/README.md",
-    "climate_data/README.md",
-    "climate_data/clima_indicadores.csv",
-    "field_app/app.py",
-    "image_dataset/README.md",
-    "dichotomous_key/README.md",
-    "soil_data/README.md",
-    "analysis/README.md",
-    "dashboard/maps/mapa_carencias.html",
-    "dashboard/media/database_architecture.png",
-    "dashboard/media/eucanutri-dichotomous-key.png",
-    "dashboard/media/eucanutri-integrated-workflow.png",
-    "Scr/README.md",
-    "Scr/clean_data.py",
-    "Scr/quality_checks.py",
-    "climate_data/EucaNutri_Preliminary_EDA.ipynb"
   ]
 }
