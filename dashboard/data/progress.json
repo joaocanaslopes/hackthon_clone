@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-05",
+  "updated_at": "2026-11-12",
   "reporting_period": {
-    "week": "2026-11-05",
-    "start_date": "2026-11-05",
-    "end_date": "2026-11-05",
+    "week": "2026-11-12",
+    "start_date": "2026-11-06",
+    "end_date": "2026-11-12",
     "label": {
-      "pt": "Atualização · 5 nov. 2026",
-      "en": "Update · 5 Nov 2026"
+      "pt": "6–12 nov. 2026",
+      "en": "6–12 Nov 2026"
     }
   },
   "summary": {
-    "pt": "O repositório documenta um classificador experimental de eucalipto, o processamento de dados históricos, indicadores climáticos preliminares, um diagrama de chave dicotómica e protótipos de recolha/mapa. Os resultados de imagem não são validação em campo; a integração e validação especializada continuam pendentes.",
-    "en": "The repository documents an experimental eucalyptus classifier, historical-data processing, preliminary climate indicators, a dichotomous-key diagram, and data-collection/map prototypes. Image results are not field validation; integration and expert validation remain pending."
+    "pt": "Esta semana foram reorganizadas no QGIS 175 parcelas, 143 análises de solo e 190 foliares com ligação por id_parcela. O protótipo híbrido Streamlit integra opções contextuais testadas pela equipa. A migração para Supabase e a validação agronómica permanecem pendentes.",
+    "en": "This week QGIS was reorganized around 175 plots, 143 soil analyses and 190 foliar analyses linked by id_parcela. The hybrid Streamlit prototype includes contextual controls tested by the team. Supabase migration and agronomic validation remain pending."
   },
   "metrics": [
     {
@@ -109,6 +109,28 @@
         "pt": "Correspondência estrutural · 21 células vazias e validação científica pendente",
         "en": "Structural matching · 21 empty cells and scientific validation pending"
       }
+    },
+    {
+      "label": {
+        "pt": "Parcelas organizadas no QGIS",
+        "en": "Plots organized in QGIS"
+      },
+      "value": "175",
+      "note": {
+        "pt": "UUIDs por parcela · migração pendente",
+        "en": "Plot UUIDs · migration pending"
+      }
+    },
+    {
+      "label": {
+        "pt": "Análises laboratoriais ligadas às parcelas",
+        "en": "Laboratory analyses linked to plots"
+      },
+      "value": "143 + 190",
+      "note": {
+        "pt": "Solo + folhas no QGIS · integridade a verificar",
+        "en": "Soil + foliar in QGIS · integrity to verify"
+      }
     }
   ],
   "milestones": [
@@ -191,8 +213,8 @@
         "en": "Centralized database"
       },
       "description": {
-        "pt": "Os scripts de processamento organizam os dados históricos de 2019–2025, normalizam campos e unidades, classificam resultados laboratoriais e verificam a qualidade. A documentação prevê saídas Excel, SQLite e GeoPackage; a estrutura PostgreSQL/Supabase é um componente separado cuja integração continua em desenvolvimento.",
-        "en": "The processing scripts organize 2019–2025 historical data, standardize fields and units, classify laboratory results, and check data quality. The documentation describes Excel, SQLite, and GeoPackage outputs; the PostgreSQL/Supabase structure is a separate component whose integration remains in development."
+        "pt": "A estrutura QGIS foi reorganizada para ligar análises laboratoriais diretamente às parcelas, separadas das visitas de diagnóstico. O Supabase mantém a estrutura anterior e a migração está pendente.",
+        "en": "The QGIS structure was reorganized to link laboratory analyses directly to plots, separately from diagnostic visits. Supabase still holds the previous structure; migration is pending."
       },
       "status": "in_progress",
       "status_label": {
@@ -200,12 +222,12 @@
         "en": "In development · integration pending"
       },
       "evidence": {
-        "pt": "A documentação do processamento histórico regista 144 visitas, 190 amostras foliares, 144 amostras de solo, 154 fichas visuais e 3.787 valores analíticos. Seis scripts descrevem a criação de Excel, SQLite e GeoPackage. O diagrama Supabase mostra parcelas, visitas, fotografias, amostras, diagnósticos e tabelas de referência; não comprova integração operacional.",
-        "en": "The historical-processing documentation records 144 visits, 190 foliar samples, 144 soil samples, 154 visual forms, and 3,787 analytical values. Six scripts describe Excel, SQLite, and GeoPackage generation. The Supabase diagram shows plots, visits, photographs, samples, diagnoses, and reference tables; it does not prove operational integration."
+        "pt": "QGIS: 175 parcelas, 143 análises de solo e 190 foliares, com id_parcela visível. Relações e completude ainda por validar.",
+        "en": "QGIS: 175 plots, 143 soil analyses and 190 foliar analyses, with id_parcela present. Relationships and completeness still need validation."
       },
       "next": {
-        "pt": "Validar o esquema PostgreSQL/Supabase e ligar de forma testada visitas GIS, resultados laboratoriais e armazenamento/recuperação de fotografias.",
-        "en": "Validate the PostgreSQL/Supabase schema and test connections among GIS visits, laboratory results, and photograph storage/retrieval."
+        "pt": "Verificar integridade referencial e preparar migração controlada para Supabase.",
+        "en": "Verify referential integrity and prepare controlled migration to Supabase."
       }
     },
     {
@@ -224,12 +246,12 @@
         "en": "Functional prototype · validation pending"
       },
       "evidence": {
-        "pt": "O conjunto tem 85 fotografias originais e 444 imagens aumentadas (529 no total); os notebooks indicam 423 imagens de treino, 106 de avaliação e 10 épocas. Accuracy reportada: 99,06% (ResNet50) e 88,68% (EfficientNet-B0). São resultados experimentais, não validação independente em campo.",
-        "en": "The dataset has 85 original photographs and 444 augmented images (529 total); the notebooks report 423 training images, 106 evaluation images, and 10 epochs. Reported accuracy: 99.06% (ResNet50) and 88.68% (EfficientNet-B0). These are experimental results, not independent field validation."
+        "pt": "O conjunto tem 85 fotografias originais e 444 imagens aumentadas (529 no total); os notebooks indicam 423 imagens de treino, 106 de avaliação e 10 épocas. Accuracy reportada: 99,06% (ResNet50) e 88,68% (EfficientNet-B0). São resultados experimentais, não validação independente em campo. Nova aplicação Streamlit com botões de contexto testados pela equipa.",
+        "en": "The existing evaluation metrics remain experimental. A new Streamlit application with contextual controls was tested by the team."
       },
       "next": {
-        "pt": "Documentar a avaliação e validar generalização com observações adicionais; não interpretar as métricas como diagnóstico confirmado.",
-        "en": "Document the evaluation and validate generalization with additional observations; do not treat these metrics as confirmed diagnoses."
+        "pt": "Validar pesos contextuais e generalização com imagens independentes.",
+        "en": "Validate contextual weights and generalization using independent images."
       }
     },
     {
@@ -401,6 +423,37 @@
           "pt": "23 out. – 5 nov. 2026",
           "en": "23 Oct – 5 Nov 2026"
         }
+      }
+    },
+    {
+      "id": "2026-11-06_2026-11-12",
+      "period": {
+        "start_date": "2026-11-06",
+        "end_date": "2026-11-12",
+        "label": {
+          "pt": "6–12 nov. 2026",
+          "en": "6–12 Nov 2026"
+        }
+      },
+      "title": {
+        "pt": "Relatório semanal · 6–12 novembro",
+        "en": "Weekly report · 6–12 November"
+      },
+      "intro": {
+        "pt": "Reestruturação dos dados RAIZ no QGIS, evolução da aplicação híbrida e atualização do dashboard.",
+        "en": "RAIZ data restructuring in QGIS, hybrid application development and dashboard updates."
+      },
+      "done": {
+        "pt": "No QGIS foram organizadas 175 parcelas, 143 análises de solo e 190 análises foliares ligadas por id_parcela, corrigindo a interpretação inicial dos dados RAIZ. A aplicação Streamlit foi reorganizada com código no GitHub, pesos no Hugging Face e execução em CPU; a equipa testou os controlos de contexto. O dashboard foi revisto, testado e publicado.",
+        "en": "QGIS now organizes 175 plots, 143 soil analyses and 190 foliar analyses linked through id_parcela, correcting the initial interpretation of RAIZ data. The Streamlit app was reorganized with GitHub code, Hugging Face weights and CPU execution; contextual controls were tested by the team. Dashboard improvements were tested and published."
+      },
+      "learn": {
+        "pt": "A estrutura QGIS ainda não foi migrada para Supabase. Faltam verificações de integridade e completude; a classificação híbrida não tem validação agronómica independente. Há 144 registos de indicadores climáticos e 15 condições catalogadas, mas as tabelas de evidência e regras climáticas continuam vazias.",
+        "en": "The revised QGIS structure has not yet been migrated to Supabase. Referential integrity and completeness need checking; hybrid classification lacks independent agronomic validation. There are 144 climate-indicator records and 15 catalogued conditions, but climate-evidence and climate-rule tables remain empty."
+      },
+      "next": {
+        "pt": "Validar as ligações parcela–análises; preparar a migração QGIS/PostgreSQL; rever os pesos contextuais com especialistas; validar as regras ambientais e integrar recolha QField, fotografias e diagnóstico.",
+        "en": "Validate plot–analysis relationships; prepare QGIS/PostgreSQL migration; review contextual weights with specialists; validate environmental rules and integrate QField collection, photographs and diagnosis."
       }
     }
   ],
