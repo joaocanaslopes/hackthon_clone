@@ -2,96 +2,118 @@
 
 ## Overview
 
-This directory contains the SQL migrations and documentation for the EucaNutri PostgreSQL database hosted on Supabase.
+This directory contains the database schema definitions, migration scripts, and technical documentation for the EucaNutri project.
 
-The database consolidates forest plots, soil and foliar analyses, field visits, photographs, nutritional reference classes, and historical visual diagnoses from RAIZ and QGIS/QField sources.
+The database integrates historical nutritional information provided by RAIZ with spatial data managed through QGIS/QField, supporting the development of a system for identifying potential nutritional deficiencies in eucalyptus.
 
-## Database schemas
+PostgreSQL/PostGIS, hosted on Supabase, provides the relational and spatial data infrastructure.
 
-- `eucanutri` — Target schema for the consolidated EucaNutri database.
-- `public` — Legacy and shared project objects. Migration 15 removes the listed EucaNutri legacy tables while retaining the climate tables and `v_*` views.
-- `eucanutri_staging` — Temporary import schema used by some historical migration scripts. It is not present in the active Supabase database.
+## 1. Database architecture
 
-## Current Supabase status
-
-The Supabase SQL Editor connection was confirmed on 2026-11-16. The database is `postgres`, the active role is `postgres`, and the `eucanutri` schema exists.
-
-The `eucanutri` schema contains these seven tables:
-
-- `analises_folhas`
-- `analises_solo`
-- `diagnose_visual`
-- `fotografias`
-- `parcelas_talhoes`
-- `referencia_classes`
-- `visitas_verif_carencia`
-
-The `eucanutri_staging` schema is not present in the active Supabase database.
-
-## Final data model
+The consolidated project database is maintained in the `eucanutri` schema and contains seven tables.
 
 | Table | Purpose |
 |---|---|
-| `parcelas_talhoes` | Forest plots, identifiers, attributes, and geometry in EPSG:3763. |
-| `analises_solo` | Individual soil samples linked directly to forest plots. |
-| `analises_folhas` | Individual foliar samples linked directly to forest plots. |
-| `visitas_verif_carencia` | Field visits using the EucaNutri dichotomous diagnostic key. |
-| `fotografias` | Georeferenced photographs linked to visits and, where available, plots. |
-| `referencia_classes` | Nutritional classification thresholds. |
-| `diagnose_visual` | Historical RAIZ visual diagnosis records. |
+| `parcelas_talhoes` | Forest plots, attributes, QGIS identifiers, and spatial geometries |
+| `analises_solo` | Historical soil laboratory samples |
+| `analises_folhas` | Historical foliar laboratory samples |
+| `fotografias` | Georeferenced photographs associated with forest plots |
+| `visitas_verif_carencia` | Field observation records and supporting diagnostic information |
+| `diagnose_visual` | Historical visual diagnosis records provided by RAIZ |
+| `referencia_classes` | Nutritional classification thresholds |
 
-The long-format tables `resultados_solo` and `resultados_folhas` are removed by migration 12. Laboratory qualifiers and original result text remain in the source GeoPackages and Excel files.
+### Data relationships
 
-Soil and foliar analyses are linked to plots, not to diagnostic visits. Historical sample identifiers are retained for traceability. Historical ID 118 contains two distinct soil samples, numbered 1 and 2.
+Forest plots constitute the central entity.
 
-## Migration sequence
+- Soil and foliar analyses are linked directly to plots, independently of diagnostic visits.
+- Photographs are associated with plots and may optionally be associated with field visits.
+- Field visits are linked to plots.
+- Historical visual diagnoses remain separate from new field observations.
+- Nutritional reference classes support the interpretation of laboratory measurements.
 
-The migration files document the database build in numeric order. Migrations that read from staging require their source layers to be reimported before they can be run again.
+The dichotomous diagnostic key is a planned component of the EucaNutri application and has not yet been implemented as an operational diagnostic workflow.
 
-| File | Purpose |
-|---|---|
-| `01_create_eucanutri_schema.sql` | Creates the `eucanutri` schema. |
-| `02_create_core_tables.sql` | Creates `parcelas_talhoes`, `analises_solo`, and the long-format table `resultados_solo`. |
-| `03_create_remaining_tables.sql` | Creates foliar analyses and results, field visits, photographs, reference classes, and historical visual diagnoses. |
-| `04_migrate_parcelas.sql` | Migrates 169 plots from 175 source records, excluding six duplicate plot records. Requires its source tables in `eucanutri_staging`. |
-| `05_migrate_soil_analyses.sql` | Loads 144 wide soil-analysis records from the 16 November 2026 GeoPackage data. Preserves the sample IDs and both samples for historical ID 118. The source rows are embedded in the migration; it does not require staging. |
-| `06_migrate_foliar_analyses.sql` | Copies 190 foliar samples and 2,050 long-format results. Requires its source tables in `eucanutri_staging`. |
-| `07_migrate_reference_classes.sql` | Copies 145 nutritional reference classes from staging. |
-| `08_migrate_visual_diagnosis.sql` | Copies 154 historical visual diagnosis records from staging. |
-| `09_migrate_field_visits.sql` | Copies four field visits using the diagnostic key from staging. |
-| `10_migrate_photos.sql` | Copies 41 photographs and their point geometries from staging. |
-| `11_drop_soil_columns_not_in_geopackage.sql` | Removes soil-analysis columns absent from the GeoPackage after checking they contain no values. |
-| `12_drop_long_results_tables.sql` | Removes `resultados_solo` and `resultados_folhas` from the final schema. |
-| `13_fix_region_tags_valley.sql` | Changes 36 visual diagnosis region values from `Tagus Valley and Sado` to `Tagus Valley`. |
-| `14_regions_in_portuguese.sql` | Changes visual diagnosis region names to Portuguese, matching the plot table. |
-| `15_drop_legacy_public_tables.sql` | Removes the listed legacy EucaNutri tables and functions from `public` and drops the `privado` schema. |
-| `16_service_role_read_eucanutri.sql` | Grants read access to `service_role` on the `eucanutri` schema. |
+## 2. Data sources
 
-## Staging and migration replay
+**RAIZ:** Original laboratory analyses, nutritional measurements, historical observations, and reference information.
 
-The `eucanutri_staging` schema was used as a temporary source for migrations 04 and 06–10 and has since been removed.
+**QGIS/QField:** Forest plot identifiers, geometries, geographical attributes, and field records.
 
-Its removal does not remove data already migrated to `eucanutri`. The final `eucanutri` tables do not depend on the staging schema for normal use.
+**Nextcloud:** Original and processed project datasets, including Excel files, GeoPackages, and photographic resources.
 
-Migrations 04 and 06–10 cannot be replayed in the current database unless their source tables are restored from the original GeoPackages. The source layers must be reimported into staging before those migrations are run again.
+**Supabase:** Consolidated relational and spatial data used by the project.
 
-Do not rerun migrations against tables that already contain migrated data. The pre-migration checks are designed to stop when target tables are not empty.
+The original datasets remain the reference for interpreting historical measurements and investigating data transformations.
 
-## Data preservation and validation
+## 3. Current data status
 
-- Copy migrations preserve source data and include validation checks where applicable.
-- QGIS plot IDs are preserved.
-- Soil and foliar samples retain their historical origin IDs and sample numbers.
-- The two soil samples associated with historical ID 118 are stored as separate records.
-- Spatial data uses EPSG:3763.
-- Long-format laboratory results are not part of the final Supabase schema; original qualifiers and text values are retained in the source files.
+The following record counts and relationships were verified during the migration audit.
 
-## Legacy data exclusions
+| Dataset | Records | Verification |
+|---|---:|---|
+| Forest plots | 169 | Unique plot identifiers and geometries |
+| Soil analyses | 144 | Unique sample identifiers and valid plot references |
+| Foliar analyses | 190 | Unique sample identifiers and valid plot references |
+| Photographs | 41 | All associated with plots through verified spatial matching |
+| Field visits | 4 | Valid plot references |
+| Historical visual diagnoses | 154 | Unique identifiers |
+| Nutritional reference classes | 145 | Unique identifiers and complete required classification fields |
 
-Migration 15 removes the following legacy tables from `public`: `parcelas_talhoes`, `visita`, `amostra_solo`, `amostra_folha`, `diagnose_visual`, `referencia_classes`, `foto`, and `historico`.
+The original plot dataset contained 175 records. Six duplicate plot records were excluded from the consolidated dataset while preserving the selected QGIS identifiers.
 
-As documented in that migration, legacy photo, visit, and history records are not fully represented in the EucaNutri target tables. The climate tables, `catalogo_condicoes_externas`, `matriz_decisao_imagem`, and `v_*` views are retained.
+Historical soil identifier 118 represents two distinct samples, which are maintained as separate records.
 
-## Credentials
+These results establish the verified structural integrity of the consolidated records. They do not constitute independent certification of laboratory measurements.
 
-The repository `.gitignore` excludes `.env`. Keep database passwords and connection strings in local environment variables or other secure configuration, and never commit them to the repository.
+## 4. Data quality and laboratory interpretation
+
+Data quality checks cover record counts, identifier uniqueness, plot relationships, spatial correspondence, historical sample identification, and comparisons with the processed RAIZ laboratory datasets.
+
+Laboratory classifications were compared with the processed dataset, including N, P, K, and B. Specific detection-limit classifications for phosphorus and potassium were also assessed against the available nutritional reference thresholds.
+
+The database stores numerical measurements and nutritional classes. However, certain original laboratory results contain qualifiers or annotations, such as `<5`, `<0.5`, `s/r`, and `129.8*`, which are not fully represented in the consolidated numerical fields.
+
+These results require consultation of the original source files before quantitative interpretation. Detection limits must not be treated automatically as exact measured concentrations.
+
+Detailed findings, verified results, and remaining limitations are documented in:
+
+`docs/data_quality_audit.md`
+
+## 5. Migration history
+
+Database changes are documented in the numbered SQL files under `migrations/`.
+
+The migration history covers schema creation, table definitions, spatial and laboratory data loading, structural simplification, region standardization, legacy object removal, and access permissions.
+
+The final schema contains seven tables. The intermediate long-format tables `resultados_solo` and `resultados_folhas` were removed as part of the approved simplification.
+
+The historical `eucanutri_staging` schema is no longer present in the active database.
+
+Some migration scripts depend on staging data and cannot be replayed without restoring their original source tables. Existing migrations must not be rerun against populated production tables without reviewing their preconditions and effects.
+
+The migration scripts document the database construction history; the current schema and audit results describe the verified operational state.
+
+## 6. Known limitations
+
+- Original laboratory qualifiers and annotations are not fully represented in the final database tables.
+- Some historical records from the former `public` schema were excluded during consolidation, as documented in migration 15.
+- The dichotomous diagnostic key and automated image-based nutritional recognition are not yet operational components of the database workflow.
+- Structural data validation must be distinguished from independent agronomic validation and laboratory measurement certification.
+
+## 7. Repository organization
+
+- `migrations/` — Versioned database migration scripts.
+- `scripts/` — Supporting database processing scripts, where applicable.
+- `docs/` — Technical documentation and audit reports.
+- `README.md` — Overview of the database architecture and current state.
+
+## 8. Security and maintenance
+
+The database contains project information supplied by RAIZ and must remain accessible only to authorized project participants.
+
+Database credentials, passwords, and connection strings must not be committed to GitHub. Local environment files are excluded through `.gitignore`.
+
+Future changes to the database should preserve QGIS identifiers, historical sample traceability, and the documented relationships between plots, laboratory analyses, photographs, and field observations.
+
+Changes affecting existing records should be reviewed and validated before being applied to the production database.
