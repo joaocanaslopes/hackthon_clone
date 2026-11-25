@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-12",
+  "updated_at": "2026-11-19",
   "reporting_period": {
-    "week": "2026-11-12",
-    "start_date": "2026-11-06",
-    "end_date": "2026-11-12",
+    "week": "2026-11-19",
+    "start_date": "2026-11-13",
+    "end_date": "2026-11-19",
     "label": {
-      "pt": "6–12 nov. 2026",
-      "en": "6–12 Nov 2026"
+      "pt": "13–19 nov. 2026",
+      "en": "13–19 Nov 2026"
     }
   },
   "summary": {
-    "pt": "Esta semana foram reorganizadas no QGIS 175 parcelas, 143 análises de solo e 190 foliares com ligação por id_parcela. O protótipo híbrido Streamlit integra opções contextuais testadas pela equipa. A migração para Supabase e a validação agronómica permanecem pendentes.",
-    "en": "This week QGIS was reorganized around 175 plots, 143 soil analyses and 190 foliar analyses linked by id_parcela. The hybrid Streamlit prototype includes contextual controls tested by the team. Supabase migration and agronomic validation remain pending."
+    "pt": "A auditoria da migração para Supabase foi concluída: 169 parcelas, 144 amostras de solo, 190 foliares e 41 fotografias históricas ligadas às parcelas. Foram desenvolvidas estruturas para fatores externos e documentados 144 registos climáticos preliminares; a ingestão operacional e a validação climática continuam pendentes.",
+    "en": "The Supabase migration audit was completed: 169 plots, 144 soil samples, 190 foliar samples and 41 historical photographs linked to plots. External-factor structures were developed and 144 preliminary climate records documented; operational ingestion and climate validation remain pending."
   },
   "metrics": [
     {
@@ -70,16 +70,13 @@
     },
     {
       "label": {
-        "pt": "Registos históricos processados",
-        "en": "Historical records processed"
+        "pt": "Amostras históricas de laboratório",
+        "en": "Historical laboratory samples"
       },
-      "value": {
-        "pt": "144 visitas",
-        "en": "144 visits"
-      },
+      "value": "144 + 190",
       "note": {
-        "pt": "190 amostras foliares · 144 de solo · 154 fichas de diagnóstico visual",
-        "en": "190 foliar samples · 144 soil samples · 154 visual-diagnosis forms"
+        "pt": "144 de solo e 190 foliares; 154 fichas históricas de diagnose visual separadas das visitas QField.",
+        "en": "144 soil and 190 foliar; 154 historical visual-diagnosis forms distinct from QField visits."
       }
     },
     {
@@ -112,13 +109,13 @@
     },
     {
       "label": {
-        "pt": "Parcelas organizadas no QGIS",
-        "en": "Plots organized in QGIS"
+        "pt": "Parcelas consolidadas no Supabase",
+        "en": "Plots consolidated in Supabase"
       },
-      "value": "175",
+      "value": "169",
       "note": {
-        "pt": "UUIDs por parcela · migração pendente",
-        "en": "Plot UUIDs · migration pending"
+        "pt": "175 registos de origem; seis duplicados excluídos na consolidação. GeoPackage ainda por alinhar.",
+        "en": "175 source records; six duplicates excluded during consolidation. GeoPackage alignment pending."
       }
     },
     {
@@ -126,10 +123,10 @@
         "pt": "Análises laboratoriais ligadas às parcelas",
         "en": "Laboratory analyses linked to plots"
       },
-      "value": "143 + 190",
+      "value": "144 + 190",
       "note": {
-        "pt": "Solo + folhas no QGIS · integridade a verificar",
-        "en": "Soil + foliar in QGIS · integrity to verify"
+        "pt": "Solo + folhas no Supabase; auditoria relacional concluída para o âmbito acordado.",
+        "en": "Soil + foliar samples in Supabase; relational audit completed for the agreed scope."
       }
     }
   ],
@@ -198,12 +195,12 @@
         "en": "Preliminary data · validation pending"
       },
       "evidence": {
-        "pt": "O CSV contém 144 registos climáticos associados às 144 visitas históricas (144/144 correspondências estruturais) e 21 células vazias. Isto não significa que faltem 864 registos: um painel anual completo de sete anos não é necessariamente necessário. A documentação refere ERA5-Land, mas o script indica ERA5; agregações, unidades e coordenadas carecem de verificação.",
-        "en": "The CSV contains 144 climate records associated with the 144 historical visits (144/144 structural matches) and 21 empty cells. This does not mean 864 records are missing: a complete seven-year annual panel is not necessarily required. The documentation refers to ERA5-Land, but the script indicates ERA5; aggregations, units, and coordinates require verification."
+        "pt": "144 registos climáticos com 144/144 correspondências estruturais e 21 células vazias. Foram desenvolvidas estruturas Supabase para fatores externos, mas a ingestão dos indicadores e a avaliação operacional ainda não foram confirmadas. Fonte ERA5/ERA5-Land e agregações por validar.",
+        "en": "144 climate records with 144/144 structural matches and 21 empty cells. Supabase external-factor structures were developed, but indicator ingestion and operational assessment are not confirmed. ERA5/ERA5-Land source and aggregations require validation."
       },
       "next": {
-        "pt": "Confirmar a fonte ERA5/ERA5-Land, rever as 21 células vazias, verificar coordenadas, unidades e métodos de agregação, e documentar a adequação temporal à análise pretendida.",
-        "en": "Confirm the ERA5/ERA5-Land source, review the 21 empty cells, verify coordinates, units, and aggregation methods, and document whether temporal coverage is adequate for the intended analysis."
+        "pt": "Confirmar a fonte e as unidades, validar os indicadores e testar a associação operacional por parcela e período.",
+        "en": "Confirm source and units, validate indicators and test operational association by plot and time period."
       }
     },
     {
@@ -213,21 +210,21 @@
         "en": "Centralized database"
       },
       "description": {
-        "pt": "A estrutura QGIS foi reorganizada para ligar análises laboratoriais diretamente às parcelas, separadas das visitas de diagnóstico. O Supabase mantém a estrutura anterior e a migração está pendente.",
-        "en": "The QGIS structure was reorganized to link laboratory analyses directly to plots, separately from diagnostic visits. Supabase still holds the previous structure; migration is pending."
+        "pt": "A estrutura Supabase foi consolidada para parcelas, análises, fotografias e visitas; a ligação das análises é diretamente à parcela. A integração operacional QField–Supabase ainda está por testar.",
+        "en": "The Supabase structure was consolidated for plots, analyses, photographs and visits; laboratory analyses link directly to plots. Operational QField–Supabase integration remains to be tested."
       },
       "status": "in_progress",
       "status_label": {
-        "pt": "Em desenvolvimento · integração pendente",
-        "en": "In development · integration pending"
+        "pt": "Base consolidada · sincronização pendente",
+        "en": "Database consolidated · synchronisation pending"
       },
       "evidence": {
-        "pt": "QGIS: 175 parcelas, 143 análises de solo e 190 foliares, com id_parcela visível. Relações e completude ainda por validar.",
-        "en": "QGIS: 175 plots, 143 soil analyses and 190 foliar analyses, with id_parcela present. Relationships and completeness still need validation."
+        "pt": "169 parcelas, 144 amostras de solo, 190 foliares, 41 fotografias históricas e 154 diagnoses visuais; auditoria de integridade concluída. Nova tabela fotos_visitas criada e validada, inicialmente vazia.",
+        "en": "169 plots, 144 soil samples, 190 foliar samples, 41 historical photographs and 154 visual diagnoses; integrity audit completed. New fotos_visitas table created and validated, initially empty."
       },
       "next": {
-        "pt": "Verificar integridade referencial e preparar migração controlada para Supabase.",
-        "en": "Verify referential integrity and prepare controlled migration to Supabase."
+        "pt": "Alinhar o GeoPackage, testar gravação e sincronização de fotografias e visitas, e verificar o acesso controlado.",
+        "en": "Align the GeoPackage, test photograph and visit saving/synchronisation, and verify controlled access."
       }
     },
     {
@@ -250,8 +247,8 @@
         "en": "The existing evaluation metrics remain experimental. A new Streamlit application with contextual controls was tested by the team."
       },
       "next": {
-        "pt": "Validar pesos contextuais e generalização com imagens independentes.",
-        "en": "Validate contextual weights and generalization using independent images."
+        "pt": "Separar originais por grupos antes de augmentation e reavaliar o modelo em imagens independentes; validar os controlos contextuais.",
+        "en": "Split original images into independent groups before augmentation and reassess the model on independent images; validate contextual controls."
       }
     },
     {
@@ -455,6 +452,37 @@
         "pt": "Validar as ligações parcela–análises; preparar a migração QGIS/PostgreSQL; rever os pesos contextuais com especialistas; validar as regras ambientais e integrar recolha QField, fotografias e diagnóstico.",
         "en": "Validate plot–analysis relationships; prepare QGIS/PostgreSQL migration; review contextual weights with specialists; validate environmental rules and integrate QField collection, photographs and diagnosis."
       }
+    },
+    {
+      "id": "2026-11-13_2026-11-19",
+      "period": {
+        "start_date": "2026-11-13",
+        "end_date": "2026-11-19",
+        "label": {
+          "pt": "13–19 nov. 2026",
+          "en": "13–19 Nov 2026"
+        }
+      },
+      "title": {
+        "pt": "Relatório · 13–19 novembro",
+        "en": "Report · 13–19 November"
+      },
+      "intro": {
+        "pt": "Consolidação do Supabase, estrutura de fatores externos e análise histórica contextual.",
+        "en": "Supabase consolidation, external-factor structures and historical contextual analysis."
+      },
+      "done": {
+        "pt": "Concluída a auditoria da migração: 169 parcelas, 144 amostras de solo, 190 foliares, 41 fotografias históricas e 154 diagnoses visuais (153 associadas a parcelas). Criada a tabela fotos_visitas para novas fotografias QField. Desenvolvida estrutura Supabase para fatores externos; documentados 144 registos climáticos com 144/144 correspondências estruturais. Análise exploratória de 136 identificadores históricos.",
+        "en": "Migration audit completed: 169 plots, 144 soil samples, 190 foliar samples, 41 historical photographs and 154 visual diagnoses (153 plot-linked). A fotos_visitas table was created for future QField photographs. Supabase external-factor structures were developed; 144 climate records with 144/144 structural matches were documented. Exploratory analysis covered 136 historical identifiers."
+      },
+      "learn": {
+        "pt": "A integração operacional dos indicadores climáticos no Supabase não foi confirmada; há 21 células vazias e dúvidas ERA5/ERA5-Land. GeoPackage precisa de alinhamento, e sincronização QField–Supabase não foi demonstrada. Resultados de imagem exigem avaliação sem fuga de informação; associações históricas não confirmam diagnósticos atuais.",
+        "en": "Operational climate-indicator ingestion into Supabase is unconfirmed; 21 cells are empty and the ERA5/ERA5-Land source requires checking. GeoPackage alignment and QField–Supabase synchronisation remain untested. Image metrics need leakage-aware evaluation; historical links do not confirm current diagnoses."
+      },
+      "next": {
+        "pt": "Validar fatores externos e indicadores climáticos, alinhar GeoPackage (fotografias e seis parcelas duplicadas), testar fluxo QField–Supabase e repetir avaliação independente do classificador.",
+        "en": "Validate external factors and climate indicators, align GeoPackage (photographs and six duplicate plots), test the QField–Supabase workflow and repeat independent classifier evaluation."
+      }
     }
   ],
   "sources": [
@@ -474,7 +502,9 @@
     "Scr/README.md",
     "Scr/clean_data.py",
     "Scr/quality_checks.py",
-    "climate_data/EucaNutri_Preliminary_EDA.ipynb"
+    "climate_data/EucaNutri_Preliminary_EDA.ipynb",
+    "EucaNutri_Weekly_Progress_Report_13-19Nov2026_FINAL.docx",
+    "EucaNutri_Data_Quality_Audit.md"
   ],
   "technical_updates": [
     {
