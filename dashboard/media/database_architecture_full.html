@@ -1,0 +1,304 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EucaNutri · Estrutura completa das tabelas</title>
+<style>
+:root{--ink:#243a35;--green:#1e695b;--line:#d8e5df;--muted:#5c6d68;--paper:#f6f8f7}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0}header{background:#155343;color:white;padding:30px max(25px,calc((100vw - 1200px)/2));}header h1{font-size:29px;margin:0 0 8px}header p{margin:0;opacity:.88;font-size:14px}main{max-width:1200px;margin:auto;padding:24px}.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.nav a{border:1px solid var(--line);background:white;border-radius:100px;padding:9px 12px;font-size:13px;text-decoration:none;color:var(--green)}.note{color:var(--muted);font-size:14px;margin-bottom:20px}figure{background:white;border:1px solid var(--line);border-radius:14px;margin:0 0 18px;padding:14px}figure img{max-width:100%;display:block;margin:auto}details{background:white;border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}summary{cursor:pointer;background:#edf4f0;padding:16px 20px;font-size:19px;font-weight:700;color:var(--green)}summary .sub{color:var(--muted);font-weight:400;font-size:13px;margin-left:10px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px 12px;border-bottom:1px solid #eaf0ed;text-align:left}th{background:#f7faf8;position:sticky;top:0}td:first-child{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}tr:nth-child(2n){background:#fafcfb}.tag{display:inline-block;border-radius:4px;background:#e5f1ec;color:#185f4a;font-weight:700;font-size:11px;padding:3px 5px;margin:2px}.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-word}.constraints{padding:10px 18px 20px}.constraint{font-size:13px;border-bottom:1px solid var(--line);padding:8px 4px}.constraint:last-child{border:0}.filter{width:100%;padding:12px 15px;border:1px solid var(--line);border-radius:8px;margin:10px 0 20px;font-size:15px}.small{font-size:12px;color:var(--muted)}@media(max-width:650px){th,td{padding:7px 5px;font-size:11px}main{padding:12px}header{padding:24px 16px}}</style></head><body>
+<header><h1>Estrutura da base EucaNutri</h1><p>Esquema eucanutri · 9 tabelas · 232 campos · 21 restrições PK/FK/UNIQUE · exportações em 26/11/2026</p></header>
+<main><p class="note">Consulta documental baseada nos resultados enviados. Não consulta o Supabase em tempo real e não implica que a sincronização QField↔Supabase esteja implementada.</p>
+<figure><img alt="Diagrama ER das tabelas EucaNutri" src="database_architecture.png"></figure>
+<input class="filter" aria-label="Procurar campo ou tabela" id="filter" type="search" placeholder="Procurar tabela ou campo (ex.: id_parcela, p_mg_kg, geada)...">
+<nav class="nav">
+<a href="#parcelas_talhoes">parcelas_talhoes</a>
+<a href="#analises_solo">analises_solo</a>
+<a href="#analises_folhas">analises_folhas</a>
+<a href="#visitas_verif_carencia">visitas_verif_carencia</a>
+<a href="#fotografias">fotografias</a>
+<a href="#fotos_visitas">fotos_visitas</a>
+<a href="#diagnose_visual">diagnose_visual</a>
+<a href="#referencia_classes">referencia_classes</a>
+<a href="#sintomas_nutrientes">sintomas_nutrientes</a>
+</nav>
+<details id="parcelas_talhoes" open><summary>parcelas_talhoes <span class="sub">16 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_parcela</td><td>character varying</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>fid_qgis</td><td>bigint</td><td>YES</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>3</td><td>geom</td><td>USER-DEFINED</td><td>YES</td><td></td></tr>
+<tr class="field"><td>4</td><td>cod_ug</td><td>bigint</td><td>YES</td><td></td></tr>
+<tr class="field"><td>5</td><td>dcr_ext_14</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>6</td><td>cod_talhao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>7</td><td>idade</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>8</td><td>clone</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>9</td><td>observacoes</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>10</td><td>area_ha</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>11</td><td>ciclo</td><td>integer</td><td>YES</td><td></td></tr>
+<tr class="field"><td>12</td><td>rotacao</td><td>integer</td><td>YES</td><td></td></tr>
+<tr class="field"><td>13</td><td>cd_regime</td><td>integer</td><td>YES</td><td></td></tr>
+<tr class="field"><td>14</td><td>regiao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>15</td><td>dt_referen</td><td>date</td><td>YES</td><td></td></tr>
+<tr class="field"><td>16</td><td>id_original</td><td>text</td><td>YES</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_parcela)</span></div>
+<div class="constraint"><span class="tag">UNIQUE</span> <span class="code">UNIQUE (fid_qgis)</span></div>
+</section></details>
+<details id="analises_solo" open><summary>analises_solo <span class="sub">40 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_amostra_solo</td><td>bigint</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>id_origem</td><td>bigint</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>3</td><td>amostra_original</td><td>integer</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>4</td><td>id_parcela</td><td>character varying</td><td>NO</td><td><span class="tag">FK</span></td></tr>
+<tr class="field"><td>5</td><td>amostra_lab</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>6</td><td>laboratorio</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>7</td><td>dt_colheita</td><td>date</td><td>YES</td><td></td></tr>
+<tr class="field"><td>8</td><td>dt_analise</td><td>date</td><td>YES</td><td></td></tr>
+<tr class="field"><td>9</td><td>data_estimada</td><td>boolean</td><td>YES</td><td></td></tr>
+<tr class="field"><td>10</td><td>prof_amostragem_cm</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>11</td><td>zona_homogenea</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>12</td><td>textura</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>13</td><td>custo_eur</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>14</td><td>ph_h2o</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>15</td><td>ph_h2o_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>16</td><td>mo_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>17</td><td>mo_pct_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>18</td><td>n_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>19</td><td>p_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>20</td><td>p_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>21</td><td>k_cmolc_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>22</td><td>k_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>23</td><td>ca_cmolc_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>24</td><td>ca_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>25</td><td>mg_cmolc_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>26</td><td>mg_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>27</td><td>na_cmolc_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>28</td><td>na_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>29</td><td>b_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>30</td><td>b_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>31</td><td>cu_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>33</td><td>fe_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>35</td><td>mn_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>37</td><td>zn_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>39</td><td>ce_dsm</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>40</td><td>gsb_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>41</td><td>gsb_pct_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>42</td><td>terra_fina_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>43</td><td>validation_status</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>44</td><td>source_reference</td><td>text</td><td>YES</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">FOREIGN KEY</span> <span class="code">FOREIGN KEY (id_parcela) REFERENCES eucanutri.parcelas_talhoes(id_parcela)</span></div>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_amostra_solo)</span></div>
+<div class="constraint"><span class="tag">UNIQUE</span> <span class="code">UNIQUE (id_origem, amostra_original)</span></div>
+</section></details>
+<details id="analises_folhas" open><summary>analises_folhas <span class="sub">38 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_amostra_folha</td><td>bigint</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>id_origem</td><td>bigint</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>3</td><td>amostra_original</td><td>integer</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>4</td><td>id_parcela</td><td>character varying</td><td>NO</td><td><span class="tag">FK</span></td></tr>
+<tr class="field"><td>5</td><td>amostra_lab</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>6</td><td>material_genetico</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>7</td><td>dt_recolha</td><td>date</td><td>YES</td><td></td></tr>
+<tr class="field"><td>8</td><td>dt_analise</td><td>date</td><td>YES</td><td></td></tr>
+<tr class="field"><td>9</td><td>data_estimada</td><td>boolean</td><td>YES</td><td></td></tr>
+<tr class="field"><td>10</td><td>laboratorio</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>11</td><td>custo_eur</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>12</td><td>n_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>13</td><td>n_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>14</td><td>p_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>15</td><td>p_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>16</td><td>k_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>17</td><td>k_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>18</td><td>ca_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>19</td><td>ca_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>20</td><td>mg_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>21</td><td>mg_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>22</td><td>s_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>23</td><td>s_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>24</td><td>c_pct</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>25</td><td>c_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>26</td><td>b_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>27</td><td>b_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>28</td><td>cu_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>29</td><td>cu_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>30</td><td>zn_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>31</td><td>zn_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>32</td><td>fe_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>33</td><td>fe_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>34</td><td>mn_mg_kg</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>35</td><td>mn_classe</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>36</td><td>validation_status</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>37</td><td>source_reference</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>38</td><td>last_reviewed_at</td><td>timestamp with time zone</td><td>YES</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">FOREIGN KEY</span> <span class="code">FOREIGN KEY (id_parcela) REFERENCES eucanutri.parcelas_talhoes(id_parcela)</span></div>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_amostra_folha)</span></div>
+<div class="constraint"><span class="tag">UNIQUE</span> <span class="code">UNIQUE (id_origem, amostra_original)</span></div>
+</section></details>
+<details id="visitas_verif_carencia" open><summary>visitas_verif_carencia <span class="sub">75 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_visita_verif_carencia</td><td>character varying</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>id_parcela</td><td>character varying</td><td>NO</td><td><span class="tag">FK</span></td></tr>
+<tr class="field"><td>3</td><td>dt_visita</td><td>timestamp without time zone</td><td>YES</td><td></td></tr>
+<tr class="field"><td>4</td><td>responsavel_registo</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>5</td><td>clone</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>6</td><td>idade</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>7</td><td>sintomas_visiveis</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>8</td><td>abrangencia</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>9</td><td>evid_seca</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>10</td><td>evid_encharcamento</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>11</td><td>evid_geada</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>12</td><td>evid_herbicida</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>13</td><td>evid_pragas</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>14</td><td>praga_suspeita</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>15</td><td>evid_doencas</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>16</td><td>doenca_suspeita</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>17</td><td>evid_danos_mecanicos</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>18</td><td>evid_problema_radicular</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>19</td><td>evid_outro_factor</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>20</td><td>outro_factor_desc</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>21</td><td>descricao_factores</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>22</td><td>fertilizacao_recente</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>23</td><td>dt_ultima_fertilizacao</td><td>date</td><td>YES</td><td></td></tr>
+<tr class="field"><td>24</td><td>fertilizacao_descricao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>25</td><td>herbicida_recente</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>26</td><td>dt_ultima_herbicida</td><td>date</td><td>YES</td><td></td></tr>
+<tr class="field"><td>27</td><td>contexto_obervacoes</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>28</td><td>inicio_conhecido</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>29</td><td>distrib_actual</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>30</td><td>clorose_uniform</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>31</td><td>manchas_roxas</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>32</td><td>arroxeamento_geral</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>33</td><td>pontuacoes_vermelhas</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>34</td><td>alteracao_marginal</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>35</td><td>cor_marginal</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>36</td><td>padrao_v_invertido</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>37</td><td>necrose_margem</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>38</td><td>necrose_ponta</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>39</td><td>necrose_internerval</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>40</td><td>necrose_outro</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>41</td><td>necrose_outro_descricao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>42</td><td>deformacao_jovens</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>43</td><td>nervuras_salientes</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>44</td><td>folhas_espessas</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>45</td><td>folhas_menores</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>46</td><td>morte_gomo_apical</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>47</td><td>perda_dominancia</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>48</td><td>rebentacao_excessiva</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>49</td><td>entrenos_curtos</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>50</td><td>queda_precoce</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>51</td><td>referencia_comparacao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>52</td><td>observacoes</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>53</td><td>chave_versao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>54</td><td>ramo_chave</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>55</td><td>padrao_n</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>56</td><td>padrao_p</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>57</td><td>padrao_k</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>58</td><td>padrao_b</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>59</td><td>n_padroes_compativeis</td><td>integer</td><td>YES</td><td></td></tr>
+<tr class="field"><td>60</td><td>avaliacao_condicionada</td><td>boolean</td><td>YES</td><td></td></tr>
+<tr class="field"><td>61</td><td>despiste_incompleto</td><td>boolean</td><td>YES</td><td></td></tr>
+<tr class="field"><td>62</td><td>dados_em_falta</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>63</td><td>resultado_chave</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>64</td><td>fundamentacao_chave</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>65</td><td>limitacoes_chave</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>66</td><td>dt_calculo</td><td>timestamp without time zone</td><td>YES</td><td></td></tr>
+<tr class="field"><td>67</td><td>hipotese_tecnico</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>68</td><td>estado_validacao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>69</td><td>conclusao_tecnica</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>70</td><td>metodo_validacao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>71</td><td>validado_por</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>72</td><td>dt_validacao</td><td>timestamp without time zone</td><td>YES</td><td></td></tr>
+<tr class="field"><td>73</td><td>acao_seguinte</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>74</td><td>fonte_inicio</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>75</td><td>inicio_tecidos</td><td>character varying</td><td>YES</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">FOREIGN KEY</span> <span class="code">FOREIGN KEY (id_parcela) REFERENCES eucanutri.parcelas_talhoes(id_parcela)</span></div>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_visita_verif_carencia)</span></div>
+</section></details>
+<details id="fotografias" open><summary>fotografias <span class="sub">16 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_foto</td><td>character varying</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>id_parcela</td><td>character varying</td><td>YES</td><td><span class="tag">FK</span></td></tr>
+<tr class="field"><td>4</td><td>geom</td><td>USER-DEFINED</td><td>YES</td><td></td></tr>
+<tr class="field"><td>5</td><td>label_foto</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>6</td><td>observacoes</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>7</td><td>photo</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>8</td><td>filename</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>9</td><td>directory</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>10</td><td>altitude</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>11</td><td>direction</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>12</td><td>rotation</td><td>integer</td><td>YES</td><td></td></tr>
+<tr class="field"><td>13</td><td>longitude</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>14</td><td>latitude</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>15</td><td>timestamp</td><td>timestamp without time zone</td><td>YES</td><td></td></tr>
+<tr class="field"><td>16</td><td>precisao_horizontal_m</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>17</td><td>photo_path</td><td>text</td><td>YES</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">FOREIGN KEY</span> <span class="code">FOREIGN KEY (id_parcela) REFERENCES eucanutri.parcelas_talhoes(id_parcela)</span></div>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_foto)</span></div>
+</section></details>
+<details id="fotos_visitas" open><summary>fotos_visitas <span class="sub">17 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_foto</td><td>character varying</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>id_visita_verif_carencia</td><td>character varying</td><td>NO</td><td><span class="tag">FK</span></td></tr>
+<tr class="field"><td>3</td><td>fid</td><td>bigint</td><td>YES</td><td></td></tr>
+<tr class="field"><td>4</td><td>geom</td><td>USER-DEFINED</td><td>YES</td><td></td></tr>
+<tr class="field"><td>5</td><td>label_foto</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>6</td><td>observacoes</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>7</td><td>photo</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>8</td><td>filename</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>9</td><td>directory</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>10</td><td>altitude</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>11</td><td>direction</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>12</td><td>rotation</td><td>integer</td><td>YES</td><td></td></tr>
+<tr class="field"><td>13</td><td>longitude</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>14</td><td>latitude</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>15</td><td>timestamp</td><td>timestamp without time zone</td><td>YES</td><td></td></tr>
+<tr class="field"><td>16</td><td>precisao_horizontal_m</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>17</td><td>photo_path</td><td>text</td><td>YES</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">FOREIGN KEY</span> <span class="code">FOREIGN KEY (id_visita_verif_carencia) REFERENCES eucanutri.visitas_verif_carencia(id_visita_verif_carencia)</span></div>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_foto)</span></div>
+</section></details>
+<details id="diagnose_visual" open><summary>diagnose_visual <span class="sub">13 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_diagnose</td><td>bigint</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>id_origem</td><td>bigint</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>3</td><td>ficha</td><td>integer</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>4</td><td>id_parcela</td><td>character varying</td><td>YES</td><td><span class="tag">FK</span></td></tr>
+<tr class="field"><td>5</td><td>regiao</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>6</td><td>ano</td><td>integer</td><td>YES</td><td></td></tr>
+<tr class="field"><td>7</td><td>material_genetico</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>8</td><td>vitalidade_normal</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>9</td><td>abrangencia</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>10</td><td>desordem_nao_nutricional</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>11</td><td>tipo_desordem</td><td>text</td><td>YES</td><td></td></tr>
+<tr class="field"><td>12</td><td>desordem_nutricional</td><td>character varying</td><td>YES</td><td></td></tr>
+<tr class="field"><td>13</td><td>obs</td><td>text</td><td>YES</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">FOREIGN KEY</span> <span class="code">FOREIGN KEY (id_parcela) REFERENCES eucanutri.parcelas_talhoes(id_parcela)</span></div>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_diagnose)</span></div>
+<div class="constraint"><span class="tag">UNIQUE</span> <span class="code">UNIQUE (id_origem, ficha)</span></div>
+</section></details>
+<details id="referencia_classes" open><summary>referencia_classes <span class="sub">9 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_referencia</td><td>bigint</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>tipo</td><td>character varying</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>3</td><td>idade</td><td>character varying</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>4</td><td>variavel</td><td>character varying</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>5</td><td>classe</td><td>character varying</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>6</td><td>ordem</td><td>integer</td><td>YES</td><td></td></tr>
+<tr class="field"><td>7</td><td>minimo_incl</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>8</td><td>maximo_excl</td><td>double precision</td><td>YES</td><td></td></tr>
+<tr class="field"><td>9</td><td>unidade</td><td>character varying</td><td>YES</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_referencia)</span></div>
+<div class="constraint"><span class="tag">UNIQUE</span> <span class="code">UNIQUE (tipo, idade, variavel, classe)</span></div>
+</section></details>
+<details id="sintomas_nutrientes" open><summary>sintomas_nutrientes <span class="sub">8 campos</span></summary><div style="overflow:auto"><table><thead><tr><th>Ordem</th><th>Campo</th><th>Tipo PostgreSQL</th><th>NULL</th><th>Chave</th></tr></thead><tbody>
+<tr class="field"><td>1</td><td>id_sintoma</td><td>bigint</td><td>NO</td><td><span class="tag">PK</span></td></tr>
+<tr class="field"><td>2</td><td>nutriente</td><td>character varying</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>3</td><td>mobilidade</td><td>character varying</td><td>NO</td><td></td></tr>
+<tr class="field"><td>4</td><td>primeiros_sintomas</td><td>character varying</td><td>NO</td><td></td></tr>
+<tr class="field"><td>5</td><td>ordem</td><td>integer</td><td>NO</td><td><span class="tag">UNIQUE</span></td></tr>
+<tr class="field"><td>6</td><td>sintoma</td><td>text</td><td>NO</td><td></td></tr>
+<tr class="field"><td>7</td><td>fonte</td><td>character varying</td><td>NO</td><td></td></tr>
+<tr class="field"><td>8</td><td>pagina</td><td>integer</td><td>NO</td><td></td></tr>
+</tbody></table></div><section class="constraints"><strong>Restrições declaradas</strong>
+<div class="constraint"><span class="tag">PRIMARY KEY</span> <span class="code">PRIMARY KEY (id_sintoma)</span></div>
+<div class="constraint"><span class="tag">UNIQUE</span> <span class="code">UNIQUE (nutriente, ordem)</span></div>
+</section></details>
+<p class="small">Nota: tipos USER-DEFINED são reproduzidos como surgiram na consulta; não é inferido o subtipo PostGIS. As relações desenhadas correspondem exclusivamente às restrições FK enviadas.</p>
+<script>
+const input=document.getElementById('filter');
+input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();for(const section of document.querySelectorAll('details')){let show=section.id.includes(q);for(const tr of section.querySelectorAll('tr.field')){const match=tr.innerText.toLowerCase().includes(q);tr.hidden=!!q && !match && !section.id.includes(q);show=show||match;}section.hidden=!!q&&!show;if(q&&show)section.open=true;}});
+</script></main></body></html>

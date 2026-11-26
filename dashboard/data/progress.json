@@ -1,71 +1,90 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-19",
+  "updated_at": "2026-11-26",
   "reporting_period": {
-    "week": "2026-11-19",
-    "start_date": "2026-11-13",
-    "end_date": "2026-11-19",
+    "week": "2026-11-26",
+    "start_date": "2026-11-20",
+    "end_date": "2026-11-26",
     "label": {
-      "pt": "13–19 nov. 2026",
-      "en": "13–19 Nov 2026"
+      "pt": "20–26 nov. 2026",
+      "en": "20–26 Nov 2026"
     }
   },
   "summary": {
-    "pt": "A auditoria da migração para Supabase foi concluída: 169 parcelas, 144 amostras de solo, 190 foliares e 41 fotografias históricas ligadas às parcelas. Foram desenvolvidas estruturas para fatores externos e documentados 144 registos climáticos preliminares; a ingestão operacional e a validação climática continuam pendentes.",
-    "en": "The Supabase migration audit was completed: 169 plots, 144 soil samples, 190 foliar samples and 41 historical photographs linked to plots. External-factor structures were developed and 144 preliminary climate records documented; operational ingestion and climate validation remain pending."
+    "pt": "O diagnóstico contextual passou a concentrar-se em quatro fatores prioritários (défice hídrico, encharcamento, geada e pH do solo). ResNet50 e EfficientNet-B0 foram reavaliadas com validação cruzada de cinco partições e estão treinadas, integradas e testadas na aplicação de reconhecimento visual. Prossegue o desenho da ligação ao fluxo QGIS/QField–Supabase.",
+    "en": "Contextual diagnosis was focused on four priority factors (water deficit, waterlogging, frost, and soil pH). ResNet50 and EfficientNet-B0 were reassessed using five-fold cross-validation and are trained, integrated and tested in the visual recognition application. Design work continues on linking them to the QGIS/QField–Supabase workflow."
   },
   "metrics": [
     {
       "label": {
-        "pt": "Fotografias de eucalipto no protótipo",
-        "en": "Eucalyptus photographs in the prototype"
+        "pt": "Fatores ambientais prioritários",
+        "en": "Priority environmental factors"
       },
-      "value": "85 → 529",
+      "value": "4",
       "note": {
-        "pt": "85 originais + 444 aumentadas · 6 classes; treino/avaliação: 423/106",
-        "en": "85 originals + 444 augmented · 6 classes; training/evaluation: 423/106"
+        "pt": "Défice hídrico, encharcamento, geada e pH do solo; critérios ainda por validar",
+        "en": "Water deficit, waterlogging, frost, and soil pH; criteria still require validation"
       }
     },
     {
       "label": {
-        "pt": "ResNet50 · accuracy de avaliação reportada",
-        "en": "ResNet50 · reported evaluation accuracy"
+        "pt": "Fotografias originais · seis classes",
+        "en": "Original photographs · six classes"
       },
-      "value": {
-        "pt": "99,06%",
-        "en": "99.06%"
-      },
+      "value": "85",
       "note": {
-        "pt": "Avaliação reportada em 106 imagens · não equivale a validação independente em campo",
-        "en": "Reported evaluation on 106 images · not equivalent to independent field validation"
+        "pt": "B, K, N, P, normal e não nutricional; aumento artificial aplicado apenas ao treino",
+        "en": "B, K, N, P, normal, and non-nutritional; augmentation applied only to training data"
       }
     },
     {
       "label": {
-        "pt": "EfficientNet-B0 · accuracy de avaliação reportada",
-        "en": "EfficientNet-B0 · reported evaluation accuracy"
+        "pt": "ResNet50 · accuracy média",
+        "en": "ResNet50 · mean accuracy"
       },
       "value": {
-        "pt": "88,68%",
-        "en": "88.68%"
+        "pt": "65,88%",
+        "en": "65.88%"
       },
       "note": {
-        "pt": "Avaliação reportada em 106 imagens · não equivale a validação independente em campo",
-        "en": "Reported evaluation on 106 images · not equivalent to independent field validation"
+        "pt": "Validação cruzada estratificada em cinco partições · macro F1 = 0,5930",
+        "en": "Five-fold stratified cross-validation · macro F1 = 0.5930"
       }
     },
     {
       "label": {
-        "pt": "Estudo metodológico de classificação de imagens · CoLeaf",
-        "en": "Exploratory image-classification study · CoLeaf"
+        "pt": "EfficientNet-B0 · accuracy média",
+        "en": "EfficientNet-B0 · mean accuracy"
       },
       "value": {
-        "pt": "60,87%",
-        "en": "60.87%"
+        "pt": "65,88%",
+        "en": "65.88%"
       },
       "note": {
-        "pt": "ResNet50 · macro F1: 48,58% · folhas de café, não modelo EucaNutri",
-        "en": "ResNet50 · macro F1: 48.58% · coffee leaves, not the EucaNutri model"
+        "pt": "Validação cruzada estratificada em cinco partições · macro F1 = 0,5730",
+        "en": "Five-fold stratified cross-validation · macro F1 = 0.5730"
+      }
+    },
+    {
+      "label": {
+        "pt": "Modelos integrados na aplicação",
+        "en": "Models integrated into the application"
+      },
+      "value": "2",
+      "note": {
+        "pt": "ResNet50 e EfficientNet-B0 com pesos treinados e testes funcionais realizados",
+        "en": "ResNet50 and EfficientNet-B0 with trained weights and functional tests performed"
+      }
+    },
+    {
+      "label": {
+        "pt": "Parcelas consolidadas",
+        "en": "Consolidated plots"
+      },
+      "value": "169",
+      "note": {
+        "pt": "Parcelas únicas no Supabase; seis duplicações excluídas dos 175 registos de origem",
+        "en": "Unique plots in Supabase; six duplicates excluded from 175 source records"
       }
     },
     {
@@ -75,58 +94,19 @@
       },
       "value": "144 + 190",
       "note": {
-        "pt": "144 de solo e 190 foliares; 154 fichas históricas de diagnose visual separadas das visitas QField.",
-        "en": "144 soil and 190 foliar; 154 historical visual-diagnosis forms distinct from QField visits."
+        "pt": "Análises de solo e análises foliares, respetivamente; associadas às parcelas",
+        "en": "Soil and foliar samples, respectively; linked directly to plots"
       }
     },
     {
       "label": {
-        "pt": "Resultados de análises laboratoriais",
-        "en": "Laboratory analysis values"
+        "pt": "Fotografias históricas ligadas",
+        "en": "Linked historical photographs"
       },
-      "value": {
-        "pt": "3.787 valores",
-        "en": "3,787 values"
-      },
+      "value": "41",
       "note": {
-        "pt": "2.050 foliares + 1.737 de solo · processamento histórico documentado",
-        "en": "2,050 foliar + 1,737 soil · documented historical processing"
-      }
-    },
-    {
-      "label": {
-        "pt": "Correspondência dos dados climáticos",
-        "en": "Climate data matches"
-      },
-      "value": {
-        "pt": "144/144 visitas",
-        "en": "144/144 visits"
-      },
-      "note": {
-        "pt": "Correspondência estrutural · 21 células vazias e validação científica pendente",
-        "en": "Structural matching · 21 empty cells and scientific validation pending"
-      }
-    },
-    {
-      "label": {
-        "pt": "Parcelas consolidadas no Supabase",
-        "en": "Plots consolidated in Supabase"
-      },
-      "value": "169",
-      "note": {
-        "pt": "175 registos de origem; seis duplicados excluídos na consolidação. GeoPackage ainda por alinhar.",
-        "en": "175 source records; six duplicates excluded during consolidation. GeoPackage alignment pending."
-      }
-    },
-    {
-      "label": {
-        "pt": "Análises laboratoriais ligadas às parcelas",
-        "en": "Laboratory analyses linked to plots"
-      },
-      "value": "144 + 190",
-      "note": {
-        "pt": "Solo + folhas no Supabase; auditoria relacional concluída para o âmbito acordado.",
-        "en": "Soil + foliar samples in Supabase; relational audit completed for the agreed scope."
+        "pt": "Registos georreferenciados associados às parcelas; separados de fotos_visitas",
+        "en": "Georeferenced records associated with plots; distinct from fotos_visitas"
       }
     }
   ],
@@ -182,25 +162,25 @@
     {
       "id": "climate_data",
       "title": {
-        "pt": "Extração e verificação dos indicadores climáticos",
-        "en": "Climate indicator extraction and verification"
+        "pt": "Fatores externos e contexto ambiental",
+        "en": "External factors and environmental context"
       },
       "description": {
-        "pt": "O fluxo associa indicadores anuais de temperatura, precipitação, evaporação potencial e humidade do solo às visitas históricas. Também documenta indicadores derivados, como balanço hídrico, amplitude térmica e gradiente de humidade; métodos, unidades e fonte dos dados ainda precisam de confirmação.",
-        "en": "The workflow associates annual temperature, precipitation, potential evaporation, and soil-moisture indicators with historical visits. It also documents derived indicators such as water balance, thermal range, and moisture gradient; methods, units, and data source still need confirmation."
+        "pt": "A abordagem contextual privilegia défice hídrico, encharcamento, geada e pH do solo, relacionando indicadores ambientais, data da observação e possíveis sintomas nutricionais.",
+        "en": "The contextual approach focuses on water deficit, waterlogging, frost, and soil pH, linking environmental indicators, observation dates, and possible nutritional symptoms."
       },
       "status": "in_progress",
       "status_label": {
-        "pt": "Dados preliminares · validação pendente",
-        "en": "Preliminary data · validation pending"
+        "pt": "Quatro fatores definidos · critérios em validação",
+        "en": "Four factors defined · criteria under review"
       },
       "evidence": {
-        "pt": "144 registos climáticos com 144/144 correspondências estruturais e 21 células vazias. Foram desenvolvidas estruturas Supabase para fatores externos, mas a ingestão dos indicadores e a avaliação operacional ainda não foram confirmadas. Fonte ERA5/ERA5-Land e agregações por validar.",
-        "en": "144 climate records with 144/144 structural matches and 21 empty cells. Supabase external-factor structures were developed, but indicator ingestion and operational assessment are not confirmed. ERA5/ERA5-Land source and aggregations require validation."
+        "pt": "A lista CE01–CE15 foi simplificada. Foram revistas explicações fisiológicas e propostos períodos exploratórios de 30/30/7 dias; o método para pH continua por definir. Os registos climáticos anteriormente preparados continuam sujeitos a validação.",
+        "en": "The CE01–CE15 list was simplified. Physiological explanations were reviewed and exploratory windows of 30/30/7 days proposed; the pH method is still to be defined. Previously prepared climate records still require validation."
       },
       "next": {
-        "pt": "Confirmar a fonte e as unidades, validar os indicadores e testar a associação operacional por parcela e período.",
-        "en": "Confirm source and units, validate indicators and test operational association by plot and time period."
+        "pt": "Validar a seleção de indicadores, limiares e compatibilidade temporal/espacial com as observações.",
+        "en": "Validate indicator selection, thresholds, and temporal/spatial matching to observations."
       }
     },
     {
@@ -210,8 +190,8 @@
         "en": "Centralized database"
       },
       "description": {
-        "pt": "A estrutura Supabase foi consolidada para parcelas, análises, fotografias e visitas; a ligação das análises é diretamente à parcela. A integração operacional QField–Supabase ainda está por testar.",
-        "en": "The Supabase structure was consolidated for plots, analyses, photographs and visits; laboratory analyses link directly to plots. Operational QField–Supabase integration remains to be tested."
+        "pt": "O esquema eucanutri do Supabase reúne parcelas, dados laboratoriais, diagnósticos históricos, visitas QField, fotografias e tabelas de apoio. As análises laboratoriais ligam-se à parcela, não às visitas.",
+        "en": "The Supabase eucanutri schema contains plots, laboratory data, historical diagnoses, QField visits, photographs, and reference tables. Laboratory analyses link to plots, not visits."
       },
       "status": "in_progress",
       "status_label": {
@@ -219,12 +199,12 @@
         "en": "Database consolidated · synchronisation pending"
       },
       "evidence": {
-        "pt": "169 parcelas, 144 amostras de solo, 190 foliares, 41 fotografias históricas e 154 diagnoses visuais; auditoria de integridade concluída. Nova tabela fotos_visitas criada e validada, inicialmente vazia.",
-        "en": "169 plots, 144 soil samples, 190 foliar samples, 41 historical photographs and 154 visual diagnoses; integrity audit completed. New fotos_visitas table created and validated, initially empty."
+        "pt": "Auditoria: 169 parcelas, 144 análises de solo, 190 análises foliares, 41 fotografias históricas e 154 diagnósticos visuais. A estrutura atual consultada no Supabase contém nove tabelas e seis chaves estrangeiras; o percurso bidirecional QField–Supabase continua por testar.",
+        "en": "Audit: 169 plots, 144 soil samples, 190 foliar samples, 41 historical photographs, and 154 visual diagnoses. The current Supabase schema contains nine tables and six foreign keys; bidirectional QField–Supabase operation remains to be tested."
       },
       "next": {
-        "pt": "Alinhar o GeoPackage, testar gravação e sincronização de fotografias e visitas, e verificar o acesso controlado.",
-        "en": "Align the GeoPackage, test photograph and visit saving/synchronisation, and verify controlled access."
+        "pt": "Validar a correspondência com o GeoPackage e testar identificadores, fotografia, permissões e sincronização offline.",
+        "en": "Verify alignment with the GeoPackage and test identifiers, photographs, permissions, and offline synchronisation."
       }
     },
     {
@@ -234,21 +214,21 @@
         "en": "Eucalyptus image-classification prototype"
       },
       "description": {
-        "pt": "Classificador experimental para seis classes (N, P, K, B, normal e não nutricional), treinado com fotografias de folhas de eucalipto e disponibilizado numa aplicação interativa. Foram ainda documentadas regras agronómicas iniciais baseadas no estado da folha e na localização dos sintomas.",
-        "en": "Experimental classifier for six classes (N, P, K, B, normal, and non-nutritional), trained on eucalyptus leaf photographs and made available through an interactive application. Initial agronomic rules based on leaf condition and symptom location are also documented."
+        "pt": "ResNet50 e EfficientNet-B0 reconhecem seis classes de imagens de eucalipto (B, K, N, P, normal e não nutricional) na aplicação visual. A seleção dos pesos foi feita a partir do treino com early stopping.",
+        "en": "ResNet50 and EfficientNet-B0 recognise six eucalyptus-image classes (B, K, N, P, normal, and non-nutritional) in the visual application. Trained weights were selected using early stopping."
       },
-      "status": "in_progress",
+      "status": "complete",
       "status_label": {
-        "pt": "Protótipo funcional · validação pendente",
-        "en": "Functional prototype · validation pending"
+        "pt": "Modelos treinados, ativos e testados",
+        "en": "Models trained, active, and tested"
       },
       "evidence": {
-        "pt": "O conjunto tem 85 fotografias originais e 444 imagens aumentadas (529 no total); os notebooks indicam 423 imagens de treino, 106 de avaliação e 10 épocas. Accuracy reportada: 99,06% (ResNet50) e 88,68% (EfficientNet-B0). São resultados experimentais, não validação independente em campo. Nova aplicação Streamlit com botões de contexto testados pela equipa.",
-        "en": "The existing evaluation metrics remain experimental. A new Streamlit application with contextual controls was tested by the team."
+        "pt": "85 fotografias originais; divisão treino/validação antes do aumento artificial; validação cruzada estratificada em cinco partições: accuracy média 65,88% em ambas as redes, macro F1 0,5930 (ResNet50) e 0,5730 (EfficientNet-B0). Pesos da época 4 e da época 9, respetivamente, exportados e integrados na aplicação. Testes funcionais concluídos.",
+        "en": "85 original photographs; train/validation separation before augmentation; five-fold stratified cross-validation: 65.88% mean accuracy for both networks, macro F1 0.5930 (ResNet50) and 0.5730 (EfficientNet-B0). Weights selected at epochs 4 and 9, respectively, exported and integrated into the application. Functional tests completed."
       },
       "next": {
-        "pt": "Separar originais por grupos antes de augmentation e reavaliar o modelo em imagens independentes; validar os controlos contextuais.",
-        "en": "Split original images into independent groups before augmentation and reassess the model on independent images; validate contextual controls."
+        "pt": "Ampliar a avaliação com novas fotografias e integrar a componente visual já funcional no diagnóstico contextual e no fluxo QField.",
+        "en": "Extend evaluation with new photographs and connect the functioning visual component to contextual diagnosis and the QField workflow."
       }
     },
     {
@@ -258,45 +238,45 @@
         "en": "Preliminary dichotomous key"
       },
       "description": {
-        "pt": "O diagrama propõe perguntas sobre sintomas visíveis, causas alternativas (seca, geada, encharcamento, herbicidas, pragas e doenças) e idade/forma das folhas. Conduz a hipóteses para N, P, K, B ou a um resultado inconclusivo, que recomenda análise laboratorial e avaliação do local.",
-        "en": "The diagram proposes questions about visible symptoms, alternative causes (drought, frost, waterlogging, herbicides, pests, and diseases), and leaf age or shape. It leads to hypotheses for N, P, K, B, or an inconclusive outcome that recommends laboratory analysis and site assessment."
+        "pt": "A chave dicotómica existente no QGIS/QField regista sintomas visuais e despiste de causas não nutricionais, permitindo hipóteses preliminares para N, P, K e B.",
+        "en": "The existing QGIS/QField dichotomous key records visual symptoms and alternative non-nutritional causes, supporting preliminary hypotheses for N, P, K, and B."
       },
       "status": "in_progress",
       "status_label": {
-        "pt": "Estrutura inicial · validação pendente",
-        "en": "Initial structure · validation pending"
+        "pt": "Formulário existente · validação por concluir",
+        "en": "Existing form · validation ongoing"
       },
       "evidence": {
-        "pt": "Está disponível um fluxograma visual com percursos preliminares para quatro nutrientes e um resultado inconclusivo. A pasta dichotomous_key contém apenas documentação placeholder; não está documentada uma interface interativa nem validação por especialista.",
-        "en": "A visual flowchart is available with preliminary paths for four nutrients and an inconclusive outcome. The dichotomous_key folder contains placeholder documentation only; an interactive interface and expert validation are not documented."
+        "pt": "A chave e os campos condicionais foram preparados para utilização em campo; a uniformidade dos percursos e resultados com a aplicação independente ainda requer teste e validação técnica.",
+        "en": "The key and conditional fields are available for field use; consistent paths and results across QField and the independent application still need technical testing and validation."
       },
       "next": {
-        "pt": "Completar e testar as regras de avaliação e validar os percursos com o especialista de domínio.",
-        "en": "Complete and test the assessment rules, then validate the decision paths with the domain expert."
+        "pt": "Validar regras, resultados condicionais e consistência da experiência entre as interfaces.",
+        "en": "Validate rules, conditional results, and consistency between interfaces."
       }
     },
     {
       "id": "soil_foliar_integration",
       "title": {
-        "pt": "Formulários de avaliação GIS/QField",
-        "en": "GIS/QField assessment forms"
+        "pt": "Observações de campo e registo QGIS/QField",
+        "en": "Field observations and QGIS/QField recording"
       },
       "description": {
-        "pt": "O repositório inclui um mapa exploratório das visitas e um formulário Streamlit para recolha de dados (parcela, árvore, sintomas, localização GPS, fotografia e notas). São protótipos distintos: não há prova documentada de ligação ponta a ponta a QField, à base central e aos registos laboratoriais.",
-        "en": "The repository includes an exploratory visit map and a Streamlit data-collection form (plot, tree, symptoms, GPS location, photograph, and notes). These are separate prototypes: end-to-end connection to QField, the central database, and laboratory records is not documented."
+        "pt": "O QGIS/QField é o percurso prioritário de observação no terreno, com visitas produzidas pela chave dicotómica. As análises históricas de solo e folhas são registos independentes ligados diretamente às parcelas.",
+        "en": "QGIS/QField is the priority field-observation workflow, with visits created through the dichotomous key. Historical soil and foliar analyses are independent records linked directly to plots."
       },
       "status": "in_progress",
       "status_label": {
-        "pt": "Protótipos disponíveis · integração por validar",
-        "en": "Prototypes available · integration to verify"
+        "pt": "Recolha definida · sincronização por testar",
+        "en": "Collection designed · synchronisation to test"
       },
       "evidence": {
-        "pt": "O mapa HTML inclui filtros e resumos espaciais; a aplicação de campo prevê submissão PostgreSQL via DATABASE_URL. No código, a classe prevista pela IA e o caminho da fotografia são simulados, pelo que a submissão não demonstra diagnóstico nem armazenamento real da imagem.",
-        "en": "The HTML map includes filters and spatial summaries; the field app supports PostgreSQL submission through DATABASE_URL. In the code, the AI class and photograph path are simulated, so submission does not demonstrate a real diagnosis or image storage."
+        "pt": "Foram revistas as necessidades de novas fotografias georreferenciadas e de incorporação de análises laboratoriais; identificação estável, gravação offline e propagação dos registos permanecem por validar no fluxo operacional.",
+        "en": "Requirements for new georeferenced photographs and laboratory analyses were reviewed; stable identifiers, offline saving, and record propagation remain to be verified operationally."
       },
       "next": {
-        "pt": "Confirmar os campos e a origem dos dados do mapa; substituir saídas simuladas, implementar armazenamento de fotografias e testar a ligação real à base de dados e ao fluxo GIS.",
-        "en": "Confirm map fields and data provenance; replace simulated outputs, implement photograph storage, and test the actual database and GIS workflow."
+        "pt": "Definir os campos finais e testar gravação, envio e consulta de observações e fotografias em QField e Supabase.",
+        "en": "Finalise fields and test saving, transfer, and retrieval of observations and photographs in QField and Supabase."
       }
     },
     {
@@ -306,21 +286,21 @@
         "en": "Integrated workflow and per-observation report"
       },
       "description": {
-        "pt": "A proposta combina previsão visual, respostas à chave, análises laboratoriais, condições ambientais e contexto espacial. O relatório pretendido deve apresentar hipóteses, evidências, validação técnica e recomendações de gestão; o fluxo ilustrado é conceptual.",
-        "en": "The proposal combines visual predictions, key responses, laboratory analyses, environmental conditions, and spatial context. The intended report should present hypotheses, evidence, technical validation, and management recommendations; the illustrated workflow is conceptual."
+        "pt": "A proposta combina a chave dicotómica, os modelos visuais já funcionais, dados laboratoriais por parcela e contexto ambiental, com QField como percurso prioritário de recolha.",
+        "en": "The proposal combines the dichotomous key, operational visual models, plot-linked laboratory data, and environmental context, with QField as the priority field-collection workflow."
       },
-      "status": "not_started",
+      "status": "in_progress",
       "status_label": {
-        "pt": "Por iniciar",
-        "en": "Not started"
+        "pt": "Arquitetura proposta · implementação faseada",
+        "en": "Architecture proposed · phased implementation"
       },
       "evidence": {
-        "pt": "O README e o diagrama descrevem o entregável, mas os componentes ainda não estão ligados num fluxo executável nem há relatório por observação validado documentado.",
-        "en": "The README and diagram describe the deliverable, but the components are not yet connected in an executable workflow and no validated per-observation report is documented."
+        "pt": "Foram descritos dois percursos complementares (campo em QField e avaliação independente em Streamlit). A classificação por imagem já funciona na aplicação; o fluxo integrado de dados e a avaliação contextual ainda não foram demonstrados de ponta a ponta.",
+        "en": "Two complementary paths were specified (field use in QField and independent assessment in Streamlit). Image classification works in the application; the complete data flow and contextual assessment have not yet been demonstrated end to end."
       },
       "next": {
-        "pt": "Integrar os componentes após validar dados, chave, modelo e recolha; testar exportação com casos revistos por especialista.",
-        "en": "Integrate components after validating data, key, model and collection; test export with expert-reviewed cases."
+        "pt": "Testar sincronização controlada QField–Supabase, seguida da ligação ao classificador e da avaliação comparativa do contexto ambiental.",
+        "en": "Test controlled QField–Supabase synchronisation, then link the classifier and compare diagnosis with and without environmental context."
       }
     }
   ],
@@ -483,6 +463,37 @@
         "pt": "Validar fatores externos e indicadores climáticos, alinhar GeoPackage (fotografias e seis parcelas duplicadas), testar fluxo QField–Supabase e repetir avaliação independente do classificador.",
         "en": "Validate external factors and climate indicators, align GeoPackage (photographs and six duplicate plots), test the QField–Supabase workflow and repeat independent classifier evaluation."
       }
+    },
+    {
+      "id": "2026-11-20_2026-11-26",
+      "period": {
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-26",
+        "label": {
+          "pt": "20–26 nov. 2026",
+          "en": "20–26 Nov 2026"
+        }
+      },
+      "title": {
+        "pt": "Relatório semanal · 20–26 novembro",
+        "en": "Weekly report · 20–26 November"
+      },
+      "intro": {
+        "pt": "Revisão científica dos fatores externos, avaliação dos modelos de imagens e preparação da integração funcional.",
+        "en": "Scientific review of external factors, image-model assessment, and functional integration planning."
+      },
+      "done": {
+        "pt": "As 15 condições externas iniciais foram reorganizadas em quatro fatores prioritários, com revisão bibliográfica dos possíveis efeitos sobre os sintomas de N, P, K e B. Foram propostas janelas preliminares de 30 dias para défice hídrico e encharcamento e de 7 dias para geada; a metodologia para pH permanece por definir. A validação cruzada estratificada em cinco partições, com aumento artificial apenas no treino, obteve accuracy média de 65,88% em ambos os modelos (macro F1: ResNet50 0,5930; EfficientNet-B0 0,5730). Os pesos aprendidos foram selecionados por early stopping, exportados e integrados na aplicação; os dois modelos estão ativos e foram testados. Foram ainda revistas as necessidades de registo de fotografias, análises e sincronização QGIS/QField–Supabase.",
+        "en": "The initial 15 external conditions were reorganised into four priority factors, supported by a literature review of their possible effects on N, P, K, and B symptoms. Preliminary assessment windows of 30 days for water deficit and waterlogging and 7 days for frost were proposed; the soil-pH methodology remains to be defined. Five-fold stratified cross-validation, with augmentation restricted to training data, yielded 65.88% mean accuracy for both models (macro F1: ResNet50 0.5930; EfficientNet-B0 0.5730). The learned weights were selected using early stopping, exported, and integrated into the application; both models are active and have been tested. Requirements for recording photographs, laboratory analyses, and QGIS/QField–Supabase synchronisation were also reviewed."
+      },
+      "learn": {
+        "pt": "As janelas ambientais e as regras de diagnóstico contextual são hipóteses metodológicas, não critérios validados. O conjunto de 85 fotografias originais e o desequilíbrio entre classes limitam a avaliação experimental. A integração e os testes funcionais dos modelos na aplicação estão concluídos, mas a sincronização bidirecional com QField e a contribuição do contexto ambiental para o diagnóstico ainda não foram demonstradas.",
+        "en": "Environmental windows and contextual diagnostic rules remain methodological hypotheses rather than validated criteria. The 85 original photographs and unequal class sizes constrain the experimental assessment. Model integration and functional testing in the application are complete, whereas bidirectional QField synchronisation and the added diagnostic value of environmental context have not yet been demonstrated."
+      },
+      "next": {
+        "pt": "Validar os quatro fatores externos, indicadores e janelas temporais; fechar os campos de visita, fotografia e novas análises laboratoriais; testar o fluxo de gravação e sincronização entre QGIS/QField e Supabase, incluindo o funcionamento offline; e ligar progressivamente o reconhecimento visual já funcional ao diagnóstico de campo.",
+        "en": "Validate the four external factors, indicators, and time windows; finalise fields for visits, photographs, and new laboratory analyses; test saving and synchronisation across QGIS/QField and Supabase, including offline use; and progressively connect the operational visual classifier to the field diagnosis workflow."
+      }
     }
   ],
   "sources": [
@@ -504,7 +515,9 @@
     "Scr/quality_checks.py",
     "climate_data/EucaNutri_Preliminary_EDA.ipynb",
     "EucaNutri_Weekly_Progress_Report_13-19Nov2026_FINAL.docx",
-    "EucaNutri_Data_Quality_Audit.md"
+    "EucaNutri_Data_Quality_Audit.md",
+    "EucaNutri_Weekly_Progress_Report_20-26Nov2026_FINAL_EN_v3.docx",
+    "treino_prof.ipynb"
   ],
   "technical_updates": [
     {
