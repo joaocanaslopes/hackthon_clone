@@ -1,128 +1,111 @@
 # EucaNutri — Eucalyptus Image Classification
 
-Development of an image-based classification prototype for identifying nutritional conditions in eucalyptus leaves, using photographs provided by RAIZ/Navigator.
+This directory documents the eucalyptus image-classification experiments and the interactive prototype developed for EucaNutri Diagnostics.
+
+The prototype combines image classification with initial agronomic context. Its results are experimental and should support technical assessment rather than replace expert diagnosis.
 
 ## Objectives
 
-- Prepare and expand the eucalyptus image dataset.
-- Train and evaluate deep learning models for nutritional classification.
-- Compare ResNet50 and EfficientNet-B0 architectures.
-- Integrate initial agronomic criteria to complement visual predictions.
-- Provide an interactive classification prototype.
+- Prepare and document the eucalyptus image dataset.
+- Train and evaluate ResNet50 and EfficientNet-B0 models.
+- Reduce data leakage by splitting original photographs before augmentation.
+- Make the trained models available through the Streamlit application.
+- Document the limits of image-based classification for field diagnosis.
 
 ## Dataset
 
-The original dataset contains **85 eucalyptus photographs**, distributed across six classes:
+The dataset contains **85 original eucalyptus photographs** across six classes: Boron (B), Nitrogen (N), Phosphorus (P), Potassium (K), Normal, and Non-nutritional.
 
-| Class | Original Images | Augmented Images | Total |
-|---|---:|---:|---:|
-| Boron (B) | 26 | 78 | 104 |
-| Nitrogen (N) | 14 | 70 | 84 |
-| Phosphorus (P) | 7 | 77 | 84 |
-| Potassium (K) | 5 | 75 | 80 |
-| Normal | 9 | 72 | 81 |
-| Non-nutritional | 24 | 72 | 96 |
-| **Total** | **85** | **444** | **529** |
+| Class | Original photographs | Augmented images in the prepared dataset |
+|---|---:|---:|
+| Boron (B) | 26 | 78 |
+| Nitrogen (N) | 14 | 70 |
+| Phosphorus (P) | 7 | 77 |
+| Potassium (K) | 5 | 75 |
+| Normal | 9 | 72 |
+| Non-nutritional | 24 | 72 |
+| **Total** | **85** | **444** |
 
-Data augmentation was used to expand the original dataset, applying transformations including rotations, horizontal and vertical flips, brightness and contrast adjustments, and blur.
+The augmented dataset contains 529 images in total: 85 original photographs and 444 augmented images. This is a prepared dataset artifact. For the later leakage-aware evaluation, the original photographs were split first and augmentation was applied only to the training data.
 
-The original RAIZ/Navigator photographs are not included in this repository.
+The original photographs were provided by RAIZ/Navigator. Image files are maintained in the team’s restricted Nextcloud workspace and are not included in this repository.
 
-## Dataset Availability and Storage
+## Data Storage and Access
 
-The original and augmented eucalyptus image datasets are maintained in the team's shared Nextcloud workspace, accessible to authorised project members.
+- **Nextcloud:** Original photographs and prepared image datasets.
+- **GitHub:** Training notebooks and technical documentation.
+- **Hugging Face Hub:** Private model checkpoints.
+- **Streamlit Community Cloud:** Interactive image-classification application.
 
-### Original Dataset
+Original photographs and augmented image datasets are not stored in this repository.
 
-**Nextcloud location:** `Problem2026-03/data/original/BD_fotos/`
-
-The original dataset contains 85 eucalyptus photographs organised into six folders corresponding to the classification classes: B, K, N, P, normal and non-nutritional.
-
-These photographs were provided by RAIZ/Navigator and are not stored in the GitHub repository.
-
-### Augmented Dataset
-
-**Nextcloud location:** `Problem2026-03/data/Processed/images/Dataset_Aumentado.zip`
-
-The augmented dataset contains 529 images, comprising 85 original photographs and 444 augmented images.
-
-The dataset was generated using the `Albumentations_hackthon.ipynb` notebook, preserving the original image augmentation transformations and class distribution.
-
-The augmentation process uses random transformations. Therefore, subsequent executions may generate different image variations while maintaining the same number of images per class.
-
-The dataset stored in Nextcloud was regenerated from the original photographs, reproducing the documented class distribution. It should not be assumed to contain exactly the same augmented images used during the original model training.
-
-### Data Storage and Access
-
-- **Nextcloud:** Original photographs and augmented image dataset.
-- **GitHub:** Data augmentation notebooks, training notebooks and technical documentation.
-- **Hugging Face Spaces:** Trained model checkpoints and interactive classification prototype.
-
-The original and augmented photographs are not included in the GitHub repository.
+The Hugging Face model repository is private. Its repository identifier is not listed here because the application code provided to the team and the repository currently shown in the Hugging Face workspace use different identifiers. Confirm the configured identifier before documenting a direct model-repository link.
 
 ## Model Training and Evaluation
 
-Two convolutional neural network architectures were trained and evaluated using the augmented eucalyptus image dataset.
+ResNet50 and EfficientNet-B0 were evaluated using **stratified five-fold cross-validation**. Original photographs were separated between training and validation folds before augmentation; augmented versions were restricted to the training data.
 
-- **Training images:** 423
-- **Evaluation images:** 106
-- **Training epochs:** 10
+| Model | Mean cross-validation accuracy | Mean macro F1 |
+|---|---:|---:|
+| ResNet50 | 65.88% | 0.5930 |
+| EfficientNet-B0 | 65.88% | 0.5730 |
 
-| Model | Evaluation Accuracy |
-|---|---:|
-| ResNet50 | 99.06% |
-| EfficientNet-B0 | 88.68% |
+Separate training and validation runs were used to select and export the model weights deployed in the application:
 
-These results correspond to the evaluation reported in the training notebooks.
+| Model | Validation accuracy | Validation macro F1 |
+|---|---:|---:|
+| ResNet50 | 70.59% | 0.6988 |
+| EfficientNet-B0 | 64.71% | 0.5877 |
 
-## Interactive Prototype
+These tables report different evaluations and should not be compared as if they were results from the same test. The dataset contains only 85 original photographs, with an uneven number of images per class. These metrics are experimental and do not represent independent field validation.
 
-The trained models are available through an interactive application hosted on Hugging Face Spaces.
+## Interactive Application
 
-**[Open EucaNutri Image Classifier](https://huggingface.co/spaces/Rainozita/navigator.predict)**
+The image-classification application is hosted on Streamlit:
 
-The application allows users to upload eucalyptus leaf photographs, select between ResNet50 and EfficientNet-B0, and obtain classification predictions across the six classes.
+**[Open the EucaNutri Streamlit application](https://appappeucanutri-d9xjv7zejsqxns5utmugkg.streamlit.app/)**
 
-### Agronomic Context Integration
+The application allows users to upload a eucalyptus leaf photograph and choose between ResNet50 and EfficientNet-B0. The model checkpoints are downloaded from a private Hugging Face repository.
 
-Initial rule-based post-processing was introduced to complement image classification and address observed confusion between visually similar nutritional conditions.
+The application source code shared by the team is maintained in a separate repository:
 
-The prototype incorporates information about leaf condition and plant location, allowing predictions to be adjusted using agronomic criteria, particularly when assessing boron and potassium deficiencies.
+**[Streamlit application source code](https://github.com/joaocanaslopes/app_streamlit_eucanutri)**
 
-These adjustments represent an initial integration of visual classification with the EucaNutri dichotomous-key methodology. The complete diagnostic workflow remains under development.
+## Agronomic Context
+
+The application includes initial context controls alongside the image classification, including leaf condition, branch location, leaf colour, marginal necrosis, water stress, and the presence of insects or pests.
+
+These rules adjust the model’s class probabilities. They are an experimental software component and have not been independently validated as agronomic diagnostic criteria. Their use does not establish a nutritional deficiency.
 
 ## Reproducibility
 
-The experiments are documented in the following Jupyter notebooks, available in `notebooks_colab/`:
+The image preparation and training workflows are documented in the Jupyter notebooks in `notebooks_colab/`:
 
-- `Albumentations_hackthon.ipynb` — Dataset preparation and image augmentation.
+- `Albumentations_hackthon.ipynb` — Image preparation and augmentation.
 - `treino_hackthon.ipynb` — Model training and evaluation.
 
-The trained model checkpoints are hosted on Hugging Face Spaces:
+The trained checkpoints are:
 
 - `resnet50_eucalipto.pth`
 - `efficientnet_eucalipto.pth`
 
-The notebooks document the experimental training workflow. The Hugging Face application provides access to the deployed models without requiring users to repeat the training process.
+Access to the original photographs and private model repository requires the relevant team permissions. Reproducing the reported results also requires the same data splits, random seeds, training configuration, and model-selection process.
 
-To reproduce the dataset preparation process, authorised project members can retrieve the original photographs from Nextcloud and execute the augmentation notebook in Google Colab.
+## Limitations and Further Work
 
-The regenerated dataset may differ from the images used in the original training due to random augmentation. Consequently, reproducing the exact evaluation metrics may require the original training dataset, random seeds and experimental configuration.
+- The number of original photographs is limited and class sizes are uneven.
+- Augmented images do not replace additional independent field photographs.
+- The reported metrics are experimental and do not establish performance on independent field observations.
+- The agronomic post-processing rules require review and validation by domain specialists.
+- Integration with the complete EucaNutri workflow, including QGIS/QField, Supabase, soil and foliar analyses, and environmental context, remains in development.
 
-## Limitations and Future Development
-
-The current prototype focuses on image-based classification supported by initial agronomic rules. Further development will investigate integration with the complete dichotomous key, field observations, foliar and soil analyses, and environmental information.
-
-The reported evaluation results are based on the experimental dataset and should not be interpreted as validated diagnostic performance on independent field observations.
-
-Further evaluation should consider independent photographs and prevent related images derived from the same original photograph from appearing in both training and evaluation sets.
-
-The system is intended to support nutritional assessment and technical interpretation, rather than replace specialist diagnosis.
+Future evaluation should use additional independent photographs and preserve separation between photographs from the same original source across training and evaluation data.
 
 ## Status
 
-- **Dataset preparation and augmentation:** Completed.
-- **ResNet50 and EfficientNet-B0 training:** Completed.
-- **Interactive Hugging Face prototype:** Available.
-- **Initial agronomic post-processing:** Implemented.
-- **Integration with the complete EucaNutri diagnostic system:** In development.
+- **Original eucalyptus photographs:** 85 across six classes.
+- **Leakage-aware model evaluation:** Five-fold stratified cross-validation completed.
+- **ResNet50 and EfficientNet-B0:** Trained and integrated into the application.
+- **Application:** Available on Streamlit; checkpoints hosted in a private Hugging Face repository.
+- **Independent field validation:** Not completed.
+- **Full diagnostic workflow integration:** In development.
