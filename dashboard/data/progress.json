@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-01",
   "reporting_period": {
-    "week": "2026-11-26",
-    "start_date": "2026-11-20",
-    "end_date": "2026-11-26",
+    "week": "2026-12-01",
+    "start_date": "2026-11-27",
+    "end_date": "2026-12-01",
     "label": {
-      "pt": "20–26 nov. 2026",
-      "en": "20–26 Nov 2026"
+      "pt": "27 nov. – 1 dez. 2026 · atualização parcial",
+      "en": "27 Nov – 1 Dec 2026 · partial update"
     }
   },
   "summary": {
-    "pt": "O diagnóstico contextual passou a concentrar-se em quatro fatores prioritários (défice hídrico, encharcamento, geada e pH do solo). ResNet50 e EfficientNet-B0 foram reavaliadas com validação cruzada de cinco partições e estão treinadas, integradas e testadas na aplicação de reconhecimento visual. Prossegue o desenho da ligação ao fluxo QGIS/QField–Supabase.",
-    "en": "Contextual diagnosis was focused on four priority factors (water deficit, waterlogging, frost, and soil pH). ResNet50 and EfficientNet-B0 were reassessed using five-fold cross-validation and are trained, integrated and tested in the visual recognition application. Design work continues on linking them to the QGIS/QField–Supabase workflow."
+    "pt": "Foram verificadas as estruturas de clima e solo no Supabase e preparada uma proposta de cinco perguntas de campo ligadas a campos existentes. Os dados e critérios permanecem preliminares; a proposta da ficha aguarda revisão.",
+    "en": "Climate and soil structures in Supabase were checked, and a proposal for five field questions mapped to existing fields was prepared. Data and criteria remain preliminary; the field-form proposal awaits review."
   },
   "metrics": [
     {
@@ -494,6 +494,40 @@
         "pt": "Validar os quatro fatores externos, indicadores e janelas temporais; fechar os campos de visita, fotografia e novas análises laboratoriais; testar o fluxo de gravação e sincronização entre QGIS/QField e Supabase, incluindo o funcionamento offline; e ligar progressivamente o reconhecimento visual já funcional ao diagnóstico de campo.",
         "en": "Validate the four external factors, indicators, and time windows; finalise fields for visits, photographs, and new laboratory analyses; test saving and synchronisation across QGIS/QField and Supabase, including offline use; and progressively connect the operational visual classifier to the field diagnosis workflow."
       }
+    },
+    {
+      "id": "2026-11-27_2026-12-01",
+      "period": {
+        "start_date": "2026-11-27",
+        "end_date": "2026-12-01",
+        "label": {
+          "pt": "27 nov. – 1 dez. 2026 · atualização parcial",
+          "en": "27 Nov – 1 Dec 2026 · partial update"
+        }
+      },
+      "title": {
+        "pt": "Atualização parcial · 27 nov. – 1 dez.",
+        "en": "Partial update · 27 Nov – 1 Dec"
+      },
+      "intro": {
+        "pt": "Verificações estruturais de clima e solo no Supabase e proposta de perguntas de campo para acompanhar fotografias.",
+        "en": "Structural checks of climate and soil data in Supabase, alongside a proposal for field questions to accompany photographs."
+      },
+      "done": {
+        "pt": "A vista cartográfica do solo devolveu 483 registos associados a 169 parcelas, sem registos sem correspondência de parcela ou camada. A triagem laboratorial devolveu 330 registos. A vista de contexto climático tem 169 registos ligados a parcelas, com cinco indicadores preenchidos em todos. Foi também preparada uma proposta de cinco perguntas rápidas sobre início e distribuição dos sintomas, sintomas observados, árvores afetadas e sinais no local. A imagem relaciona as opções propostas com campos já existentes no Supabase.",
+        "en": "The cartographic soil view returned 483 records linked to 169 plots, with no records missing a plot or soil-layer match. The laboratory screening view returned 330 records. The climate-context view contains 169 plot-linked records, with five indicators populated in every record. A proposal was also prepared for five quick questions about symptom onset and distribution, observed symptoms, affected trees, and signs at the site. The image maps the proposed options to existing Supabase fields."
+      },
+      "learn": {
+        "pt": "Os registos climáticos continuam preliminares e duas associações parcela–localização requerem revisão. CE10 e CE11 têm limitações de comparabilidade; para CE12, o método de extração e os limiares estão por confirmar. A tabela de contexto de visita não tem registos. As perguntas e opções da imagem são uma proposta para revisão, não um formulário já implementado no QField.",
+        "en": "Climate records remain preliminary, and two plot–location associations require review. CE10 and CE11 have comparability limitations; the extraction method and thresholds for CE12 remain unconfirmed. The visit-context table has no records. The questions and options in the image are a proposal for review, not a form already implemented in QField."
+      },
+      "next": {
+        "pt": "Rever as associações climáticas, esclarecer as limitações laboratoriais, testar a ligação entre visita, parcela, data e contexto e validar a proposta de perguntas com a equipa antes de a integrar no fluxo de campo.",
+        "en": "Review the climate associations, clarify the laboratory limitations, test the visit–plot–date–context linkage, and review the proposed questions with the team before integrating them into the field workflow."
+      },
+      "media": [
+        "media/EucaNutri_Botoes_Contexto.png"
+      ]
     }
   ],
   "sources": [
