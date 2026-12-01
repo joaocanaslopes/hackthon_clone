@@ -19,15 +19,13 @@ Some resources require authorisation from the project team.
 
 From the repository root, run:
 
-```bash
-python3 -m http.server 8000 --directory dashboard
-```
+    python3 -m http.server 8000 --directory dashboard
 
 Open **http://localhost:8000** in your browser.
 
 The dashboard provides access to project progress, reports, interactive maps, technical developments and available demonstrations.
 
-For additional information, see the documentation in `dashboard/`.
+For additional information, see the documentation in **dashboard/**.
 
 ## Project Overview
 
@@ -44,14 +42,18 @@ The system is designed to combine visual evidence with historical laboratory res
 
 ## System Architecture
 
-EucaNutri is organised around four complementary components:
+EucaNutri uses the following applications, data stores and shared workspaces:
 
 | Component | Purpose |
 |---|---|
 | **QGIS / QField** | Georeferenced field observations and dichotomous-key assessment |
 | **GeoPackage** | Local spatial data storage and offline field workflow |
 | **Supabase / PostGIS** | Centralised storage of plots, laboratory analyses, photographs and diagnostic observations |
+| **Hugging Face Hub** | Private hosting of model checkpoints used by the image-classification application |
 | **Streamlit** | Interactive image classification and preliminary nutritional assessment |
+| **Nextcloud** | Shared workspace for project data, GIS working files, reports and documentation |
+
+A working GeoPackage copy was prepared in Nextcloud for the consolidated 169-plot dataset, while the original was preserved. Direct QGIS–PostgreSQL access and operational synchronisation remain to be confirmed.
 
 The integration between these components remains under development.
 
@@ -69,11 +71,11 @@ The consolidated Supabase database includes:
 | Reference classifications | 145 |
 | Diagnostic visits | 4 |
 
-Historical soil and foliar analyses are associated with plots through `id_parcela`, independently of diagnostic visits.
+Historical soil and foliar analyses are associated with plots through **id_parcela**, independently of diagnostic visits.
 
-Historical photographs are stored in `fotografias` and linked to plots. A separate `fotos_visitas` table was created for new photographs associated with diagnostic visits.
+Historical photographs are stored in **fotografias** and linked to plots. A separate **fotos_visitas** table was created for new photographs associated with diagnostic visits.
 
-The database migration and data quality audit were completed for the agreed scope. GeoPackage alignment and operational synchronisation remain pending.
+The database migration and data-quality audit were completed for the agreed scope. Operational synchronisation between the GeoPackage and Supabase remains to be validated.
 
 **Supabase project URL:**  
 https://gcwxfaihhanxpltnigjl.supabase.co
@@ -82,20 +84,27 @@ Access to the database is restricted to authorised team members.
 
 ## Image Classification
 
-The experimental eucalyptus image classification prototype uses six classes: N, P, K, B, normal and non-nutritional.
+The experimental eucalyptus image-classification prototype uses six classes: N, P, K, B, normal and non-nutritional.
 
-The initial dataset contains 85 original photographs, expanded to 529 images through data augmentation.
+The dataset contains 85 original photographs. The revised training process separates original photographs into training and validation data before applying augmentation, reducing the risk of augmented versions of the same photograph appearing in both sets.
 
-Two architectures were evaluated:
+Five-fold stratified cross-validation produced the following mean results:
 
-| Model | Reported Accuracy |
-|---|---:|
-| ResNet50 | 99.06% |
-| EfficientNet-B0 | 88.68% |
+| Model | Mean accuracy | Mean macro F1 |
+|---|---:|---:|
+| ResNet50 | 65.88% | 0.5930 |
+| EfficientNet-B0 | 65.88% | 0.5730 |
 
-These are experimental evaluation results, not independent field validation. The evaluation methodology requires correction to prevent data leakage between augmented images.
+Separate training/validation runs were used to produce the model weights for deployment:
 
-The current interactive application is developed in **Streamlit**, with model files hosted through Hugging Face.
+| Model | Validation accuracy | Validation macro F1 |
+|---|---:|---:|
+| ResNet50 | 70.59% | 0.6988 |
+| EfficientNet-B0 | 64.71% | 0.5877 |
+
+These results come from different evaluations and should not be compared as if they were the same test. Given the limited number of original photographs, the metrics remain experimental and do not constitute independent field validation.
+
+Both model architectures are integrated into the Streamlit application. Their checkpoints are hosted on Hugging Face.
 
 **Application:**  
 https://appappeucanutri-d9xjv7zejsqxns5utmugkg.streamlit.app/
@@ -106,27 +115,23 @@ A preliminary dichotomous key has been developed to support the interpretation o
 
 The QGIS/QField workflow includes structured forms for field observations, symptom characterisation, diagnostic hypotheses and technical review.
 
-The complete diagnostic rules, field recording workflow and synchronisation still require operational validation.
+The complete diagnostic rules, field-recording workflow and synchronisation still require operational validation.
 
 ## Climate and External Factors
 
-The climate component includes 144 preliminary location-year records associated with historical monitoring data from 2019–2025.
+The climate component includes 144 preliminary location-year records associated with historical monitoring data from 2019–2025. The indicators cover temperature, precipitation, potential evaporation, soil moisture and derived agro-climatic variables.
 
-The indicators cover temperature, precipitation, potential evaporation, soil moisture and derived agro-climatic variables.
+The external-context work is organised around four priority factors: water deficit, waterlogging, frost and soil pH. A database structure for this work has been developed in Supabase. Technical details are documented in the dedicated external-factors folder and README.
 
-An external factors database structure has also been developed in Supabase to support future contextual assessment.
+The integration of environmental information into the visit-based diagnostic workflow remains under validation.
 
-Climate source verification, indicator calculations, environmental thresholds and operational database integration remain under validation.
-
-Further details are available in `climate_data/README.md`.
+Further details on climate data extraction are available in **climate_data/README.md**.
 
 ## Reports
 
 Project reports, presentations and supporting materials document technical progress, scientific findings, limitations and next steps.
 
-The dashboard provides access to the project progress history and available presentation materials.
-
-Complete reports and controlled project documentation are maintained in the team's restricted Nextcloud workspace.
+The dashboard provides access to the project progress history and available presentation materials. Complete reports and controlled project documentation are maintained in the team's restricted Nextcloud workspace.
 
 ## Repository Documentation
 
@@ -134,14 +139,14 @@ Technical details are maintained within the relevant project directories.
 
 | Directory | Documentation |
 |---|---|
-| `dashboard/` | Project dashboard, progress data and visualisations |
-| `climate_data/` | Climate extraction, indicators and methodological documentation |
-| `image_dataset/` | Image datasets, experiments and evaluation |
-| `CoLeaf_Study/` | External methodological image classification study |
-| `dichotomous_key/` | Nutritional assessment logic and supporting documentation |
-| `soil_data/` | Soil-related information |
-| `analysis/` | Data analysis and exploratory research |
-| `scripts/` | Processing and supporting scripts |
+| **dashboard/** | Project dashboard, progress data and visualisations |
+| **climate_data/** | Climate extraction, indicators and methodological documentation |
+| **image_dataset/** | Image datasets, experiments and evaluation |
+| **CoLeaf_Study/** | External methodological image-classification study |
+| **dichotomous_key/** | Nutritional assessment logic and supporting documentation |
+| **soil_data/** | Soil-related information |
+| **analysis/** | Data analysis and exploratory research |
+| **scripts/** | Processing and supporting scripts |
 
 Some directories contain preliminary documentation or demonstration components.
 
