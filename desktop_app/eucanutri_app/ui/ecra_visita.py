@@ -224,6 +224,9 @@ class EcraVisita(QWidget):
             blocos.append(f"• {escape(str(s.get('sintoma') or ''))}<br>")
         self.ajuda.setText("<h3>Guia de sintomas (RAIZ, 2019)</h3>" + "".join(blocos))
 
+    def mostrar_passo(self, indice: int) -> None:
+        self._ir(indice)
+
     def _ir(self, indice: int, guardar: bool = True) -> None:
         if not 0 <= indice < len(PASSOS):
             return

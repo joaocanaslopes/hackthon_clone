@@ -27,3 +27,17 @@ def test_estado_mostra_offline_e_pendentes(qtbot):
     janela, _ = _janela(qtbot)
     janela.definir_estado(False, 2)
     assert janela.rotulo_estado.text() == "Offline · 2 por enviar"
+
+
+def test_ecra_fora_da_navegacao_pode_ser_mostrado(qtbot):
+    janela, widgets = _janela(qtbot)
+    detalhe = QLabel("detalhe")
+    janela.adicionar_ecra("Talhão", detalhe, na_navegacao=False)
+    rotulos = [janela.navegacao.item(i).text() for i in range(janela.navegacao.count())]
+    assert "Talhão" not in rotulos
+    janela.mostrar_ecra("Talhão")
+    assert janela.pilha.currentWidget() is detalhe
+    janela.mostrar_ecra("Visitas")
+    assert janela.pilha.currentWidget() is widgets["Visitas"]
+    janela.navegacao.setCurrentRow(0)
+    assert janela.pilha.currentWidget() is widgets["Talhões"]

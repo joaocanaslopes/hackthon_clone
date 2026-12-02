@@ -9,12 +9,15 @@ class JanelaPrincipal(QMainWindow):
         self.resize(1280, 800)
         self._indices: dict[str, int] = {}
         self.ecras: dict[str, QWidget] = {}
+        self._linhas: list[str] = []  # sidebar row -> screen name
 
         self.navegacao = QListWidget(objectName="navegacao")
         self.navegacao.setFixedWidth(210)
         self.pilha = QStackedWidget()
         self.rotulo_estado = QLabel(objectName="estado")
-        self.navegacao.currentRowChanged.connect(self.pilha.setCurrentIndex)
+        self.navegacao.currentRowChanged.connect(self._linha_escolhida)
+        # Clicking the item that is already selected (e.g. back to the home page from a stand) must also switch.
+        self.navegacao.itemClicked.connect(lambda item: self._linha_escolhida(self.navegacao.row(item)))
 
         lateral = QVBoxLayout()
         lateral.setContentsMargins(0, 0, 0, 0)
@@ -32,15 +35,29 @@ class JanelaPrincipal(QMainWindow):
         self.setCentralWidget(centro)
         self.definir_estado(True, 0)
 
-    def adicionar_ecra(self, nome: str, widget: QWidget) -> None:
+    def adicionar_ecra(self, nome: str, widget: QWidget, na_navegacao: bool = True) -> None:
+        """Screens outside the sidebar (a stand's page, the visit wizard) are opened from other screens."""
         self._indices[nome] = self.pilha.addWidget(widget)
         self.ecras[nome] = widget
-        self.navegacao.addItem(nome)
-        if self.navegacao.currentRow() < 0:
-            self.navegacao.setCurrentRow(0)
+        if na_navegacao:
+            self._linhas.append(nome)
+            self.navegacao.addItem(nome)
+            if self.navegacao.currentRow() < 0:
+                self.navegacao.setCurrentRow(0)
+
+    def _linha_escolhida(self, linha: int) -> None:
+        if 0 <= linha < len(self._linhas):
+            self.pilha.setCurrentIndex(self._indices[self._linhas[linha]])
 
     def mostrar_ecra(self, nome: str) -> None:
-        self.navegacao.setCurrentRow(self._indices[nome])
+        if nome in self._linhas:
+            self.navegacao.setCurrentRow(self._linhas.index(nome))
+            self._linha_escolhida(self._linhas.index(nome))
+        else:
+            self.pilha.setCurrentIndex(self._indices[nome])
+
+    def ecra_atual(self) -> str:
+        return next(n for n, w in self.ecras.items() if w is self.pilha.currentWidget())
 
     def definir_estado(self, online: bool, pendentes: int) -> None:
         texto = "Online" if online else "Offline"

@@ -14,10 +14,13 @@ from eucanutri_app.sync.cliente import ClienteSupabase
 from eucanutri_app.sync.descarregar import TABELAS_LEITURA, descarregar_tudo
 from eucanutri_app.sync.orquestrar import sincronizar
 from eucanutri_app.sync.sessao import GuardaSessao
+from eucanutri_app.ui.ecra_foto import EcraAnalisarFoto
 from eucanutri_app.ui.ecra_sincronizacao import EcraSincronizacao
-from eucanutri_app.ui.ecra_talhoes import EcraTalhoes
+from eucanutri_app.ui.ecra_talhao import EcraTalhao
+from eucanutri_app.ui.ecra_talhoes import EcraListaTalhoes
 from eucanutri_app.ui.ecra_visita import EcraVisita
 from eucanutri_app.ui.ecra_visitas import EcraVisitas
+from eucanutri_app.ui.inicio import EcraInicio
 from eucanutri_app.ui.janela_principal import JanelaPrincipal
 from eucanutri_app.ui.login import DialogoLogin
 from eucanutri_app.ui.tema import aplicar_tema
@@ -88,6 +91,28 @@ class _MonitorRede(QObject):
         self._tarefas = self._tarefas[-5:]
 
 
+class _PosicaoInicial(QObject):
+    """Asks Windows for the laptop's location once; when it is inside a stand, the home page shows it first."""
+
+    def __init__(self, janela, ecra_inicio):
+        super().__init__(janela)
+        self._inicio = ecra_inicio
+        try:
+            from PySide6.QtPositioning import QGeoPositionInfoSource
+
+            self._fonte = QGeoPositionInfoSource.createDefaultSource(self)
+        except ImportError:
+            self._fonte = None
+        if self._fonte is not None:
+            self._fonte.positionUpdated.connect(self.recebida)
+            self._fonte.requestUpdate(20_000)
+
+    @Slot(object)
+    def recebida(self, posicao) -> None:
+        coordenada = posicao.coordinate()
+        self._inicio.definir_posicao(coordenada.latitude(), coordenada.longitude())
+
+
 def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
            com_mapa: bool = True, verificar_rede: bool = True) -> JanelaPrincipal:
     estado = {"online": True}
@@ -95,25 +120,54 @@ def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
     motor = motor_atual()
     ecra_visita = EcraVisita(armazenamento, classificador, motor, pasta_fotos=pasta_fotos)
 
+    origem = {"ecra": "Página inicial"}  # where "Voltar" on a stand's page goes back to
+
     def editar(id_visita: str) -> None:
         ecra_visita.abrir(id_visita)
         janela.mostrar_ecra("Nova visita")
 
-    def comecar_visita(id_parcela: str) -> None:
+    def criar_visita(id_parcela: str) -> str:
         parcela = next(iter(armazenamento.linhas("parcelas_talhoes", id_parcela=id_parcela)), {})
         atual = guarda.carregar()
         visita = nova_visita(id_parcela, parcela, atual.nome if atual else "")
         armazenamento.guardar_visita(visita, "rascunho")
-        editar(visita["id_visita_verif_carencia"])
+        return visita["id_visita_verif_carencia"]
 
-    ecra_talhoes = EcraTalhoes(armazenamento, ao_nova_visita=comecar_visita, com_mapa=com_mapa,
-                               online=lambda: estado["online"])
+    def comecar_visita(id_parcela: str) -> None:
+        editar(criar_visita(id_parcela))
+
+    def abrir_talhao(id_parcela: str) -> None:
+        origem["ecra"] = janela.ecra_atual() if janela.ecra_atual() != "Talhão" else origem["ecra"]
+        ecra_talhao.abrir(id_parcela)
+        janela.mostrar_ecra("Talhão")
+
+    def analisar_foto_do_talhao(id_parcela: str) -> None:
+        ecra_foto.escolher_talhao(id_parcela)
+        janela.mostrar_ecra("Analisar foto")
+
+    def guardar_foto_em_visita(caminho, probabilidades: dict, id_parcela: str) -> None:
+        id_visita = criar_visita(id_parcela)
+        visita = armazenamento.visita(id_visita)
+        visita["_imagem"] = probabilidades
+        armazenamento.guardar_visita(visita, "rascunho")
+        ecra_visita.abrir(id_visita)
+        ecra_visita.adicionar_foto(caminho)
+        ecra_visita.mostrar_passo(3)  # "Fotos e classificação"
+        janela.mostrar_ecra("Nova visita")
+
+    ecra_inicio = EcraInicio(armazenamento, ao_abrir=abrir_talhao)
+    ecra_foto = EcraAnalisarFoto(armazenamento, classificador, ao_guardar_em_visita=guardar_foto_em_visita)
+    ecra_lista = EcraListaTalhoes(armazenamento, ao_abrir=abrir_talhao)
+    ecra_talhao = EcraTalhao(armazenamento, ao_nova_visita=comecar_visita, ao_analisar_foto=analisar_foto_do_talhao,
+                             ao_voltar=lambda: janela.mostrar_ecra(origem["ecra"]), com_mapa=com_mapa,
+                             online=lambda: estado["online"])
     ecra_visitas = EcraVisitas(armazenamento, motor, ao_editar=editar)
     ecra_sync = EcraSincronizacao(armazenamento, sincronizar=lambda: sincronizar(cliente, guarda, armazenamento),
                                   ao_sessao_expirada=lambda: pedir_login(cliente, guarda, janela))
 
     def atualizar_tudo() -> None:
-        ecra_talhoes.atualizar()
+        ecra_inicio.atualizar()
+        ecra_lista.atualizar()
         ecra_visitas.atualizar()
         ecra_sync.atualizar()
         janela.definir_estado(estado["online"], len(armazenamento.visitas("pendente")))
@@ -122,13 +176,23 @@ def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
         atualizar_tudo()
         janela.mostrar_ecra("Visitas")
 
+    def ao_mudar_de_ecra(_linha: int) -> None:
+        ecra_visitas.atualizar()
+        ecra_sync.atualizar()
+        ecra_lista.atualizar()  # stars may have changed on a stand's page
+
     ecra_visita.concluida.connect(visita_concluida)
     ecra_sync.sincronizado.connect(atualizar_tudo)
-    janela.adicionar_ecra("Talhões", ecra_talhoes)
-    janela.adicionar_ecra("Nova visita", ecra_visita)
+    janela.adicionar_ecra("Página inicial", ecra_inicio)
+    janela.adicionar_ecra("Analisar foto", ecra_foto)
+    janela.adicionar_ecra("Todos os talhões", ecra_lista)
     janela.adicionar_ecra("Visitas", ecra_visitas)
     janela.adicionar_ecra("Sincronização", ecra_sync)
-    janela.navegacao.currentRowChanged.connect(lambda _: (ecra_visitas.atualizar(), ecra_sync.atualizar()))
+    janela.adicionar_ecra("Talhão", ecra_talhao, na_navegacao=False)
+    janela.adicionar_ecra("Nova visita", ecra_visita, na_navegacao=False)
+    janela.navegacao.currentRowChanged.connect(ao_mudar_de_ecra)
+    janela.navegacao.itemClicked.connect(lambda item: item.text() == "Página inicial" and ecra_inicio.atualizar())
+    janela._posicao = _PosicaoInicial(janela, ecra_inicio)
 
     if verificar_rede:
         janela._monitor_rede = _MonitorRede(janela, config, estado, armazenamento)

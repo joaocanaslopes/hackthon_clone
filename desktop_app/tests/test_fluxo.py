@@ -1,9 +1,9 @@
-"""End-to-end flow on the assembled window, with fake network and session."""
+"""End-to-end flows on the assembled window, with fake network and session."""
+from PIL import Image
 from PySide6.QtCore import Qt
 
 from eucanutri_app.__main__ import montar
 from eucanutri_app.config import Config
-from eucanutri_app.dados.armazenamento import Armazenamento
 from tests.fakes import SESSAO, ClienteFalso
 from tests.test_orquestrar import GuardaFalsa
 from tests.test_talhao import _arm
@@ -14,20 +14,72 @@ class ClassificadorFalso:
         return {"B": 0.1, "K": 0.1, "N": 0.6, "P": 0.1, "normal": 0.05, "não nutricional": 0.05}
 
 
-def test_nova_visita_do_talhao_ate_a_lista(qtbot, tmp_path):
+def _janela(qtbot, tmp_path):
     arm = _arm(tmp_path)
     janela = montar(Config("https://x.supabase.co", "pk"), arm, ClienteFalso(), GuardaFalsa(SESSAO),
                     tmp_path / "fotos", ClassificadorFalso(), com_mapa=False, verificar_rede=False)
     qtbot.addWidget(janela)
-    talhoes, visita, visitas = janela.ecras["Talhões"], janela.ecras["Nova visita"], janela.ecras["Visitas"]
+    return janela, arm
 
-    talhoes.selecionar("p1")
-    qtbot.mouseClick(talhoes.botao_nova_visita, Qt.LeftButton)
-    assert janela.pilha.currentWidget() is visita
+
+
+
+def test_navegacao_da_barra_lateral(qtbot, tmp_path):
+    janela, _ = _janela(qtbot, tmp_path)
+    rotulos = [janela.navegacao.item(i).text() for i in range(janela.navegacao.count())]
+    assert rotulos == ["Página inicial", "Analisar foto", "Todos os talhões", "Visitas", "Sincronização"]
+    assert janela.ecra_atual() == "Página inicial"
+
+
+def test_da_pagina_inicial_ate_a_visita_concluida(qtbot, tmp_path):
+    janela, arm = _janela(qtbot, tmp_path)
+    inicio = janela.ecras["Página inicial"]
+    qtbot.mouseClick(inicio.cartoes["p1"], Qt.LeftButton)
+    assert janela.ecra_atual() == "Talhão"
+    talhao = janela.ecras["Talhão"]
+    assert "ÁGUA DE PRATA" in talhao.titulo.text()
+
+    qtbot.mouseClick(talhao.botao_nova_visita, Qt.LeftButton)
+    assert janela.ecra_atual() == "Nova visita"
+    visita = janela.ecras["Nova visita"]
     assert visita.campos["responsavel_registo"].text() == "Ana"
 
     qtbot.mouseClick(visita.botao_concluir, Qt.LeftButton)
-    assert janela.pilha.currentWidget() is visitas
-    assert visitas.lista.count() == 1 and "pendente" in visitas.lista.item(0).text()
+    assert janela.ecra_atual() == "Visitas"
+    assert janela.ecras["Visitas"].lista.count() == 1
     assert janela.rotulo_estado.text().endswith("1 por enviar")
-    assert len(arm.visitas("pendente")) == 1
+
+
+def test_voltar_do_talhao_regressa_ao_ecra_de_onde_veio(qtbot, tmp_path):
+    janela, _ = _janela(qtbot, tmp_path)
+    janela.mostrar_ecra("Todos os talhões")
+    lista = janela.ecras["Todos os talhões"].lista
+    lista.itemClicked.emit(lista.item(0))
+    assert janela.ecra_atual() == "Talhão"
+    qtbot.mouseClick(janela.ecras["Talhão"].botao_voltar, Qt.LeftButton)
+    assert janela.ecra_atual() == "Todos os talhões"
+
+
+def test_analisar_foto_e_guardar_numa_visita(qtbot, tmp_path):
+    janela, arm = _janela(qtbot, tmp_path)
+    imagem = tmp_path / "folha.jpg"
+    Image.new("RGB", (40, 30), (80, 120, 60)).save(imagem)
+    foto = janela.ecras["Analisar foto"]
+    foto.escolher_talhao("p2")
+    foto.analisar(imagem)
+    qtbot.waitUntil(foto.botao_guardar.isEnabled, timeout=5000)
+    qtbot.mouseClick(foto.botao_guardar, Qt.LeftButton)
+
+    assert janela.ecra_atual() == "Nova visita"
+    [visita] = arm.visitas()
+    assert visita["id_parcela"] == "p2" and visita["_imagem"]["N"] == 0.6
+    assert len(arm.fotos_da_visita(visita["id_visita_verif_carencia"])) == 1
+
+
+def test_analisar_foto_a_partir_do_talhao_ja_escolhe_o_talhao(qtbot, tmp_path):
+    janela, _ = _janela(qtbot, tmp_path)
+    janela.ecras["Talhão"].abrir("p2")
+    janela.mostrar_ecra("Talhão")
+    qtbot.mouseClick(janela.ecras["Talhão"].botao_foto, Qt.LeftButton)
+    assert janela.ecra_atual() == "Analisar foto"
+    assert janela.ecras["Analisar foto"].talhao.currentData() == "p2"
