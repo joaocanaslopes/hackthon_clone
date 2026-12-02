@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "reporting_period": {
-    "week": "2026-12-01",
+    "week": "2026-12-03",
     "start_date": "2026-11-27",
-    "end_date": "2026-12-01",
+    "end_date": "2026-12-03",
     "label": {
-      "pt": "27 nov. – 1 dez. 2026 · atualização parcial",
-      "en": "27 Nov – 1 Dec 2026 · partial update"
+      "pt": "27 nov. – 3 dez. 2026",
+      "en": "27 Nov – 3 Dec 2026"
     }
   },
   "summary": {
@@ -496,18 +496,18 @@
       }
     },
     {
-      "id": "2026-11-27_2026-12-01",
+      "id": "2026-11-27_2026-12-03",
       "period": {
         "start_date": "2026-11-27",
-        "end_date": "2026-12-01",
+        "end_date": "2026-12-03",
         "label": {
-          "pt": "27 nov. – 1 dez. 2026 · atualização parcial",
-          "en": "27 Nov – 1 Dec 2026 · partial update"
+          "pt": "27 nov. – 3 dez. 2026",
+          "en": "27 Nov – 3 Dec 2026"
         }
       },
       "title": {
-        "pt": "Atualização parcial · 27 nov. – 1 dez.",
-        "en": "Partial update · 27 Nov – 1 Dec"
+        "pt": "Atualização semanal · 27 nov. – 3 dez.",
+        "en": "Weekly update · 27 Nov – 3 Dec"
       },
       "intro": {
         "pt": "Verificações estruturais de clima e solo no Supabase e proposta de perguntas de campo para acompanhar fotografias.",
