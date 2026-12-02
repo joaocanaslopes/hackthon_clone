@@ -16,3 +16,13 @@ def test_geojson_em_wgs84():
 
 def test_geojson_sem_geometria():
     assert geojson_talhao({"id_parcela": "p1"}, [])["features"] == []
+
+
+def test_geometria_em_geojson_como_vem_do_supabase():
+    # PostgREST serialises PostGIS geometries as GeoJSON objects (with a crs member), not hex EWKB.
+    from tests.test_talhao import _poligono_geojson
+
+    parcela = {"id_parcela": "p1", "cod_talhao": "T001", "geom": _poligono_geojson(-8.0, 39.0)}
+    poligono = geojson_talhao(parcela, [])["features"][0]
+    for lon, lat in poligono["geometry"]["coordinates"][0][0]:
+        assert -8.01 < lon < -7.98 and 38.99 < lat < 39.02

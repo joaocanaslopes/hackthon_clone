@@ -13,11 +13,21 @@ def _poligono_hex(lon, lat, d=0.01):
     return wkb.dumps(MultiPolygon([Polygon(pontos)]), hex=True, srid=3763)
 
 
+def _poligono_geojson(lon, lat, d=0.01):
+    """The format PostgREST returns for a PostGIS geometry column."""
+    from shapely.geometry import mapping
+
+    pontos = [PARA_3763.transform(x, y) for x, y in [(lon, lat), (lon + d, lat), (lon + d, lat + d), (lon, lat + d)]]
+    geojson = mapping(MultiPolygon([Polygon(pontos)]))
+    return {"type": geojson["type"], "crs": {"type": "name", "properties": {"name": "EPSG:3763"}},
+            "coordinates": [[[list(p) for p in anel] for anel in poligono] for poligono in geojson["coordinates"]]}
+
+
 def _arm(tmp_path):
     arm = Armazenamento(tmp_path / "t.db")
     arm.substituir_tabela("parcelas_talhoes", [
         {"id_parcela": "p1", "dcr_ext_14": "ÁGUA DE PRATA", "cod_talhao": "T001_EG", "regiao": "Vale do Tejo", "geom": _poligono_hex(-8.0, 39.0)},
-        {"id_parcela": "p2", "dcr_ext_14": "CAFEDE", "cod_talhao": "T038_EG", "regiao": "Interior", "geom": _poligono_hex(-7.5, 39.8)},
+        {"id_parcela": "p2", "dcr_ext_14": "CAFEDE", "cod_talhao": "T038_EG", "regiao": "Interior", "geom": _poligono_geojson(-7.5, 39.8)},
     ], "id_parcela")
     arm.substituir_tabela("analises_folhas", [
         {"id_amostra_folha": 1, "id_parcela": "p1", "dt_recolha": "2022-05-01", "n_pct": 1.6, "n_classe": "Média", "p_pct": 0.06, "p_classe": "Muito baixa", "k_pct": 0.5, "k_classe": "Baixa", "b_mg_kg": 20, "b_classe": "Média"},

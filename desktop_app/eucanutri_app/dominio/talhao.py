@@ -1,4 +1,5 @@
 """What the app knows about one stand: latest analyses, deficiencies, history, context."""
+import json
 import unicodedata
 from dataclasses import dataclass
 from datetime import date
@@ -6,7 +7,7 @@ from functools import lru_cache
 
 from pyproj import Transformer
 from shapely import wkb
-from shapely.geometry import Point
+from shapely.geometry import Point, shape
 
 from eucanutri_app.dados.armazenamento import Armazenamento
 from eucanutri_app.sync.descarregar import contexto_em_cache
@@ -102,8 +103,15 @@ def procurar_talhoes(armazenamento: Armazenamento, texto: str) -> list[dict]:
 
 
 @lru_cache(maxsize=512)
-def geometria(geom_hex: str):
-    return wkb.loads(bytes.fromhex(geom_hex))
+def _de_texto(texto: str):
+    if texto.lstrip().startswith("{"):
+        return shape(json.loads(texto))
+    return wkb.loads(bytes.fromhex(texto))
+
+
+def geometria(geom: dict | str):
+    """Stand geometry in EPSG:3763. PostgREST returns GeoJSON objects; hex EWKB is also accepted."""
+    return _de_texto(json.dumps(geom, sort_keys=True) if isinstance(geom, dict) else geom)
 
 
 def talhao_mais_proximo(armazenamento: Armazenamento, lat: float, lon: float) -> dict | None:
