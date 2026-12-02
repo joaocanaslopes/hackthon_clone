@@ -1,6 +1,7 @@
 """App configuration and local folders."""
 import json
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,10 +20,19 @@ def caminho_config() -> Path:
     return Path(os.environ.get("APPDATA", Path.home())) / "EucaNutri" / "config.json"
 
 
+def caminhos_config() -> list[Path]:
+    """Where the config is looked for, in order: next to EucaNutri.exe (a ready-to-hand-out folder), then AppData."""
+    caminhos = [caminho_config()]
+    if getattr(sys, "frozen", False):
+        caminhos.insert(0, Path(sys.executable).parent / "config.json")
+    return caminhos
+
+
 def carregar_config(caminho: Path | None = None) -> Config:
-    caminho = caminho or caminho_config()
-    if not caminho.exists():
-        raise ConfigEmFalta(str(caminho))
+    candidatos = [caminho] if caminho else caminhos_config()
+    caminho = next((c for c in candidatos if c.exists()), None)
+    if caminho is None:
+        raise ConfigEmFalta("\n".join(str(c) for c in candidatos))
     dados = json.loads(caminho.read_text(encoding="utf-8"))
     return Config(dados["supabase_url"].rstrip("/"), dados["chave_publica"])
 

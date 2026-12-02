@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox, QProgressDialog
 
 from eucanutri_app.chave.motor import motor_atual
 from eucanutri_app.classificador.modelo import Classificador, caminho_pesos_padrao
-from eucanutri_app.config import ConfigEmFalta, caminho_config, carregar_config, pasta_dados
+from eucanutri_app.config import ConfigEmFalta, carregar_config, pasta_dados
 from eucanutri_app.dados.armazenamento import Armazenamento
 from eucanutri_app.dominio.fotos import nova_visita
 from eucanutri_app.sync.cliente import ClienteSupabase
@@ -145,8 +145,8 @@ def main() -> int:
     aplicar_tema(app)
     try:
         config = carregar_config()
-    except ConfigEmFalta:
-        QMessageBox.critical(None, "EucaNutri", f"Falta o ficheiro de configuração:\n{caminho_config()}")
+    except ConfigEmFalta as erro:
+        QMessageBox.critical(None, "EucaNutri", f"Falta o ficheiro de configuração config.json.\nColoque-o num destes sítios:\n{erro}")
         return 1
 
     armazenamento = Armazenamento(pasta_dados() / "eucanutri.db")

@@ -35,7 +35,7 @@ Works offline: after the first login, all 169 stands with their analyses are kep
 ## Installing on a laptop
 
 1. Copy `dist/EucaNutri/` to the laptop (no admin rights needed) and create a shortcut to `EucaNutri.exe`.
-2. Create `%APPDATA%\EucaNutri\config.json` from `config.example.json` with the project URL and the **publishable** key (Settings → API). Never use the secret/service key.
+2. Put a `config.json` (from `config.example.json`, with the project URL and the **publishable** key from Settings → API) **next to `EucaNutri.exe`**, so the folder is ready to hand out. `%APPDATA%\EucaNutri\config.json` also works; the file next to the executable wins. Never use the secret/service key.
 3. Open the app and log in once with internet; it downloads the data.
 
 ## Development
