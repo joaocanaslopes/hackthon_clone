@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8
+pytest-qt>=4.4
+respx>=0.21
+pypdf>=4
+pyinstaller>=6
