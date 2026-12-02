@@ -88,6 +88,19 @@ def resumo_talhao(armazenamento: Armazenamento, id_parcela: str) -> ResumoTalhao
     )
 
 
+def folha_por_talhao(armazenamento: Armazenamento) -> dict[str, tuple[list[Medicao], list[str]]]:
+    """Latest foliar analysis and deficient nutrients of every stand, reading the table once (for the home page)."""
+    por_parcela: dict[str, list[dict]] = {}
+    for amostra in armazenamento.linhas("analises_folhas"):
+        por_parcela.setdefault(amostra.get("id_parcela"), []).append(amostra)
+    resultado = {}
+    for parcela in armazenamento.linhas("parcelas_talhoes"):
+        folhas = _por_data(por_parcela.get(parcela["id_parcela"], []), "dt_recolha")
+        folha = _medicoes(_mais_recente(folhas, "dt_recolha"), NUTRIENTES_FOLHA, "dt_recolha")
+        resultado[parcela["id_parcela"]] = (folha, [m.nutriente for m in folha if m.classe in CLASSES_CARENCIA])
+    return resultado
+
+
 def _normalizar(texto) -> str:
     texto = unicodedata.normalize("NFKD", str(texto or ""))
     return "".join(c for c in texto if not unicodedata.combining(c)).lower()

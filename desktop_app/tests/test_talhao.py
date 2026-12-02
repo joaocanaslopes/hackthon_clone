@@ -63,3 +63,13 @@ def test_talhao_mais_proximo_dentro_do_poligono(tmp_path):
     arm = _arm(tmp_path)
     assert talhao_mais_proximo(arm, 39.805, -7.495)["id_parcela"] == "p2"
     assert talhao_mais_proximo(arm, 38.9, -8.1)["id_parcela"] == "p1"
+
+
+def test_folha_de_todos_os_talhoes_igual_ao_resumo(tmp_path):
+    from eucanutri_app.dominio.talhao import folha_por_talhao
+
+    arm = _arm(tmp_path)
+    todas = folha_por_talhao(arm)
+    for id_parcela in ("p1", "p2"):
+        resumo = resumo_talhao(arm, id_parcela)
+        assert todas[id_parcela] == (resumo.folha, resumo.carencias_folha)
