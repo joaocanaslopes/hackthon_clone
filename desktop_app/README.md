@@ -27,7 +27,7 @@ Works offline: after the first login, all 169 stands with their analyses are kep
 
 ## Setting up Supabase (once, by the project owner)
 
-1. Review and apply `supabase/migrations/18_desktop_app_access.sql` (adds `created_by` to the visit tables and the read/write policies for technicians). **Needs team approval.**
+1. `supabase/migrations/18_desktop_app_access.sql` (adds `created_by` to the visit tables and the read/write policies for technicians) was applied on 2026-12-02.
 2. `public.contexto_parcela` and `public.ce_guardar_contexto_visita` run with the caller's privileges (not `SECURITY DEFINER`). Technicians also need read access to the climate/context tables they use and insert access to `public.ce_contextos_visita` — or the team makes these two functions `SECURITY DEFINER`. Decide and add it to the migration before applying.
 3. Expose the schema: **Settings → API → Exposed schemas → add `eucanutri`**.
 4. Create one Auth user per technician (Authentication → Users → Add user) with metadata `{"full_name": "Nome Apelido"}`; that name fills `responsavel_registo`.

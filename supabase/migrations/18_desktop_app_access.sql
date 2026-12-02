@@ -6,8 +6,8 @@
 -- created_by is filled by the database from the login, so a technician can only
 -- change rows they created. Visits imported from QField (created_by null) are read-only.
 --
--- NOT APPLIED: needs team approval. Also expose schema eucanutri in
--- Supabase > Settings > API > Exposed schemas.
+-- Applied to project gcwxfaihhanxpltnigjl on 2026-12-02 (migration desktop_app_access).
+-- Schema eucanutri was already exposed in Supabase > Settings > API > Exposed schemas.
 
 BEGIN;
 
