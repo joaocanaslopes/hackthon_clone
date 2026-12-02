@@ -1,5 +1,3 @@
-# torch/torchvision: install the CPU build with
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 PySide6>=6.8
 httpx>=0.27
 keyring>=25
@@ -7,5 +5,5 @@ pyproj>=3.6
 shapely>=2.0
 Pillow>=10
 reportlab>=4
-torch>=2.4
-torchvision>=0.19
+numpy>=1.26
+onnxruntime>=1.18

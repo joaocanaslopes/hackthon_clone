@@ -20,7 +20,7 @@ Works offline: after the first login, all 169 stands with their analyses are kep
 ## Limitations of this version
 
 - **Dichotomous key not computed yet.** All symptom fields are recorded, but `ramo_chave`, `padrao_n/p/k/b`, `resultado_chave` and `fundamentacao_chave` stay empty and the report shows *"Resultado da chave: pendente (regras ainda não integradas)"*. When the QField v0.1 expressions are found, implement them in `eucanutri_app/chave/motor.py` (`motor_atual()`), and align the option lists in `eucanutri_app/chave/campos.py` with the QField form.
-- **Image model**: EfficientNet-B0 only (experimental, 85 training photos). ResNet50 needs access to the private Hugging Face repo.
+- **Image model**: EfficientNet-B0 only (experimental, 85 training photos), run with ONNX Runtime. ResNet50 needs access to the private Hugging Face repo.
 - **Historical photos**: `eucanutri.fotografias.photo_path` is empty, so historical photos are listed but not shown.
 - **External context**: CE01–CE04 currently return `dados_insuficientes` because the climate rules are not validated yet.
 - **Local data is not encrypted by the app**: it assumes RAIZ laptops are managed with BitLocker. Confirm with RAIZ IT before field use.
@@ -43,19 +43,21 @@ Works offline: after the first login, all 169 stands with their analyses are kep
 ```bash
 cd desktop_app
 python -m venv .venv
-.venv/Scripts/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+.venv/Scripts/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu   # dev only
 .venv/Scripts/python -m pip install -r requirements-dev.txt
-.venv/Scripts/python -m pytest                 # 85 tests; -m "not modelo" skips the model tests
+.venv/Scripts/python -m pytest                 # 91 tests; -m "not modelo" skips the PyTorch comparison
 .venv/Scripts/python -m eucanutri_app          # run the app
 .venv/Scripts/pyinstaller --noconfirm eucanutri.spec   # build dist/EucaNutri/
 ```
+
+**The image model.** The app runs `models/pesos-treino/pesos-treino-1/efficientnet_eucalipto.onnx` with ONNX Runtime, so the installer does not carry PyTorch. When the team retrains, convert the new `.pth` with `.venv/Scripts/python ferramentas/exportar_onnx.py` and run the tests: `test_onnx_da_as_mesmas_probabilidades_que_o_pytorch` checks that both give the same probabilities.
 
 | Package | Responsibility |
 |---|---|
 | `dados/` | local SQLite store (snapshot, own visits and photos, metadata) |
 | `sync/` | Supabase client, session in Windows Credential Manager, download, upload queue, full sync |
 | `dominio/` | stand summary, search, nearest stand, new visit and photo import (EXIF GPS → EPSG:3763) |
-| `classificador/` | offline EfficientNet-B0 leaf classifier |
+| `classificador/` | offline EfficientNet-B0 leaf classifier (ONNX Runtime) |
 | `chave/` | dichotomous key interface and the visit form fields |
 | `relatorio/` | report (evidence for/against N, P, K, B, alternative causes) and PDF |
 | `ui/` | theme and screens |

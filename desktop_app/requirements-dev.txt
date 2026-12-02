@@ -4,3 +4,8 @@ pytest-qt>=4.4
 respx>=0.21
 pypdf>=4
 pyinstaller>=6
+# Only to convert the .pth weights to ONNX (ferramentas/exportar_onnx.py) and to check both agree.
+# CPU build: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+onnx>=1.16
+torch>=2.4
+torchvision>=0.19
