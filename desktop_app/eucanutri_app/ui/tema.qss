@@ -2,7 +2,7 @@
 QWidget { background: @FUNDO@; color: @TEXTO@; font-family: "Segoe UI"; font-size: 10pt; }
 QMainWindow, QDialog { background: @FUNDO@; }
 QListWidget#navegacao { background: @CARTAO@; border: none; border-right: 1px solid @BORDA@; padding: 12px 8px; font-size: 11pt; }
-QListWidget#navegacao::item { padding: 10px 14px; border-radius: 8px; margin: 2px 0; }
+QListWidget#navegacao::item { padding: 10px 14px; border: none; border-radius: 8px; margin: 2px 0; }
 QListWidget#navegacao::item:selected { background: #2E6B3F; color: white; }
 QListWidget#navegacao::item:hover:!selected { background: @BORDA@; }
 QLabel#marca { font-size: 15pt; font-weight: 600; color: #2E6B3F; padding: 14px 16px 6px 16px; background: @CARTAO@; }
@@ -16,7 +16,10 @@ QPushButton.primario { background: #2E6B3F; color: white; border: none; font-wei
 QPushButton.primario:hover { background: #24563A; }
 QLineEdit, QComboBox, QDateEdit, QTextEdit, QPlainTextEdit { background: @CARTAO@; border: 1px solid @BORDA@; border-radius: 8px; padding: 6px 8px; }
 QLineEdit:focus, QComboBox:focus, QTextEdit:focus { border-color: #2E6B3F; }
-QListWidget, QTableWidget { background: @CARTAO@; border: 1px solid @BORDA@; border-radius: 8px; }
+QListWidget, QTableWidget { background: @CARTAO@; border: 1px solid @BORDA@; border-radius: 8px; outline: 0; }
+QListWidget::item { padding: 8px 10px; border-bottom: 1px solid @BORDA@; }
+QComboBox::drop-down { border: none; width: 24px; }
+QComboBox QAbstractItemView { background: @CARTAO@; border: 1px solid @BORDA@; selection-background-color: #DDEBDD; selection-color: #1B3D24; }
 QListWidget::item:selected, QTableWidget::item:selected { background: #DDEBDD; color: #1B3D24; }
 QProgressBar { border: 1px solid @BORDA@; border-radius: 6px; background: @CARTAO@; text-align: center; height: 16px; }
 QProgressBar::chunk { background: #2E6B3F; border-radius: 6px; }
