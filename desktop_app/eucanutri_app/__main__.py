@@ -204,6 +204,11 @@ def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
 
 
 def main() -> int:
+    if sys.platform == "win32":
+        # Own taskbar identity, so Windows groups and pins EucaNutri with its icon (not as "python").
+        import ctypes
+
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("RAIZ.EucaNutri")
     app = QApplication(sys.argv)
     app.setApplicationName("EucaNutri")
     aplicar_tema(app)

@@ -12,6 +12,7 @@ a = Analysis(
         (str(UI / "tema.qss"), "eucanutri_app/ui"),
         (str(UI / "mapa.html"), "eucanutri_app/ui"),
         (str(UI / "leaflet"), "eucanutri_app/ui/leaflet"),
+        (str(UI / "icone.ico"), "eucanutri_app/ui"),
         (str(PESOS), "modelos"),
     ],
     hiddenimports=["keyring.backends.Windows", "pyproj", "shapely", "onnxruntime"],
@@ -19,5 +20,5 @@ a = Analysis(
     excludes=["tkinter", "matplotlib", "IPython", "pytest", "torch", "torchvision", "onnx"],
 )
 pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="EucaNutri", console=False)
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="EucaNutri", console=False, icon=str(UI / "icone.ico"))
 coll = COLLECT(exe, a.binaries, a.datas, name="EucaNutri")

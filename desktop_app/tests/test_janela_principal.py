@@ -41,3 +41,13 @@ def test_ecra_fora_da_navegacao_pode_ser_mostrado(qtbot):
     assert janela.pilha.currentWidget() is widgets["Visitas"]
     janela.navegacao.setCurrentRow(0)
     assert janela.pilha.currentWidget() is widgets["Talhões"]
+
+
+def test_tema_poe_o_icone_do_eucanutri(qtbot):
+    from PySide6.QtWidgets import QApplication
+
+    from eucanutri_app.ui.tema import aplicar_tema
+
+    aplicar_tema(QApplication.instance())
+    icone = QApplication.instance().windowIcon()
+    assert not icone.isNull() and icone.availableSizes()

@@ -1,6 +1,7 @@
 """Light/dark theme applied as a Qt stylesheet."""
 from pathlib import Path
 
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
 VERDE = "#2E6B3F"
@@ -20,3 +21,5 @@ def folha_de_estilo(escuro: bool = False) -> str:
 def aplicar_tema(app: QApplication, escuro: bool = False) -> None:
     app.setStyle("Fusion")
     app.setStyleSheet(folha_de_estilo(escuro))
+    # Window and taskbar icon (the .exe icon itself is set in eucanutri.spec).
+    app.setWindowIcon(QIcon(str(Path(__file__).with_name("icone.ico"))))
