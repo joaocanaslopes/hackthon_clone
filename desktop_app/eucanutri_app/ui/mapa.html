@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<script src="leaflet/leaflet.js"></script>
+<style>
+  html, body, #mapa { height: 100%; margin: 0; background: #E9EEE8; font-family: "Segoe UI", sans-serif; }
+  #aviso { position: absolute; z-index: 1000; bottom: 8px; left: 8px; background: rgba(255,255,255,.85);
+           padding: 3px 8px; border-radius: 6px; font-size: 12px; color: #444; display: none; }
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+<div id="aviso">Sem ligação: só os limites da parcela</div>
+<script>
+  const mapa = L.map("mapa", { zoomControl: true, attributionControl: false }).setView([39.6, -8.0], 7);
+  const satelite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
+  let camada = null;
+
+  function mostrar(dados, online) {
+    if (online) { satelite.addTo(mapa); } else { mapa.removeLayer(satelite); }
+    document.getElementById("aviso").style.display = online ? "none" : "block";
+    if (camada) { mapa.removeLayer(camada); }
+    camada = L.geoJSON(dados, {
+      style: { color: "#F4D03F", weight: 2, fillOpacity: 0.15 },
+      pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 6, color: "#fff", weight: 2, fillColor: "#2E6B3F", fillOpacity: 1 }),
+      onEachFeature: (f, l) => l.bindTooltip(f.properties.nome || "")
+    }).addTo(mapa);
+    if (camada.getLayers().length) { mapa.fitBounds(camada.getBounds(), { padding: [20, 20], maxZoom: 17 }); }
+  }
+</script>
+</body>
+</html>
