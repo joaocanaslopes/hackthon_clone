@@ -161,7 +161,11 @@ class EcraInicio(QWidget):
         self._grelha = QGridLayout()
         self._grelha.setSpacing(12)
         self._grelha.setAlignment(Qt.AlignTop)
+        for coluna in range(COLUNAS):
+            self._grelha.setColumnStretch(coluna, 1)
         conteudo = QWidget()
+        conteudo.setObjectName("conteudoInicio")
+        conteudo.setStyleSheet("QWidget#conteudoInicio { background: transparent; }")
         conteudo.setLayout(self._grelha)
         rolar = QScrollArea()
         rolar.setWidgetResizable(True)

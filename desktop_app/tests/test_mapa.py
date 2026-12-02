@@ -26,3 +26,13 @@ def test_geometria_em_geojson_como_vem_do_supabase():
     poligono = geojson_talhao(parcela, [])["features"][0]
     for lon, lat in poligono["geometry"]["coordinates"][0][0]:
         assert -8.01 < lon < -7.98 and 38.99 < lat < 39.02
+
+
+def test_pagina_do_mapa_leva_o_leaflet_embutido():
+    # The map engine refuses to load file:// scripts, so Leaflet must travel inside the page.
+    from eucanutri_app.ui.mapa import html_mapa
+
+    html = html_mapa()
+    assert 'src="leaflet/leaflet.js"' not in html and 'href="leaflet/leaflet.css"' not in html
+    assert 't.version="1.9.4"' in html and ".leaflet-container" in html
+    assert "function mostrar(dados, online)" in html

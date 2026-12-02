@@ -33,6 +33,16 @@ def geojson_talhao(parcela: dict, fotos: list[dict]) -> dict:
     return json.loads(json.dumps({"type": "FeatureCollection", "features": elementos}))
 
 
+def html_mapa() -> str:
+    """mapa.html with Leaflet's script and stylesheet inlined: the map engine will not load file:// sub-resources."""
+    pasta = Path(__file__).parent
+    html = (pasta / "mapa.html").read_text(encoding="utf-8")
+    css = (pasta / "leaflet" / "leaflet.css").read_text(encoding="utf-8")
+    js = (pasta / "leaflet" / "leaflet.js").read_text(encoding="utf-8").replace("//# sourceMappingURL=leaflet.js.map", "")
+    html = html.replace('<link rel="stylesheet" href="leaflet/leaflet.css">', f"<style>{css}</style>")
+    return html.replace('<script src="leaflet/leaflet.js"></script>', f"<script>{js}</script>")
+
+
 class MapaTalhao:
     """Created lazily so screens and tests can run without QtWebEngine."""
 
@@ -49,7 +59,8 @@ class MapaTalhao:
                 self._pronto = False
                 self._pendente = None
                 self.loadFinished.connect(self._carregado)
-                self.setUrl(QUrl.fromLocalFile(str(Path(__file__).with_name("mapa.html"))))
+                # An https base URL lets the page fetch the satellite tiles.
+                self.setHtml(html_mapa(), QUrl("https://eucanutri.local/"))
 
             def _carregado(self, _ok):
                 self._pronto = True
