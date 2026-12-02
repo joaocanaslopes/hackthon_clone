@@ -13,6 +13,7 @@ TABELAS_LEITURA: dict[str, str] = {
     "sintomas_nutrientes": "id_sintoma",
     "fotografias": "id_foto",
     "visitas_verif_carencia": "id_visita_verif_carencia",
+    "tecnicos_talhoes": "id_parcela",  # RLS returns only the logged-in technician's rows, so id_parcela is unique
 }
 
 
