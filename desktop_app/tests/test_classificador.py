@@ -29,6 +29,14 @@ def test_classificar_png(classificador, tmp_path):
     assert len(classificador.classificar(imagem)) == 6
 
 
+def test_pesos_no_executavel_vem_da_pasta_de_dados(monkeypatch, tmp_path):
+    import sys
+
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path), raising=False)
+    assert caminho_pesos_padrao() == tmp_path / "modelos" / "efficientnet_eucalipto.pth"
+
+
 def test_ficheiro_invalido_da_formato_nao_suportado(classificador, tmp_path):
     ficheiro = tmp_path / "nota.jpg"
     ficheiro.write_text("isto não é uma imagem")

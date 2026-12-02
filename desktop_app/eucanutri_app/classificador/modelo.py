@@ -15,7 +15,8 @@ class FormatoNaoSuportado(Exception):
 
 def caminho_pesos_padrao() -> Path:
     if getattr(sys, "frozen", False):
-        return Path(sys.executable).parent / "modelos" / "efficientnet_eucalipto.pth"
+        # PyInstaller 6 puts data files in _internal/, exposed as sys._MEIPASS.
+        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent)) / "modelos" / "efficientnet_eucalipto.pth"
     return Path(__file__).resolve().parents[3] / "models" / "pesos-treino" / "pesos-treino-1" / "efficientnet_eucalipto.pth"
 
 
