@@ -5,3 +5,4 @@ dist/
 config.json
 *.log
 dist_onnx/
+build_onnx/
