@@ -65,3 +65,40 @@ def test_rascunhos_nao_sao_enviados(tmp_path):
     cliente = ClienteFalso()
     assert enviar_pendentes(cliente, SESSAO, arm).enviadas == 0
     assert cliente.chamadas == []
+
+
+def test_caminho_no_storage_sem_chavetas(tmp_path):
+    arm = Armazenamento(tmp_path / "t.db")
+    ficheiro = tmp_path / "x.jpg"
+    ficheiro.write_bytes(b"jpg")
+    arm.guardar_visita({"id_visita_verif_carencia": "v1"}, "pendente")
+    arm.guardar_foto({"id_foto": "foto_visita_{0a1b2c3d-1111-2222-3333-444455556666}", "id_visita_verif_carencia": "v1"}, ficheiro, "pendente")
+    cliente = ClienteFalso()
+    enviar_pendentes(cliente, SESSAO, arm)
+    caminho = next(c[2] for c in cliente.chamadas if c[0] == "ficheiro")
+    assert caminho == "visitas/u1/foto_visita_0a1b2c3d-1111-2222-3333-444455556666.jpg"
+
+
+def test_falha_ao_guardar_contexto_nao_prende_a_visita(tmp_path):
+    arm = _preparar(tmp_path)
+    cliente = ClienteFalso()
+    cliente.falhar[("rpc", "ce_guardar_contexto_visita")] = [RuntimeError("permission denied")]
+    resultado = enviar_pendentes(cliente, SESSAO, arm)
+    assert resultado.enviadas == 1 and resultado.falhadas == []
+    assert arm.visita("v1")["_estado"] == "enviada"
+
+
+def test_edicao_durante_o_envio_nao_se_perde(tmp_path):
+    arm = _preparar(tmp_path)
+
+    class ClienteQueEdita(ClienteFalso):
+        def enviar_ficheiro(self, bucket, caminho, dados, tipo, sessao):
+            editada = arm.visita("v1")
+            editada["observacoes"] = "editada durante o envio"
+            arm.guardar_visita(editada, "pendente")
+            super().enviar_ficheiro(bucket, caminho, dados, tipo, sessao)
+
+    enviar_pendentes(ClienteQueEdita(), SESSAO, arm)
+    visita = arm.visita("v1")
+    assert visita["observacoes"] == "editada durante o envio"
+    assert visita["_estado"] == "pendente"

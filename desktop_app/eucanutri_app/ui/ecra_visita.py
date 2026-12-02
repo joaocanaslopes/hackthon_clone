@@ -19,19 +19,19 @@ TEXTO_LONGO = {"observacoes", "conclusao_tecnica", "descricao_factores", "contex
 
 
 class _Sinais(QObject):
-    pronto = Signal(str, dict)
+    pronto = Signal(str, dict, str)
     falhou = Signal(str, str)
 
 
 class _Classificar(QRunnable):
-    def __init__(self, classificador, id_foto: str, caminho: Path):
+    def __init__(self, classificador, id_foto: str, id_visita: str, caminho: Path):
         super().__init__()
         self.sinais = _Sinais()
-        self._classificador, self._id, self._caminho = classificador, id_foto, caminho
+        self._classificador, self._id, self._visita, self._caminho = classificador, id_foto, id_visita, caminho
 
     def run(self):
         try:
-            self.sinais.pronto.emit(self._id, self._classificador.classificar(self._caminho))
+            self.sinais.pronto.emit(self._id, self._classificador.classificar(self._caminho), self._visita)
         except FormatoNaoSuportado:
             self.sinais.falhou.emit(self._id, "Formato de imagem não suportado.")
         except Exception as erro:
@@ -261,20 +261,41 @@ class EcraVisita(QWidget):
         if self._visita is None:
             return
         pasta = self._pasta_fotos or Path.home() / "EucaNutri" / "fotos"
-        foto, destino = importar_foto(ficheiro, self._visita["id_visita_verif_carencia"], pasta)
+        id_visita = self._visita["id_visita_verif_carencia"]
+        try:
+            foto, destino = importar_foto(ficheiro, id_visita, pasta)
+        except FormatoNaoSuportado as erro:
+            self.estado_classificacao.setText(str(erro))
+            return
         self._arm.guardar_foto(foto, destino, "pendente")
         self.lista_fotos.addItem(foto["filename"])
         self.estado_classificacao.setText("A classificar…")
-        tarefa = _Classificar(self._classificador, foto["id_foto"], destino)
+        tarefa = _Classificar(self._classificador, foto["id_foto"], id_visita, destino)
+        # Bound slots of this widget: Qt delivers the worker's signals on the GUI thread.
         tarefa.sinais.pronto.connect(self._classificada)
-        tarefa.sinais.falhou.connect(lambda _id, msg: self.estado_classificacao.setText(msg))
+        tarefa.sinais.falhou.connect(self._falhou_classificacao)
         self._tarefas.append(tarefa)
         QThreadPool.globalInstance().start(tarefa)
 
-    def _classificada(self, _id_foto: str, probabilidades: dict) -> None:
-        self._visita["_imagem"] = probabilidades
+    def _classificada(self, _id_foto: str, probabilidades: dict, id_visita: str) -> None:
+        aberta = self._visita is not None and self._visita["id_visita_verif_carencia"] == id_visita
+        if aberta:
+            self._visita["_imagem"] = probabilidades
+            self.guardar()
+            self._mostrar_probabilidades(probabilidades)
+            return
+        visita = self._arm.visita(id_visita)  # the technician moved to another visit meanwhile
+        if visita is not None:
+            visita["_imagem"] = probabilidades
+            self._arm.guardar_visita(visita, visita["_estado"])
+
+    def _falhou_classificacao(self, _id_foto: str, mensagem: str) -> None:
+        self.estado_classificacao.setText(mensagem)
+
+    def hideEvent(self, evento) -> None:
+        # Leaving through the sidebar or closing the window keeps the current page.
         self.guardar()
-        self._mostrar_probabilidades(probabilidades)
+        super().hideEvent(evento)
 
     def _mostrar_probabilidades(self, probabilidades: dict | None) -> None:
         for classe, barra in self.barras.items():

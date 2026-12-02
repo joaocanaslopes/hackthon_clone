@@ -45,7 +45,7 @@ cd desktop_app
 python -m venv .venv
 .venv/Scripts/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 .venv/Scripts/python -m pip install -r requirements-dev.txt
-.venv/Scripts/python -m pytest                 # 76 tests; -m "not modelo" skips the model tests
+.venv/Scripts/python -m pytest                 # 85 tests; -m "not modelo" skips the model tests
 .venv/Scripts/python -m eucanutri_app          # run the app
 .venv/Scripts/pyinstaller --noconfirm eucanutri.spec   # build dist/EucaNutri/
 ```

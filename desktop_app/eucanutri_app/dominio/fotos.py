@@ -7,6 +7,8 @@ from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 from pyproj import Transformer
 
+from eucanutri_app.classificador.modelo import FormatoNaoSuportado
+
 _PARA_3763 = Transformer.from_crs(4326, 3763, always_xy=True)
 GPS_IFD, EXIF_IFD = 0x8825, 0x8769
 
@@ -55,6 +57,11 @@ def _float(valor) -> float | None:
 
 def importar_foto(ficheiro: Path, id_visita: str, pasta_fotos: Path) -> tuple[dict, Path]:
     ficheiro = Path(ficheiro)
+    try:
+        with Image.open(ficheiro) as imagem:
+            imagem.verify()
+    except (UnidentifiedImageError, OSError) as erro:
+        raise FormatoNaoSuportado(f"{ficheiro.name}: formato de imagem não suportado (use JPG ou PNG)") from erro
     id_foto = f"foto_visita_{{{uuid.uuid4()}}}"
     pasta_fotos.mkdir(parents=True, exist_ok=True)
     destino = pasta_fotos / f"{id_foto}{ficheiro.suffix.lower()}"

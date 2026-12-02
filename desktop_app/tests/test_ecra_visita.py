@@ -59,3 +59,31 @@ def test_concluir_marca_pendente(qtbot, tmp_path):
         qtbot.mouseClick(ecra.botao_concluir, Qt.LeftButton)
     assert sinal.args == [id_visita]
     assert arm.visita(id_visita)["_estado"] == "pendente"
+
+
+def test_classificacao_vai_para_a_visita_certa(qtbot, tmp_path):
+    ecra, arm, id_a = _ecra(qtbot, tmp_path)
+    outra = nova_visita("p1", {"id_parcela": "p1"}, "Ana")
+    arm.guardar_visita(outra, "rascunho")
+    ecra.abrir(outra["id_visita_verif_carencia"])
+    ecra._classificada("f1", {"P": 0.9}, id_a)
+    assert arm.visita(id_a)["_imagem"] == {"P": 0.9}
+    assert arm.visita(id_a)["_estado"] == "rascunho"
+    assert arm.visita(outra["id_visita_verif_carencia"]).get("_imagem") is None
+
+
+def test_ficheiro_invalido_nao_fica_na_visita(qtbot, tmp_path):
+    ecra, arm, id_visita = _ecra(qtbot, tmp_path)
+    ficheiro = tmp_path / "nota.jpg"
+    ficheiro.write_text("não é imagem")
+    ecra.adicionar_foto(ficheiro)
+    assert arm.fotos_da_visita(id_visita) == []
+    assert "não suportado" in ecra.estado_classificacao.text()
+
+
+def test_sair_do_ecra_guarda_o_rascunho(qtbot, tmp_path):
+    ecra, arm, id_visita = _ecra(qtbot, tmp_path)
+    ecra.show()
+    ecra.campos["clone"].setText("CL-7")
+    ecra.hide()
+    assert arm.visita(id_visita)["clone"] == "CL-7"

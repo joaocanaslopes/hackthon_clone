@@ -2,7 +2,7 @@
 import sys
 
 import httpx
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal
+from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal, Slot
 from PySide6.QtWidgets import QApplication, QMessageBox, QProgressDialog
 
 from eucanutri_app.chave.motor import motor_atual
@@ -67,6 +67,27 @@ class _VerificarRede(QRunnable):
             self.sinais.resultado.emit(False)
 
 
+class _MonitorRede(QObject):
+    """Lives on the GUI thread, so the worker's result is delivered there (queued connection)."""
+
+    def __init__(self, janela, config, estado: dict, armazenamento):
+        super().__init__(janela)
+        self._janela, self._config, self._estado, self._arm = janela, config, estado, armazenamento
+        self._tarefas = []
+
+    def verificar(self) -> None:
+        tarefa = _VerificarRede(self._config)
+        tarefa.sinais.resultado.connect(self.recebido)
+        self._tarefas.append(tarefa)
+        QThreadPool.globalInstance().start(tarefa)
+
+    @Slot(bool)
+    def recebido(self, online: bool) -> None:
+        self._estado["online"] = online
+        self._janela.definir_estado(online, len(self._arm.visitas("pendente")))
+        self._tarefas = self._tarefas[-5:]
+
+
 def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
            com_mapa: bool = True, verificar_rede: bool = True) -> JanelaPrincipal:
     estado = {"online": True}
@@ -109,24 +130,11 @@ def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
     janela.adicionar_ecra("Sincronização", ecra_sync)
     janela.navegacao.currentRowChanged.connect(lambda _: (ecra_visitas.atualizar(), ecra_sync.atualizar()))
 
-    tarefas = []
-
-    def verificar() -> None:
-        tarefa = _VerificarRede(config)
-
-        def recebido(online: bool) -> None:
-            estado["online"] = online
-            janela.definir_estado(online, len(armazenamento.visitas("pendente")))
-            tarefas.remove(tarefa)
-
-        tarefa.sinais.resultado.connect(recebido)
-        tarefas.append(tarefa)
-        QThreadPool.globalInstance().start(tarefa)
-
     if verificar_rede:
-        janela._temporizador = QTimer(janela, interval=INTERVALO_REDE_MS, timeout=verificar)
+        janela._monitor_rede = _MonitorRede(janela, config, estado, armazenamento)
+        janela._temporizador = QTimer(janela, interval=INTERVALO_REDE_MS, timeout=janela._monitor_rede.verificar)
         janela._temporizador.start()
-        verificar()
+        janela._monitor_rede.verificar()
     atualizar_tudo()
     return janela
 

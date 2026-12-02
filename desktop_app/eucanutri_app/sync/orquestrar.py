@@ -12,6 +12,28 @@ def _data_visita(visita: dict) -> date:
     return date.fromisoformat(texto) if texto else date.today()
 
 
+def _renovar(cliente, guarda, sessao):
+    try:
+        nova = cliente.renovar(sessao.refresh_token)
+    except Exception:
+        return None
+    guarda.guardar(nova)
+    return nova
+
+
+def _atualizar(cliente, sessao, armazenamento: Armazenamento, pendentes: list[dict]) -> None:
+    descarregar_tudo(cliente, sessao, armazenamento)
+    enviadas = {v["id_visita_verif_carencia"] for v in armazenamento.visitas("enviada")}
+    for visita in pendentes:
+        if visita["id_visita_verif_carencia"] in enviadas:
+            try:
+                atualizar_contexto(cliente, sessao, armazenamento, visita["id_parcela"], _data_visita(visita))
+            except SessaoExpirada:
+                raise
+            except Exception:
+                pass  # context is a convenience; the visit is already sent
+
+
 def sincronizar(cliente, guarda, armazenamento: Armazenamento) -> ResultadoEnvio:
     sessao = guarda.carregar()
     if sessao is None:
@@ -19,18 +41,23 @@ def sincronizar(cliente, guarda, armazenamento: Armazenamento) -> ResultadoEnvio
     pendentes = armazenamento.visitas("pendente")
     resultado = enviar_pendentes(cliente, sessao, armazenamento)
     if resultado.sessao_expirada:
-        try:
-            sessao = cliente.renovar(sessao.refresh_token)
-        except Exception:
+        sessao = _renovar(cliente, guarda, sessao)
+        if sessao is None:
             return resultado
-        guarda.guardar(sessao)
         resultado = enviar_pendentes(cliente, sessao, armazenamento)
         if resultado.sessao_expirada:
             return resultado
 
-    descarregar_tudo(cliente, sessao, armazenamento)
-    enviadas = {v["id_visita_verif_carencia"] for v in armazenamento.visitas("enviada")}
-    for visita in pendentes:
-        if visita["id_visita_verif_carencia"] in enviadas:
-            atualizar_contexto(cliente, sessao, armazenamento, visita["id_parcela"], _data_visita(visita))
+    try:
+        _atualizar(cliente, sessao, armazenamento, pendentes)
+    except SessaoExpirada:
+        # Usual case with an empty queue: the access token expired after about an hour.
+        sessao = _renovar(cliente, guarda, sessao)
+        if sessao is None:
+            resultado.sessao_expirada = True
+            return resultado
+        try:
+            _atualizar(cliente, sessao, armazenamento, pendentes)
+        except SessaoExpirada:
+            resultado.sessao_expirada = True
     return resultado

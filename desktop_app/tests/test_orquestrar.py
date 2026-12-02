@@ -66,3 +66,28 @@ def test_descarrega_e_atualiza_contexto_das_visitas_enviadas(tmp_path):
     sincronizar(cliente, GuardaFalsa(NOVA), arm)
     assert arm.meta("ultima_atualizacao") is not None
     assert ("rpc", "contexto_parcela", {"id_parcela": "p1", "data_observacao": "2026-12-02"}) in cliente.chamadas
+
+
+def test_fila_vazia_com_sessao_expirada_renova_antes_de_descarregar(tmp_path):
+    arm = Armazenamento(tmp_path / "t.db")
+    guarda = GuardaFalsa(SESSAO)
+
+    class ClienteExpirado(ClienteRenovavel):
+        def selecionar(self, tabela, sessao, esquema="eucanutri", colunas="*"):
+            if sessao.access_token == "tok":
+                raise SessaoExpirada()
+            return super().selecionar(tabela, sessao, esquema, colunas)
+
+    resultado = sincronizar(ClienteExpirado(), guarda, arm)
+    assert not resultado.sessao_expirada
+    assert guarda.sessao == NOVA and arm.meta("ultima_atualizacao") is not None
+
+
+def test_fila_vazia_com_renovacao_falhada_pede_login(tmp_path):
+    arm = Armazenamento(tmp_path / "t.db")
+
+    class ClienteExpirado(ClienteRenovavel):
+        def selecionar(self, tabela, sessao, esquema="eucanutri", colunas="*"):
+            raise SessaoExpirada()
+
+    assert sincronizar(ClienteExpirado(renova=False), GuardaFalsa(SESSAO), arm).sessao_expirada

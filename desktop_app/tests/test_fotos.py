@@ -38,3 +38,14 @@ def test_foto_sem_gps_tem_geom_nulo(tmp_path):
     Image.new("RGB", (20, 20)).save(origem)
     foto, _ = importar_foto(origem, "v1", tmp_path / "fotos")
     assert foto["geom"] is None and foto["latitude"] is None
+
+
+def test_ficheiro_que_nao_e_imagem_e_recusado_sem_copiar(tmp_path):
+    import pytest
+    from eucanutri_app.dominio.fotos import FormatoNaoSuportado
+
+    origem = tmp_path / "nota.jpg"
+    origem.write_text("não é imagem")
+    with pytest.raises(FormatoNaoSuportado):
+        importar_foto(origem, "v1", tmp_path / "fotos")
+    assert not (tmp_path / "fotos").exists() or not any((tmp_path / "fotos").iterdir())
