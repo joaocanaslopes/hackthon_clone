@@ -8,6 +8,7 @@ class JanelaPrincipal(QMainWindow):
         self.setWindowTitle("EucaNutri")
         self.resize(1280, 800)
         self._indices: dict[str, int] = {}
+        self.ecras: dict[str, QWidget] = {}
 
         self.navegacao = QListWidget(objectName="navegacao")
         self.navegacao.setFixedWidth(210)
@@ -33,6 +34,7 @@ class JanelaPrincipal(QMainWindow):
 
     def adicionar_ecra(self, nome: str, widget: QWidget) -> None:
         self._indices[nome] = self.pilha.addWidget(widget)
+        self.ecras[nome] = widget
         self.navegacao.addItem(nome)
         if self.navegacao.currentRow() < 0:
             self.navegacao.setCurrentRow(0)
