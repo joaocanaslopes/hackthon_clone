@@ -34,9 +34,15 @@ Works offline: after the first login, all 169 stands with their analyses are kep
 
 ## Installing on a laptop
 
-1. Copy `dist/EucaNutri/` to the laptop (no admin rights needed) and create a shortcut to `EucaNutri.exe`.
-2. Put a `config.json` (from `config.example.json`, with the project URL and the **publishable** key from Settings → API) **next to `EucaNutri.exe`**, so the folder is ready to hand out. `%APPDATA%\EucaNutri\config.json` also works; the file next to the executable wins. Never use the secret/service key.
-3. Open the app and log in once with internet; it downloads the data.
+Hand out **`EucaNutri_Setup.exe`** (about 185 MB). Double-click → Instalar: it installs per user (no administrator rights) in `%LOCALAPPDATA%\Programs\EucaNutri`, adds EucaNutri to the Start menu and the desktop (right-click → *Afixar na barra de tarefas* to pin it), and appears in *Definições → Aplicações* to uninstall. A newer setup updates in place and keeps the downloaded data. Windows shows *"O Windows protegeu o seu PC"* the first time because the app is not code-signed: *Mais informações → Executar mesmo assim*. Then log in once with internet; the app downloads the data.
+
+**Building the installer:**
+
+1. Build the app: `.venv/Scripts/pyinstaller --noconfirm --distpath dist_onnx --workpath build_onnx eucanutri.spec`.
+2. Put `config.json` (from `config.example.json`, with the project URL and the **publishable** key from Settings → API) in `dist_onnx/EucaNutri/`. Never use the secret/service key. (`config.json` next to `EucaNutri.exe` wins over `%APPDATA%\EucaNutri\config.json`.)
+3. Compile with [Inno Setup 6](https://jrsoftware.org/isinfo.php): `"%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" instalador\eucanutri.iss` → `instalador/saida/EucaNutri_Setup.exe`. Raise `Versao` in the `.iss` for each release.
+
+The icon is drawn by `ferramentas/criar_icone.py`.
 
 ## Development
 
