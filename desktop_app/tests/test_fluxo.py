@@ -17,7 +17,8 @@ class ClassificadorFalso:
 def _janela(qtbot, tmp_path):
     arm = _arm(tmp_path)
     janela = montar(Config("https://x.supabase.co", "pk"), arm, ClienteFalso(), GuardaFalsa(SESSAO),
-                    tmp_path / "fotos", ClassificadorFalso(), com_mapa=False, verificar_rede=False)
+                    tmp_path / "fotos", ClassificadorFalso(), com_mapa=False, verificar_rede=False,
+                    com_localizacao=False)
     qtbot.addWidget(janela)
     return janela, arm
 

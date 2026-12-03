@@ -59,3 +59,62 @@ def test_procurar_filtra_cartoes(qtbot, tmp_path):
     qtbot.keyClicks(ecra.procura, "cafede")
     visiveis = [i for i, c in ecra.cartoes.items() if not c.isHidden()]
     assert visiveis == ["p2"]
+
+
+def test_talhoes_em_carencia_aparecem_primeiro(qtbot, tmp_path):
+    ecra = _ecra(qtbot, _arm(tmp_path))
+    ordem = list(ecra.cartoes.values())
+    grupos = [c.categoria for c in ordem]
+    assert grupos == sorted(grupos, key=["carencia", "sem_carencia", "sem_analise"].index)
+
+
+def test_filtro_por_categoria_esconde_os_outros(qtbot, tmp_path):
+    ecra = _ecra(qtbot, _arm(tmp_path))
+    categoria = ecra.cartoes["p1"].categoria
+    ecra.filtros[categoria].click()
+    assert all(c.isHidden() == (c.categoria != categoria) for c in ecra.cartoes.values())
+    ecra.filtros[None].click()
+    assert not any(c.isHidden() for c in ecra.cartoes.values())
+
+
+def test_procura_sem_resultados_explica(qtbot, tmp_path):
+    ecra = _ecra(qtbot, _arm(tmp_path))
+    qtbot.keyClicks(ecra.procura, "nada-disto")
+    assert not ecra.vazio.isHidden()
+
+
+def test_enter_no_cartao_abre_o_talhao(qtbot, tmp_path):
+    abertos = []
+    ecra = _ecra(qtbot, _arm(tmp_path), abertos)
+    qtbot.keyClick(ecra.cartoes["p1"], Qt.Key_Return)
+    assert abertos == ["p1"]
+
+
+def test_cartao_mostra_celulas_de_severidade(qtbot, tmp_path):
+    from eucanutri_app.ui.inicio import Severidade
+
+    ecra = _ecra(qtbot, _arm(tmp_path))
+    assert ecra.cartoes["p1"].findChild(Severidade) is not None
+
+
+def test_avisos_fechados_ficam_fechados(qtbot, tmp_path):
+    arm = _arm(tmp_path)
+    ecra = _ecra(qtbot, arm)
+    ecra.legenda.fechar()
+    ecra.aviso_todos.fechar()
+    outro = _ecra(qtbot, arm)
+    assert outro.legenda.isHidden() and outro.aviso_todos.isHidden()
+
+
+def test_localizacao_indisponivel_avisa(qtbot, tmp_path):
+    ecra = _ecra(qtbot, _arm(tmp_path))
+    ecra.localizacao_indisponivel()
+    assert not ecra.aviso_local.isHidden()
+    ecra.definir_posicao(39.805, -7.495)
+    assert ecra.aviso_local.isHidden()
+
+
+def test_nome_da_propriedade_sem_maiusculas():
+    from eucanutri_app.ui.inicio import nome_propriedade
+
+    assert nome_propriedade("SENHORA DA RIBEIRA 1") == "Senhora da Ribeira 1"

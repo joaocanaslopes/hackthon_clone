@@ -103,9 +103,18 @@ class _PosicaoInicial(QObject):
             self._fonte = QGeoPositionInfoSource.createDefaultSource(self)
         except ImportError:
             self._fonte = None
-        if self._fonte is not None:
+        # Slots on this QObject (not lambdas): Qt drops the connections when the window is destroyed, so a late
+        # location error can never reach a deleted home page.
+        if self._fonte is None:
+            QTimer.singleShot(0, self, self.indisponivel)
+        else:
             self._fonte.positionUpdated.connect(self.recebida)
+            self._fonte.errorOccurred.connect(self.indisponivel)
             self._fonte.requestUpdate(20_000)
+
+    @Slot()
+    def indisponivel(self, *_erro) -> None:
+        self._inicio.localizacao_indisponivel()
 
     @Slot(object)
     def recebida(self, posicao) -> None:
@@ -114,7 +123,8 @@ class _PosicaoInicial(QObject):
 
 
 def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
-           com_mapa: bool = True, verificar_rede: bool = True) -> JanelaPrincipal:
+           com_mapa: bool = True, verificar_rede: bool = True,
+           com_localizacao: bool = True) -> JanelaPrincipal:
     estado = {"online": True}
     janela = JanelaPrincipal()
     motor = motor_atual()
@@ -171,6 +181,9 @@ def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
         ecra_visitas.atualizar()
         ecra_sync.atualizar()
         janela.definir_estado(estado["online"], len(armazenamento.visitas("pendente")))
+        janela.definir_ultima_atualizacao(armazenamento.meta("ultima_atualizacao"))
+        # With nothing assigned, the home page already lists every stand: don't offer the same list twice.
+        janela.mostrar_na_navegacao("Todos os talhões", not ecra_inicio.mostra_todos)
 
     def visita_concluida(_id: str) -> None:
         atualizar_tudo()
@@ -192,7 +205,8 @@ def montar(config, armazenamento, cliente, guarda, pasta_fotos, classificador,
     janela.adicionar_ecra("Nova visita", ecra_visita, na_navegacao=False)
     janela.navegacao.currentRowChanged.connect(ao_mudar_de_ecra)
     janela.navegacao.itemClicked.connect(lambda item: item.text() == "Página inicial" and ecra_inicio.atualizar())
-    janela._posicao = _PosicaoInicial(janela, ecra_inicio)
+    if com_localizacao:
+        janela._posicao = _PosicaoInicial(janela, ecra_inicio)
 
     if verificar_rede:
         janela._monitor_rede = _MonitorRede(janela, config, estado, armazenamento)

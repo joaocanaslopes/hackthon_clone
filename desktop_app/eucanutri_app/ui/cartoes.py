@@ -4,14 +4,16 @@ from html import escape
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QLabel, QVBoxLayout
 
-from eucanutri_app.ui.tema import CORES_CLASSE
+from eucanutri_app.ui.tema import COR_SUAVE, CORES_CLASSE
 
 
-def chip_classe(classe: str | None) -> str:
+def chip_classe(classe: str | None, inquebravel: bool = False) -> str:
+    """A class as coloured rich text; inquebravel keeps "Muito baixa" on one line."""
     if not classe:
-        return '<span style="color:#6B7770">sem dados</span>'
-    cor = CORES_CLASSE.get(classe, "#6B7770")
-    return f'<span style="color:{cor}; font-weight:600">{escape(classe)}</span>'
+        return f'<span style="color:{COR_SUAVE}">sem dados</span>'
+    cor = CORES_CLASSE.get(classe, COR_SUAVE)
+    texto = escape(classe).replace(" ", "&nbsp;") if inquebravel else escape(classe)
+    return f'<span style="color:{cor}; font-weight:600">{texto}</span>'
 
 
 class Cartao(QFrame):

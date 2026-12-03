@@ -26,7 +26,7 @@ def test_navegacao_tem_quatro_entradas(qtbot):
 def test_estado_mostra_offline_e_pendentes(qtbot):
     janela, _ = _janela(qtbot)
     janela.definir_estado(False, 2)
-    assert janela.rotulo_estado.text() == "Offline · 2 por enviar"
+    assert janela.rotulo_estado.text() == "● Offline · 2 por enviar"
 
 
 def test_ecra_fora_da_navegacao_pode_ser_mostrado(qtbot):
@@ -51,3 +51,10 @@ def test_tema_poe_o_icone_do_eucanutri(qtbot):
     aplicar_tema(QApplication.instance())
     icone = QApplication.instance().windowIcon()
     assert not icone.isNull() and icone.availableSizes()
+
+
+def test_mostra_a_data_dos_dados(qtbot):
+    janela = JanelaPrincipal()
+    qtbot.addWidget(janela)
+    janela.definir_ultima_atualizacao("2026-12-02T22:41:00+00:00")
+    assert janela.rotulo_dados.text().startswith("Dados de 02/12") or janela.rotulo_dados.text().startswith("Dados de 03/12")
