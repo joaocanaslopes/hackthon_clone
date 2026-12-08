@@ -18,7 +18,7 @@ def _detalhe(qtbot, arm, chamadas):
 def test_detalhe_mostra_talhao_e_sem_dados(qtbot, tmp_path):
     ecra = _detalhe(qtbot, _arm(tmp_path), [])
     ecra.abrir("p1")
-    assert "ÁGUA DE PRATA" in ecra.titulo.text()
+    assert "Água de Prata" in ecra.titulo.text()
     assert "Baixa" in ecra.cartao_folha.texto()
     ecra.abrir("p2")
     assert "sem dados" in ecra.cartao_folha.texto()
@@ -38,7 +38,7 @@ def test_estrela_do_detalhe(qtbot, tmp_path):
     ecra = _detalhe(qtbot, arm, [])
     ecra.abrir("p2")
     qtbot.mouseClick(ecra.botao_estrela, Qt.LeftButton)
-    assert favoritos(arm) == {"p2"} and "★" in ecra.botao_estrela.text()
+    assert favoritos(arm) == {"p2"} and ecra.botao_estrela.text() == "Meu talhão"
 
 
 def _lista(qtbot, arm, abertos):
@@ -51,7 +51,7 @@ def test_lista_filtra_ao_escrever(qtbot, tmp_path):
     ecra = _lista(qtbot, _arm(tmp_path), [])
     assert ecra.lista.count() == 2
     qtbot.keyClicks(ecra.procura, "cafede")
-    assert ecra.lista.count() == 1 and "CAFEDE" in ecra.lista.item(0).text()
+    assert ecra.lista.count() == 1 and "Cafede" in ecra.lista.item(0).text()
 
 
 def test_lista_abre_o_talhao_escolhido(qtbot, tmp_path):

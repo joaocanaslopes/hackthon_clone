@@ -47,13 +47,25 @@ class MapaTalhao:
     """Created lazily so screens and tests can run without QtWebEngine."""
 
     def __new__(cls, parent=None):
-        from PySide6.QtCore import QUrl
-        from PySide6.QtWebEngineCore import QWebEngineSettings
+        from PySide6.QtCore import QUrl, Signal
+        from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineSettings
         from PySide6.QtWebEngineWidgets import QWebEngineView
 
+        class _Pagina(QWebEnginePage):
+            escolhido = Signal(str)
+
+            def javaScriptConsoleMessage(self, _nivel, mensagem, _linha, _fonte):
+                if mensagem.startswith("abrir:"):
+                    self.escolhido.emit(mensagem[len("abrir:"):])
+
         class _Vista(QWebEngineView):
+            escolhido = Signal(str)
+
             def __init__(self):
                 super().__init__(parent)
+                pagina = _Pagina(self)
+                pagina.escolhido.connect(self.escolhido)
+                self.setPage(pagina)
                 definicoes = self.settings()
                 definicoes.setAttribute(QWebEngineSettings.LocalContentCanAccessRemoteUrls, True)
                 self._pronto = False
@@ -74,3 +86,19 @@ class MapaTalhao:
                 self.page().runJavaScript(f"mostrar({json.dumps(geojson)}, {str(online).lower()});")
 
         return _Vista()
+
+
+def geojson_talhoes(talhoes: list[dict]) -> dict:
+    """Several stands for the overview map: each dict has id_parcela, geom, nome and estado (the home page category)."""
+    elementos = []
+    for t in talhoes:
+        if not t.get("geom"):
+            continue
+        try:
+            forma = shapely.transform(geometria(t["geom"]), lambda x, y: _PARA_WGS84.transform(x, y), interleaved=False)
+        except Exception:
+            continue
+        elementos.append({"type": "Feature", "geometry": mapping(forma),
+                          "properties": {"tipo": "parcela", "id": t["id_parcela"], "nome": t.get("nome") or "",
+                                         "estado": t.get("estado")}})
+    return json.loads(json.dumps({"type": "FeatureCollection", "features": elementos}))

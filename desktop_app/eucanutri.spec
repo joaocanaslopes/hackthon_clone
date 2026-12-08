@@ -13,6 +13,7 @@ a = Analysis(
         (str(UI / "mapa.html"), "eucanutri_app/ui"),
         (str(UI / "leaflet"), "eucanutri_app/ui/leaflet"),
         (str(UI / "icone.ico"), "eucanutri_app/ui"),
+        (str(UI / "fontes"), "eucanutri_app/ui/fontes"),
         (str(PESOS), "modelos"),
     ],
     hiddenimports=["keyring.backends.Windows", "pyproj", "shapely", "onnxruntime"],

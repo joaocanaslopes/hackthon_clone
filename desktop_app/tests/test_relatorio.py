@@ -67,3 +67,11 @@ def test_pdf_contem_aviso_final(tmp_path):
     assert AVISO_FINAL in texto
     assert TEXTO_CHAVE_PENDENTE in texto
     assert "dados insuficientes" in texto
+
+
+def test_solo_em_carencia_conta_a_favor_e_da_hipotese():
+    resumo = _resumo([Medicao("P", 0.06, "Baixa", "%", date(2024, 5, 1))])
+    resumo.solo = [Medicao("P", 7, "Baixa", "mg/kg", None)]
+    rel = montar_relatorio(VISITA, resumo, MotorIndisponivel().avaliar(VISITA), None, "em cache")
+    assert "Análise de solo sem data: Baixa" in _ev(rel, "P").a_favor
+    assert rel.hipoteses == ["P"]

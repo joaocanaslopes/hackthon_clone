@@ -85,7 +85,7 @@ class EcraVisita(QWidget):
         self.campos: dict[str, QWidget] = {}
 
         self.titulo = QLabel("Nova visita")
-        self.titulo.setStyleSheet("font-size: 16pt; font-weight: 600;")
+        self.titulo.setProperty("class", "tituloEcra")
         self.passo_rotulo = QLabel()
         self.passo_rotulo.setProperty("class", "suave")
         self.passos = QStackedWidget()

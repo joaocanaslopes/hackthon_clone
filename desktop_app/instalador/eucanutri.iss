@@ -3,7 +3,7 @@
 ;     "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" instalador\eucanutri.iss
 ; Output: instalador\saida\EucaNutri_Setup.exe
 
-#define Versao "0.3.0"
+#define Versao "0.6.0"
 
 [Setup]
 AppId={{6F1B2C3D-8E4A-4D2B-9C7E-EC0A5B1D2E3F}

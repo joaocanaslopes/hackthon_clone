@@ -58,3 +58,16 @@ def test_mostra_a_data_dos_dados(qtbot):
     qtbot.addWidget(janela)
     janela.definir_ultima_atualizacao("2026-12-02T22:41:00+00:00")
     assert janela.rotulo_dados.text().startswith("Dados de 02/12") or janela.rotulo_dados.text().startswith("Dados de 03/12")
+
+
+def test_perfil_mostra_iniciais_e_nome(qtbot):
+    from eucanutri_app.ui.janela_principal import iniciais
+
+    assert iniciais("Marta Fernandes") == "MF"
+    assert iniciais("ana.silva@raiz.pt") == "AN"
+    janela = JanelaPrincipal()
+    qtbot.addWidget(janela)
+    assert janela.perfil.isHidden()
+    janela.definir_utilizador("Marta Fernandes")
+    assert not janela.perfil.isHidden()
+    assert janela.perfil.disco.text() == "MF" and janela.perfil.nome.text() == "Marta Fernandes"

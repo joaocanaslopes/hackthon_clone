@@ -28,17 +28,17 @@ def _janela(qtbot, tmp_path):
 def test_navegacao_da_barra_lateral(qtbot, tmp_path):
     janela, _ = _janela(qtbot, tmp_path)
     rotulos = [janela.navegacao.item(i).text() for i in range(janela.navegacao.count())]
-    assert rotulos == ["Página inicial", "Analisar foto", "Todos os talhões", "Visitas", "Sincronização"]
-    assert janela.ecra_atual() == "Página inicial"
+    assert rotulos == ["Início", "Talhões", "Analisar foto", "Visitas", "Relatórios", "Sincronização"]
+    assert janela.ecra_atual() == "Início"
 
 
 def test_da_pagina_inicial_ate_a_visita_concluida(qtbot, tmp_path):
     janela, arm = _janela(qtbot, tmp_path)
-    inicio = janela.ecras["Página inicial"]
+    inicio = janela.ecras["Início"]
     qtbot.mouseClick(inicio.cartoes["p1"], Qt.LeftButton)
     assert janela.ecra_atual() == "Talhão"
     talhao = janela.ecras["Talhão"]
-    assert "ÁGUA DE PRATA" in talhao.titulo.text()
+    assert "Água de Prata" in talhao.titulo.text()
 
     qtbot.mouseClick(talhao.botao_nova_visita, Qt.LeftButton)
     assert janela.ecra_atual() == "Nova visita"
@@ -53,12 +53,12 @@ def test_da_pagina_inicial_ate_a_visita_concluida(qtbot, tmp_path):
 
 def test_voltar_do_talhao_regressa_ao_ecra_de_onde_veio(qtbot, tmp_path):
     janela, _ = _janela(qtbot, tmp_path)
-    janela.mostrar_ecra("Todos os talhões")
-    lista = janela.ecras["Todos os talhões"].lista
+    janela.mostrar_ecra("Talhões")
+    lista = janela.ecras["Talhões"].lista
     lista.itemClicked.emit(lista.item(0))
     assert janela.ecra_atual() == "Talhão"
     qtbot.mouseClick(janela.ecras["Talhão"].botao_voltar, Qt.LeftButton)
-    assert janela.ecra_atual() == "Todos os talhões"
+    assert janela.ecra_atual() == "Talhões"
 
 
 def test_analisar_foto_e_guardar_numa_visita(qtbot, tmp_path):
@@ -84,3 +84,23 @@ def test_analisar_foto_a_partir_do_talhao_ja_escolhe_o_talhao(qtbot, tmp_path):
     qtbot.mouseClick(janela.ecras["Talhão"].botao_foto, Qt.LeftButton)
     assert janela.ecra_atual() == "Analisar foto"
     assert janela.ecras["Analisar foto"].talhao.currentData() == "p2"
+
+
+def test_visita_concluida_aparece_nos_relatorios_e_no_contador(qtbot, tmp_path):
+    from eucanutri_app.ui.janela_principal import CONTADOR
+
+    janela, _ = _janela(qtbot, tmp_path)
+    qtbot.mouseClick(janela.ecras["Início"].cartoes["p1"], Qt.LeftButton)
+    qtbot.mouseClick(janela.ecras["Talhão"].botao_nova_visita, Qt.LeftButton)
+    qtbot.mouseClick(janela.ecras["Nova visita"].botao_concluir, Qt.LeftButton)
+    linha_sync = [janela.navegacao.item(i).text() for i in range(janela.navegacao.count())].index("Sincronização")
+    assert janela.navegacao.item(linha_sync).data(CONTADOR) == 1
+
+    visitas = janela.ecras["Visitas"]
+    visitas.lista.setCurrentRow(0)
+    qtbot.mouseClick(visitas.botao_abrir, Qt.LeftButton)
+    assert janela.ecra_atual() == "Relatórios"
+    relatorios = janela.ecras["Relatórios"]
+    assert "Água de Prata" in relatorios.visita.currentText()
+    assert "PARA CONFIRMAÇÃO NO TERRENO" in relatorios.vista.toPlainText()
+    assert relatorios.exportar_pdf(tmp_path / "r.pdf").exists()

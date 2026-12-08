@@ -38,16 +38,23 @@ class Relatorio:
     hipotese_tecnico: str | None
     aviso_final: str
 
+    @property
+    def hipoteses(self) -> list[str]:
+        """Nutrients with more evidence for than against: the result the certificate states, as a hypothesis."""
+        return [e.nutriente for e in self.evidencias if len(e.a_favor) > len(e.contra)]
+
 
 def _evidencia(nutriente: str, resumo: ResumoTalhao, chave: ResultadoChave, imagem: dict[str, float] | None) -> Evidencia:
     a_favor, contra = [], []
     medicao = next((m for m in resumo.folha if m.nutriente == nutriente), None)
-    if medicao and medicao.classe:
-        texto = f"Análise foliar {medicao.data or 'sem data'}: {medicao.classe}"
-        if medicao.classe in CLASSES_CARENCIA:
-            a_favor.append(texto)
-        elif medicao.classe in CLASSES_ADEQUADAS:
-            contra.append(texto)
+    solo = next((m for m in resumo.solo if m.nutriente == nutriente), None)
+    for origem, m in (("Análise foliar", medicao), ("Análise de solo", solo)):
+        if m and m.classe:
+            texto = f"{origem} {m.data or 'sem data'}: {m.classe}"
+            if m.classe in CLASSES_CARENCIA:
+                a_favor.append(texto)
+            elif m.classe in CLASSES_ADEQUADAS:
+                contra.append(texto)
     if imagem:
         topo = max(imagem, key=imagem.get)
         if topo == nutriente and imagem[topo] >= LIMIAR_IMAGEM:
@@ -67,12 +74,21 @@ def _causas(visita: dict, contexto: list[dict] | None) -> list[str]:
     return causas
 
 
+_MINUSCULAS = {"de", "da", "do", "das", "dos", "e"}
+
+
+def _titulo(texto) -> str:
+    """'VALE DAS EIRAS' -> 'Vale das Eiras' (the data comes in capitals)."""
+    palavras = str(texto or "").lower().split()
+    return " ".join(p if (i and p in _MINUSCULAS) else p[:1].upper() + p[1:] for i, p in enumerate(palavras))
+
+
 def montar_relatorio(visita: dict, resumo: ResumoTalhao, chave: ResultadoChave,
                      imagem: dict[str, float] | None, contexto_origem: str) -> Relatorio:
     parcela = resumo.parcela
     dt = visita.get("dt_visita")
     return Relatorio(
-        titulo=f"Relatório de visita · {parcela.get('dcr_ext_14') or ''} {parcela.get('cod_talhao') or ''}".strip(),
+        titulo=f"Relatório de visita · {_titulo(parcela.get('dcr_ext_14'))} {parcela.get('cod_talhao') or ''}".strip(),
         talhao=parcela,
         data_visita=date.fromisoformat(str(dt)[:10]) if dt else date.today(),
         tecnico=visita.get("responsavel_registo") or "",

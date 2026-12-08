@@ -90,20 +90,18 @@ def test_enter_no_cartao_abre_o_talhao(qtbot, tmp_path):
     assert abertos == ["p1"]
 
 
-def test_cartao_mostra_celulas_de_severidade(qtbot, tmp_path):
-    from eucanutri_app.ui.inicio import Severidade
-
+def test_cartao_tem_uma_etiqueta_com_os_nutrientes_em_carencia(qtbot, tmp_path):
     ecra = _ecra(qtbot, _arm(tmp_path))
-    assert ecra.cartoes["p1"].findChild(Severidade) is not None
+    etiqueta = ecra.cartoes["p1"].etiqueta.text()
+    assert etiqueta.startswith("Carência") and "N" in etiqueta
 
 
 def test_avisos_fechados_ficam_fechados(qtbot, tmp_path):
     arm = _arm(tmp_path)
     ecra = _ecra(qtbot, arm)
-    ecra.legenda.fechar()
     ecra.aviso_todos.fechar()
     outro = _ecra(qtbot, arm)
-    assert outro.legenda.isHidden() and outro.aviso_todos.isHidden()
+    assert outro.aviso_todos.isHidden()
 
 
 def test_localizacao_indisponivel_avisa(qtbot, tmp_path):

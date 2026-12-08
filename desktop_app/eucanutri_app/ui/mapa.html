@@ -6,9 +6,9 @@
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <script src="leaflet/leaflet.js"></script>
 <style>
-  html, body, #mapa { height: 100%; margin: 0; background: #E9EEE8; font-family: "Segoe UI", sans-serif; border-radius: 10px; }
+  html, body, #mapa { height: 100%; margin: 0; background: #FFFFFF; font-family: "Barlow", "Segoe UI", sans-serif; }
   #aviso { position: absolute; z-index: 1000; bottom: 28px; left: 8px; background: rgba(255,255,255,.9);
-           padding: 4px 10px; border-radius: 6px; font-size: 12px; color: #444; display: none; }
+           padding: 4px 10px; border: 1px solid #1A1A1A; font-size: 12px; color: #1A1A1A; display: none; }
   .leaflet-control-layers { font-size: 13px; }
 </style>
 </head>
@@ -39,10 +39,16 @@
     }
     document.getElementById("aviso").style.display = online ? "none" : "block";
     if (camada) { mapa.removeLayer(camada); }
+    const cores = { carencia: "#D95443", sem_carencia: "#2F9E55", sem_analise: "#A9A99D" };
     camada = L.geoJSON(dados, {
-      style: { color: "#F4D03F", weight: 3, fillOpacity: 0.12 },
-      pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 7, color: "#fff", weight: 2, fillColor: "#2E6B3F", fillOpacity: 1 }),
-      onEachFeature: (f, l) => l.bindTooltip(f.properties.tipo === "foto" ? "Fotografia" : (f.properties.nome || ""))
+      style: f => cores[f.properties.estado]
+        ? { color: "#FFFFFF", weight: 2, fillColor: cores[f.properties.estado], fillOpacity: 0.55 }
+        : { color: "#FFD24D", weight: 3, fillOpacity: 0.12 },
+      pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 7, color: "#fff", weight: 2, fillColor: "#7B2CBF", fillOpacity: 1 }),
+      onEachFeature: (f, l) => {
+        l.bindTooltip(f.properties.tipo === "foto" ? "Fotografia" : (f.properties.nome || ""));
+        if (f.properties.id) { l.on("click", () => console.log("abrir:" + f.properties.id)); }
+      }
     }).addTo(mapa);
     if (camada.getLayers().length) { mapa.fitBounds(camada.getBounds(), { padding: [30, 30], maxZoom: 17 }); }
   }

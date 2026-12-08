@@ -1,36 +1,74 @@
-"""Light/dark theme applied as a Qt stylesheet."""
+"""Agritech dashboard theme (from the team's Figma Make design): a solid green top bar, a light sidebar, white cards
+with thin borders and small radius, green for the primary action and the active place, blue for secondary links."""
 from pathlib import Path
 
-from PySide6.QtGui import QIcon
+from PySide6.QtGui import QFontDatabase, QIcon
 from PySide6.QtWidgets import QApplication
 
-VERDE = "#2E6B3F"
-# Class colours: all at least 4.5:1 on the card and app backgrounds (readable outdoors). "Média" is a present,
-# neutral slate, not the muted grey used for "sem dados".
-# "Baixa" is an olive amber, clearly apart from the red of "Muito baixa".
-CORES_CLASSE = {"Muito baixa": "#A93226", "Baixa": "#7A5C00", "Média": "#4A5A66", "Alta": "#1E7A45", "Muito alta": "#145C33"}
-# Severity cells on the home page cards: (fill, text). Fill strength grows with how far from "Média" the class is.
-TINTAS_CLASSE = {"Muito baixa": ("#A93226", "#FFFFFF"), "Baixa": ("#F3E3B0", "#5C4500"),
-                 "Média": ("#E8ECEE", "#3D4A54"), "Alta": ("#D6EBDC", "#17613A"),
-                 "Muito alta": ("#1E7A45", "#FFFFFF")}
-TINTA_SEM_DADOS = ("#F1F2F0", "#5F6B64")
-COR_ALERTA = "#A93226"  # in deficiency
-COR_BEM = "#1E7A45"  # no deficiency
-COR_SUAVE = "#5F6B64"  # missing data
+_PASTA = Path(__file__).parent
 
-_CLARO = {"@FUNDO@": "#F6F7F5", "@CARTAO@": "#FFFFFF", "@TEXTO@": "#1F2A22", "@SUAVE@": "#5F6B64", "@BORDA@": "#E2E6E1"}
-_ESCURO = {"@FUNDO@": "#16191A", "@CARTAO@": "#202526", "@TEXTO@": "#E7ECE8", "@SUAVE@": "#9AA59E", "@BORDA@": "#323A3B"}
+VERDE = "#2E9E57"  # brand: top bar, primary action, active navigation
+VERDE_ESCURO = "#1C7840"  # hover, section titles
+VERDE_TINTA = "#F1F8F3"  # selected rows, active navigation background
+AZUL = "#2778B8"  # secondary buttons and links
+TINTA = "#17231D"  # text
+COR_SUAVE = "#687771"  # secondary text
+FUNDO = "#F6F8F7"  # window canvas
+BRANCO = "#FFFFFF"  # cards
+BORDA = "#DFE5E1"  # card borders, rules
+FILETE = "#E8ECEA"  # row separators
+AMBAR = "#C77D24"
+AMBAR_TINTA = "#FFF0D8"
+FERRUGEM = "#A04C36"  # the report stamp
+
+# Older names still used across the screens: they now point at the green theme.
+ROXO, ROXO_ESCURO, ROXO_TINTA = VERDE, VERDE_ESCURO, VERDE_TINTA
+CASTANHO = "#FFFFFF"  # stand outlines on the map (white edges, as in the design)
+PAPEL = FUNDO
+
+# Map fills by stand state (the design's legend): deficiency, healthy, not analysed.
+CLAREIRA = "#E2A043"  # em carência
+MATO = "#2F9E55"  # sem carências
+AGUA = "#E3EBE6"  # map grid lines
+SEM_ANALISE_MAPA = "#C2C6BC"
+
+# Nutrient class scale, the same five steps wherever a lab value appears.
+CORES_CLASSE = {"Muito baixa": "#A93535", "Baixa": "#A85C23", "Média": "#55707E", "Alta": "#3E7F2F",
+                "Muito alta": "#27794D"}
+# (fill, text) for filled class cells.
+TINTAS_CLASSE = {"Muito baixa": ("#A93535", "#FFFFFF"), "Baixa": ("#F6D9B0", "#7A4512"),
+                 "Média": ("#E3EAEE", "#3E5562"), "Alta": ("#DDF0D2", "#2F6B22"),
+                 "Muito alta": ("#27794D", "#FFFFFF")}
+TINTA_SEM_DADOS = ("#EEF1EF", "#687771")
+COR_ALERTA = "#A85C23"  # in deficiency (amber-rust, as the design's warning badges)
+COR_BEM = "#287B48"  # no deficiency
+
+LETRA = "Segoe UI"  # Windows' own sans, closest to the design's Inter without shipping another font
+LETRA_TITULO = "Segoe UI"
+
+_CLARO = {"@FUNDO@": FUNDO, "@CARTAO@": BRANCO, "@TEXTO@": TINTA, "@SUAVE@": COR_SUAVE, "@BORDA@": BORDA,
+          "@FILETE@": FILETE, "@VERDE@": VERDE, "@VERDE_ESCURO@": VERDE_ESCURO, "@VERDE_TINTA@": VERDE_TINTA,
+          "@AZUL@": AZUL, "@AMBAR@": AMBAR, "@AMBAR_TINTA@": AMBAR_TINTA, "@LETRA@": LETRA,
+          "@LETRA_TITULO@": LETRA_TITULO}
 
 
-def folha_de_estilo(escuro: bool = False) -> str:
-    texto = (Path(__file__).with_name("tema.qss")).read_text(encoding="utf-8")
-    for marca, cor in (_ESCURO if escuro else _CLARO).items():
-        texto = texto.replace(marca, cor)
+def carregar_letras() -> None:
+    """Register the bundled faces (still used by the PDF); the screens use Segoe UI."""
+    for ficheiro in sorted((_PASTA / "fontes").glob("*.ttf")):
+        QFontDatabase.addApplicationFont(str(ficheiro))
+
+
+def folha_de_estilo() -> str:
+    texto = (_PASTA / "tema.qss").read_text(encoding="utf-8")
+    # Longest markers first, so @VERDE@ never eats part of @VERDE_ESCURO@.
+    for marca in sorted(_CLARO, key=len, reverse=True):
+        texto = texto.replace(marca, _CLARO[marca])
     return texto
 
 
-def aplicar_tema(app: QApplication, escuro: bool = False) -> None:
+def aplicar_tema(app: QApplication) -> None:
+    carregar_letras()
     app.setStyle("Fusion")
-    app.setStyleSheet(folha_de_estilo(escuro))
+    app.setStyleSheet(folha_de_estilo())
     # Window and taskbar icon (the .exe icon itself is set in eucanutri.spec).
-    app.setWindowIcon(QIcon(str(Path(__file__).with_name("icone.ico"))))
+    app.setWindowIcon(QIcon(str(_PASTA / "icone.ico")))

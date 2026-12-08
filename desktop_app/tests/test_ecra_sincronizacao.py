@@ -14,7 +14,7 @@ def _ecra(qtbot, tmp_path, resultado, expiradas=None):
 
 def test_mostra_pendentes(qtbot, tmp_path):
     ecra = _ecra(qtbot, tmp_path, ResultadoEnvio())
-    assert "1 visita(s) por enviar" in ecra.rotulo_pendentes.text()
+    assert "1 visita por enviar" in ecra.rotulo_pendentes.text()
 
 
 def test_sincronizar_mostra_falhas(qtbot, tmp_path):
